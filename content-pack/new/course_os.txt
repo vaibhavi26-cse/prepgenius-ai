@@ -1,0 +1,867 @@
+@type: note
+@title: What an Operating System Does
+@module: Module 1: OS Basics
+@subtopic: Basics
+
+An operating system manages hardware and gives programs a safe way to use it. Main jobs: process management, memory management, file management, device management, security and the user interface.
+The kernel is the core part that runs in privileged mode. A system call is how a user program asks the kernel for a service (open a file, create a process). Modes: user mode and kernel mode.
+Types: batch, time-sharing, real-time, distributed.
+
+---
+@type: note
+@title: Processes and Threads
+@module: Module 2: Processes
+@subtopic: Process vs thread
+
+A process is a program in execution with its own memory. A thread is a lightweight unit inside a process; threads of one process share code, data and files but have their own stack and registers.
+Process states: new, ready, running, waiting, terminated. The PCB (process control block) stores a process's details. A context switch saves one process's state and loads another's; it is pure overhead.
+Inter-process communication: pipes, message queues, shared memory and sockets.
+
+---
+@type: note
+@title: CPU Scheduling
+@module: Module 2: Processes
+@subtopic: Scheduling
+
+Goals: high CPU use, high throughput, low waiting and turnaround time. FCFS is simple but causes the convoy effect. SJF gives the least average waiting time but can starve long jobs. Round Robin gives each process a fixed time quantum and suits time-sharing. Priority scheduling can starve low priority jobs; aging fixes it.
+Turnaround time = completion - arrival. Waiting time = turnaround - burst time.
+Preemptive scheduling can take the CPU away; non-preemptive cannot.
+
+---
+@type: note
+@title: Synchronization and Deadlocks
+@module: Module 3: Concurrency
+@subtopic: Critical section
+
+A race condition happens when the result depends on the order in which threads run. The critical section is the code that touches shared data; it needs mutual exclusion. Tools: mutex, semaphore (counting or binary) and monitors.
+Deadlock needs four conditions together: mutual exclusion, hold and wait, no preemption and circular wait. Break any one to prevent it. The banker's algorithm avoids deadlock by checking for a safe state before granting a resource.
+Classic problems: producer-consumer, readers-writers and dining philosophers.
+
+---
+@type: note
+@title: Memory Management and Virtual Memory
+@module: Module 4: Memory
+@subtopic: Paging
+
+Paging splits memory into fixed-size frames and a process into pages, so memory need not be contiguous and external fragmentation disappears. The page table maps pages to frames; the TLB caches recent translations. Segmentation splits by logical parts such as code and stack.
+Virtual memory lets a program run when only part of it is in RAM. A page fault occurs when a needed page is not in memory and must be loaded from disk. Page replacement: FIFO, LRU, Optimal. Thrashing is when the system spends more time swapping pages than running.
+
+---
+@type: note
+@title: Process Synchronization Problems
+@module: Module 3: Concurrency
+@subtopic: Classic problems
+
+Producer-consumer: producers add to a bounded buffer and consumers remove from it; use two counting semaphores (empty and full) and a mutex. Readers-writers: many readers may read together but a writer needs exclusive access; the problem is to avoid starving either side. Dining philosophers: five philosophers need two forks each; picking up forks carelessly causes deadlock, solved by an ordering rule or by allowing at most four to sit.
+Peterson's solution gives mutual exclusion for two processes using a flag array and a turn variable. Hardware support uses atomic instructions like test-and-set and compare-and-swap.
+Semaphore operations wait (P) and signal (V) must be atomic.
+
+---
+@type: note
+@title: Deadlock Handling in Detail
+@module: Module 3: Concurrency
+@subtopic: Deadlock
+
+Four ways to deal with deadlock: prevention (break one of the four conditions), avoidance (banker's algorithm keeps the system in a safe state), detection and recovery (find a cycle in the resource-allocation graph, then kill a process or take resources away) and ignoring it (the ostrich approach used by most general-purpose systems).
+Safe state: a sequence exists in which every process can finish. An unsafe state is not yet a deadlock but may lead to one.
+Banker's algorithm uses Available, Max, Allocation and Need = Max - Allocation.
+
+---
+@type: note
+@title: Memory Allocation and Fragmentation
+@module: Module 4: Memory
+@subtopic: Allocation
+
+Contiguous allocation strategies: first fit (first hole that fits), best fit (smallest hole that fits) and worst fit (largest hole). Contiguous allocation suffers external fragmentation, fixed by compaction or by paging. Internal fragmentation is wasted space inside an allocated block.
+Paging: logical address = page number + offset. Physical address = frame number + offset. Page table size depends on the number of pages. Multi-level and inverted page tables save space.
+Segmentation divides a program into logical units; segment tables store base and limit.
+
+---
+@type: note
+@title: Page Replacement Algorithms
+@module: Module 4: Memory
+@subtopic: Replacement
+
+When memory is full the OS chooses a victim page. FIFO removes the oldest page and can show Belady's anomaly. LRU removes the page unused for the longest time. Optimal removes the page not needed for the longest time in the future (a benchmark only). Clock (second chance) approximates LRU with a reference bit.
+Example: reference string 7 0 1 2 0 3 with 3 frames and FIFO: faults happen at 7, 0, 1, 2 and 3 for 5 faults (0 is a hit).
+Working set model keeps the pages a process actively uses to prevent thrashing.
+
+---
+@type: note
+@title: File Systems and Disk Scheduling
+@module: Module 5: Storage
+@subtopic: Files and disks
+
+A file system organises data into files and directories. Allocation methods: contiguous (fast, fragmentation), linked (no external fragmentation, slow direct access) and indexed (supports direct access). An inode stores a file's metadata and block pointers in Unix.
+Disk scheduling decides the order of disk requests: FCFS, SSTF (shortest seek first), SCAN (elevator) and C-SCAN. SSTF is fast but can starve far requests; SCAN gives a fairer sweep.
+RAID combines disks for speed or safety: RAID 0 striping, RAID 1 mirroring, RAID 5 striping with parity.
+
+---
+@type: note
+@title: Multithreading, IPC and System Calls
+@module: Module 2: Processes
+@subtopic: Threads and IPC
+
+Thread models: user-level threads are fast but one blocking call blocks the process; kernel-level threads are managed by the OS and can run in parallel on many cores.
+IPC methods: pipes (one-way, related processes), named pipes, message queues, shared memory (fastest, needs synchronisation) and sockets (across machines). fork() creates a child process, exec() replaces its program and wait() lets the parent collect the child's exit status.
+An orphan process has lost its parent and is adopted by init; a zombie has finished but its parent has not collected the status.
+
+---
+@type: mcq
+@title: OS MCQ Set - Easy
+@module: Module 1: OS Basics
+@difficulty: Easy
+
+Q1. Which part of the OS runs in privileged mode?
+A) Kernel
+B) Editor
+C) Compiler
+D) Shell
+Answer: A
+Explanation: The kernel has full hardware access.
+
+Q2. A program in execution is called?
+A) Thread
+B) File
+C) Module
+D) Process
+Answer: D
+Explanation: A process is a running program.
+
+Q3. Which scheduling gives each process a time quantum?
+A) Priority
+B) Round Robin
+C) FCFS
+D) SJF
+Answer: B
+Explanation: Round Robin cycles through processes.
+
+Q4. Threads of the same process share?
+A) Program counter
+B) Code and data
+C) Registers
+D) Stack
+Answer: B
+Explanation: Each thread has its own stack and registers.
+
+Q5. Which is NOT a process state?
+A) Ready
+B) Waiting
+C) Running
+D) Compiling
+Answer: D
+Explanation: Compiling is not an OS process state.
+
+Q6. What does a semaphore help with?
+A) Synchronization
+B) Scheduling only
+C) Printing
+D) Memory
+Answer: A
+Explanation: It controls access to shared resources.
+
+---
+@type: mcq
+@title: OS MCQ Set - Medium
+@module: Module 3: Concurrency
+@difficulty: Medium
+
+Q1. How many conditions must hold together for a deadlock?
+A) 3
+B) 2
+C) 5
+D) 4
+Answer: D
+Explanation: Mutual exclusion, hold and wait, no preemption, circular wait.
+
+Q2. Which scheduling can starve long jobs?
+A) FCFS
+B) Shortest Job First
+C) Round Robin
+D) None
+Answer: B
+Explanation: Short jobs keep arriving first.
+
+Q3. What is thrashing?
+A) Too many threads
+B) CPU overheating
+C) Disk failure
+D) Excess page swapping
+Answer: D
+Explanation: The system spends its time paging instead of working.
+
+Q4. Which page replacement gives the fewest page faults but cannot be implemented in practice?
+A) FIFO
+B) Optimal
+C) Clock
+D) LRU
+Answer: B
+Explanation: It needs future knowledge.
+
+Q5. What does the TLB store?
+A) Recent page-table entries
+B) Processes
+C) Files
+D) Interrupts
+Answer: A
+Explanation: It caches address translations.
+
+Q6. A race condition occurs when?
+A) A file is missing
+B) Memory is full
+C) Result depends on the order of execution
+D) The CPU is slow
+Answer: C
+Explanation: Unsynchronised access to shared data.
+
+---
+@type: mcq
+@title: OS MCQ Set - Synchronisation and Deadlock
+@module: Module 3: Concurrency
+@difficulty: Medium
+
+Q1. Which problem needs two counting semaphores and a mutex?
+A) Paging
+B) Dining philosophers
+C) Scheduling
+D) Producer-consumer
+Answer: D
+Explanation: Empty and full slots plus the buffer lock.
+
+Q2. Need = ?
+A) Max - Allocation
+B) Available - Max
+C) Allocation - Max
+D) Max + Available
+Answer: A
+Explanation: Banker's algorithm.
+
+Q3. A safe state means?
+A) A completion order exists for all processes
+B) No resources are free
+C) Deadlock has occurred
+D) All processes are blocked
+Answer: A
+Explanation: Safe means no deadlock will arise.
+
+Q4. Peterson's solution works for how many processes?
+A) Two
+B) Three
+C) Any number
+D) One
+Answer: A
+Explanation: It is a two-process algorithm.
+
+Q5. Which hardware instruction supports locks?
+A) Jump
+B) Move
+C) Test-and-set
+D) Push
+Answer: C
+Explanation: It is atomic.
+
+Q6. Which strategy ignores deadlock?
+A) Prevention
+B) Avoidance
+C) Recovery
+D) Ostrich approach
+Answer: D
+Explanation: Used in most desktop OS.
+
+Q7. Which dining philosophers fix prevents deadlock?
+A) Skip eating
+B) Give priority
+C) Allow at most four to sit
+D) Add more forks to food
+Answer: C
+Explanation: Breaks circular wait.
+
+Q8. Which scheduling problem might starve writers in readers-writers?
+A) Reader preference
+B) Fair scheduling
+C) Round robin
+D) None
+Answer: A
+Explanation: Readers keep arriving.
+
+---
+@type: mcq
+@title: OS MCQ Set - Memory and Disk
+@module: Module 4: Memory
+@difficulty: Medium
+
+Q1. Which fit strategy picks the smallest hole that fits?
+A) Best fit
+B) First fit
+C) Worst fit
+D) Next fit
+Answer: A
+Explanation: Best fit.
+
+Q2. With FIFO and frames increasing, page faults can increase. This is called?
+A) Belady's anomaly
+B) Aging
+C) Thrashing
+D) Fragmentation
+Answer: A
+Explanation: A FIFO quirk.
+
+Q3. Which disk scheduling is called the elevator algorithm?
+A) SCAN
+B) FCFS
+C) SSTF
+D) Random
+Answer: A
+Explanation: SCAN.
+
+Q4. RAID 1 uses?
+A) Striping
+B) Mirroring
+C) Nothing
+D) Parity only
+Answer: B
+Explanation: Data is duplicated.
+
+Q5. An inode stores?
+A) The file name only
+B) CPU state
+C) File metadata and block pointers
+D) Network data
+Answer: C
+Explanation: Unix file metadata.
+
+Q6. Which allocation supports direct access without external fragmentation?
+A) Indexed
+B) Contiguous
+C) Linked
+D) None
+Answer: A
+Explanation: Index blocks point to data.
+
+Q7. Logical address is split into?
+A) Tag and index
+B) Page number and offset
+C) Frame and segment
+D) Base and limit
+Answer: B
+Explanation: Used by paging.
+
+Q8. A zombie process is one that?
+A) Is blocked
+B) Runs forever
+C) Has no memory
+D) Finished but is not yet collected by the parent
+Answer: D
+Explanation: Entry remains in the process table.
+
+---
+@type: quiz
+@title: OS Quick Quiz - Memory
+@module: Module 4: Memory
+@difficulty: Medium
+
+Q1. Paging removes which fragmentation?
+A) Internal
+B) External
+C) Both
+D) Neither
+Answer: B
+Explanation: Fixed-size frames remove external fragmentation.
+
+Q2. A page fault means?
+A) Page is corrupt
+B) Disk is full
+C) Page is not in RAM
+D) CPU error
+Answer: C
+Explanation: The page must be fetched from disk.
+
+Q3. Virtual memory is implemented using?
+A) Only cache
+B) ROM
+C) Paging or segmentation
+D) Only registers
+Answer: C
+Explanation: They map logical to physical addresses.
+
+Q4. Which replacement removes the least recently used page?
+A) Random
+B) FIFO
+C) Optimal
+D) LRU
+Answer: D
+Explanation: LRU tracks recent use.
+
+Q5. Belady's anomaly can occur in?
+A) Optimal
+B) FIFO
+C) LRU
+D) Stack algorithms
+Answer: B
+Explanation: More frames can cause more faults in FIFO.
+
+Q6. Internal fragmentation occurs when?
+A) Cache is full
+B) Memory is split into small holes
+C) A process gets more memory than it needs
+D) Disk fails
+Answer: C
+Explanation: Unused space inside an allocated block.
+
+---
+@type: quiz
+@title: OS Quick Quiz - Scheduling Calculations
+@module: Module 2: Processes
+@difficulty: Medium
+
+Q1. Processes P1 (burst 4) and P2 (burst 2) arrive at 0 under FCFS in that order. P2's waiting time is?
+A) 4
+B) 6
+C) 2
+D) 0
+Answer: A
+Explanation: P2 waits for P1 to finish: 4.
+
+Q2. With Round Robin quantum 2 and burst 5, how many time slices are needed?
+A) 2
+B) 5
+C) 3
+D) 4
+Answer: C
+Explanation: 2 + 2 + 1 = three slices.
+
+Q3. Convoy effect is a problem of?
+A) FCFS
+B) SJF
+C) RR
+D) Priority with aging
+Answer: A
+Explanation: Short jobs wait behind a long one.
+
+Q4. Which scheduling is optimal for average waiting time?
+A) FCFS
+B) Random
+C) SJF
+D) RR
+Answer: C
+Explanation: Shortest job first.
+
+Q5. Aging solves?
+A) Thrashing
+B) Starvation
+C) Fragmentation
+D) Deadlock
+Answer: B
+Explanation: Raises priority over time.
+
+Q6. Turnaround time = ?
+A) Waiting - burst
+B) Arrival + burst
+C) Completion - arrival
+D) Burst - arrival
+Answer: C
+Explanation: Total time in the system.
+
+---
+@type: quiz
+@title: OS Quick Quiz - Processes and IPC
+@module: Module 2: Processes
+@difficulty: Easy
+
+Q1. fork() creates?
+A) A file
+B) A child process
+C) A thread
+D) A socket
+Answer: B
+Explanation: fork duplicates the process.
+
+Q2. Fastest IPC mechanism?
+A) Message queue
+B) Shared memory
+C) Pipe
+D) Socket
+Answer: B
+Explanation: No copying through the kernel.
+
+Q3. A pipe is usually?
+A) Shared by threads only
+B) One-way
+C) Persistent on disk
+D) Two-way across machines
+Answer: B
+Explanation: Data flows in one direction.
+
+Q4. Which state follows 'ready' when the scheduler picks a process?
+A) Waiting
+B) New
+C) Terminated
+D) Running
+Answer: D
+Explanation: Dispatch.
+
+Q5. An orphan process is adopted by?
+A) The user
+B) init
+C) The kernel module
+D) The shell
+Answer: B
+Explanation: init or systemd.
+
+Q6. Thread creation is cheaper than process creation because threads?
+A) Share the address space
+B) Use more memory
+C) Have no stack
+D) Need a new page table
+Answer: A
+Explanation: They share code and data.
+
+---
+@type: mockTest
+@title: OS Full Mock Test
+@module: Module 1: OS Basics
+@duration: 25
+@positive: 1
+@negative: 0.33
+
+Q1. Which is a system call?
+A) fork
+B) strlen
+C) sqrt
+D) printf
+Answer: A
+
+Q2. The data structure that stores process details is?
+A) PCB
+B) MMU
+C) FAT
+D) TLB
+Answer: A
+
+Q3. Turnaround time equals?
+A) Burst - arrival
+B) Waiting + arrival
+C) Completion - burst
+D) Completion - arrival
+Answer: D
+
+Q4. Which scheduling is optimal for average waiting time?
+A) SJF
+B) Priority
+C) FCFS
+D) RR
+Answer: A
+
+Q5. A mutex allows how many threads in the critical section?
+A) One
+B) Two
+C) Unlimited
+D) None
+Answer: A
+
+Q6. Which is a deadlock prevention method?
+A) Add RAM
+B) Break circular wait
+C) Faster CPU
+D) More threads
+Answer: B
+
+Q7. Which memory allocation causes external fragmentation?
+A) Paging
+B) Contiguous allocation
+C) Both
+D) Neither
+Answer: B
+
+Q8. The banker's algorithm is used for?
+A) Scheduling
+B) Paging
+C) Deadlock avoidance
+D) File storage
+Answer: C
+
+Q9. What does a context switch cost?
+A) Nothing
+B) Memory only
+C) Disk space
+D) Overhead time
+Answer: D
+
+Q10. Which one is a non-preemptive scheduler?
+A) Round Robin
+B) FCFS
+C) SRTF
+D) Preemptive priority
+Answer: B
+
+Q11. Which is shared by threads of one process?
+A) Registers
+B) Program counter
+C) Stack
+D) Heap
+Answer: D
+
+Q12. A zombie process is?
+A) Blocked on IO
+B) Killed by kernel
+C) Finished but still in the process table
+D) Running forever
+Answer: C
+
+Q13. Which file allocation allows direct access without external fragmentation?
+A) Contiguous
+B) Indexed
+C) Neither
+D) Both
+Answer: B
+
+Q14. Spooling is used for?
+A) Paging
+B) Printing and buffering IO
+C) Memory
+D) Scheduling
+Answer: B
+
+Q15. Demand paging loads pages?
+A) All at start
+B) Only when needed
+C) Randomly
+D) Never
+Answer: B
+
+---
+@type: mockTest
+@title: OS Full Mock Test 2
+@module: Module 2: Processes
+@duration: 30
+@positive: 1
+@negative: 0.33
+
+Q1. In a system with 3 frames and reference string 1 2 3 4 1 2 5, FIFO produces how many faults for the first 4 references?
+A) 1
+B) 3
+C) 4
+D) 2
+Answer: C
+
+Q2. The Belady's anomaly occurs in?
+A) Clock
+B) FIFO
+C) Optimal
+D) LRU
+Answer: B
+
+Q3. Which disk scheduling can cause starvation?
+A) C-SCAN
+B) SSTF
+C) LOOK
+D) SCAN
+Answer: B
+
+Q4. Which of these is NOT a necessary condition for deadlock?
+A) Mutual exclusion
+B) Preemption
+C) Circular wait
+D) Hold and wait
+Answer: B
+
+Q5. The page table is stored in?
+A) Cache only
+B) Registers only
+C) Main memory
+D) Disk only
+Answer: C
+
+Q6. Which address is generated by the CPU?
+A) MAC address
+B) Physical address
+C) IP address
+D) Logical address
+Answer: D
+
+Q7. The MMU does what?
+A) Schedules threads
+B) Compiles code
+C) Maps logical to physical addresses
+D) Manages files
+Answer: C
+
+Q8. What is spooling?
+A) Hashing
+B) Scheduling
+C) Buffering IO so it overlaps with computation
+D) Paging
+Answer: C
+
+Q9. Which type of system must respond within a strict deadline?
+A) Time-sharing
+B) Real-time
+C) Distributed
+D) Batch
+Answer: B
+
+Q10. A binary semaphore is similar to?
+A) A page
+B) A counter up to 10
+C) A queue
+D) A mutex
+Answer: D
+
+Q11. Which command creates a new process in Unix?
+A) cat
+B) ls
+C) cd
+D) fork
+Answer: D
+
+Q12. The degree of multiprogramming means?
+A) CPU speed
+B) Disk size
+C) Number of processes in memory
+D) Number of cores
+Answer: C
+
+Q13. Which scheduler selects the process to load into memory from the job pool?
+A) Medium-term
+B) Dispatcher
+C) Long-term scheduler
+D) Short-term scheduler
+Answer: C
+
+Q14. The short-term scheduler is also called?
+A) Job scheduler
+B) Swapper
+C) CPU scheduler
+D) Loader
+Answer: C
+
+Q15. Which page size trade-off is true?
+A) Small pages remove all faults
+B) Page size has no effect
+C) Large pages always better
+D) Small pages reduce internal fragmentation but enlarge the page table
+Answer: D
+
+Q16. The dispatcher is responsible for?
+A) Allocating pages
+B) Choosing the process
+C) Creating files
+D) Giving CPU control to the chosen process
+Answer: D
+
+Q17. Which of the following is a preemptive algorithm?
+A) Non-preemptive priority
+B) FCFS
+C) Non-preemptive SJF
+D) Round Robin
+Answer: D
+
+Q18. Which technique brings a page only when it is referenced?
+A) Segmentation
+B) Demand paging
+C) Pre-paging
+D) Swapping
+Answer: B
+
+Q19. What does the 'wait' (P) operation do on a semaphore?
+A) Decrements it and blocks if it is negative
+B) Resets it
+C) Deletes it
+D) Increments it
+Answer: A
+
+Q20. The critical section problem requires mutual exclusion, progress and?
+A) Speed
+B) Bounded waiting
+C) Priority
+D) Preemption
+Answer: B
+
+Q21. Which one is a kernel-level data structure for a process?
+A) DOM
+B) Stack frame only
+C) PCB
+D) Cookie
+Answer: C
+
+Q22. In Unix, which command shows running processes?
+A) mv
+B) cp
+C) tar
+D) ps
+Answer: D
+
+Q23. Thrashing can be reduced by?
+A) Adding more processes
+B) Reducing RAM
+C) Using FIFO
+D) Reducing the degree of multiprogramming
+Answer: D
+
+Q24. Which memory is fastest?
+A) Disk
+B) Registers
+C) RAM
+D) SSD
+Answer: B
+
+---
+@type: interviewQuestion
+@module: Interview Questions
+Q: Process versus thread?
+A: A process has its own memory space. Threads live inside a process and share its code, data and files but have their own stack and registers, so they are lighter and communicate faster.
+
+Q: What are the four conditions for deadlock?
+A: Mutual exclusion, hold and wait, no preemption and circular wait. All four must hold; removing any one prevents deadlock.
+
+Q: What is virtual memory?
+A: A technique that lets a program use more memory than physically available by keeping only needed pages in RAM and the rest on disk, loading pages on demand.
+
+Q: Explain context switching.
+A: The OS saves the state of the running process in its PCB and loads the state of the next one. It enables multitasking but costs time since no useful work is done meanwhile.
+
+Q: Mutex versus semaphore?
+A: A mutex is a lock owned by one thread that allows only one in the critical section. A semaphore is a counter that allows up to N threads and can be signalled by a different thread.
+
+Q: What is a page fault?
+A: It happens when a program accesses a page that is not in RAM. The OS loads it from disk, possibly replacing another page, then restarts the instruction.
+
+Q: What is a critical section and how do you protect it?
+A: A critical section is code that touches shared data. Protect it with mutual exclusion using a mutex, semaphore or monitor so only one thread runs it at a time.
+
+Q: What is the difference between a mutex and a semaphore?
+A: A mutex is a lock owned by the thread that locked it. A semaphore is a signalling counter that allows up to N concurrent accesses and can be released by another thread.
+
+Q: Explain paging and why it removes external fragmentation.
+A: Memory is split into fixed-size frames and processes into pages of the same size. Any free frame can hold any page, so no large contiguous block is needed.
+
+Q: How does the OS prevent thrashing?
+A: By limiting the degree of multiprogramming, using the working-set model and allocating enough frames per process.
+
+Q: What happens during a system call?
+A: A trap switches the CPU from user mode to kernel mode, the kernel runs the requested service and then returns to user mode.
+
+Q: What is the difference between a zombie and an orphan process?
+A: A zombie has finished but its parent has not collected its exit status. An orphan is still running after its parent has ended and is adopted by init.
+
+Q: Why is SJF not practical?
+A: The CPU burst length is not known in advance; it can only be estimated, for example with exponential averaging.
+
+Q: What are the types of fragmentation?
+A: Internal: wasted space inside an allocated block. External: free memory broken into small non-contiguous holes. Paging removes external fragmentation; compaction reduces it.
+
+---
+@type: video
+@module: OS Basics
+https://www.youtube.com/watch?v=mah3rGStOKE | Operating Systems Full Course for Beginners
+
+---
+@type: video
+@module: Deadlocks
+https://www.youtube.com/watch?v=U08bLZfEcXg | Complete OS Course for Placements: Booting Process and Deadlocks
+
+---
+@type: resource
+@module: Practice and Reading
+https://www.youtube.com/playlist?list=PLqf9emQRQrnILKCBLpTR-YzuHQHA_6QQx | Operating System for Placements (playlist)
+https://www.geeksforgeeks.org/operating-systems/ | GeeksforGeeks Operating Systems

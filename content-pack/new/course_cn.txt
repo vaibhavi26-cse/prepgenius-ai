@@ -1,0 +1,869 @@
+@type: note
+@title: Network Basics and Topologies
+@module: Module 1: Networking Basics
+@subtopic: Basics
+
+A network connects devices to share data. By size: PAN, LAN, MAN and WAN. Topologies: bus, star, ring, mesh and tree. Star is the most common in offices because one failed cable affects only one device, but the central switch is a single point of failure.
+Devices: hub (repeats to all ports), switch (forwards by MAC address), router (forwards between networks by IP address), gateway and modem.
+Switching types: circuit switching (dedicated path) and packet switching (data split into packets, used by the Internet).
+
+---
+@type: note
+@title: OSI and TCP/IP Models
+@module: Module 2: OSI and TCP/IP
+@subtopic: Layers
+
+OSI has seven layers: Physical, Data Link, Network, Transport, Session, Presentation and Application. Remember 'Please Do Not Throw Sausage Pizza Away'.
+TCP/IP has four layers: Link, Internet, Transport and Application. Examples: IP at the network layer, TCP and UDP at the transport layer, HTTP, DNS and SMTP at the application layer.
+Each layer adds its own header as data goes down (encapsulation) and removes it going up. PDUs: bits, frames, packets, segments.
+
+---
+@type: note
+@title: IP Addressing and Subnetting
+@module: Module 3: Network layer
+@subtopic: IP
+
+IPv4 addresses are 32 bits written as four numbers, for example 192.168.1.10. Classes A, B and C have default masks /8, /16 and /24. Private ranges include 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16. IPv6 uses 128 bits.
+Subnetting borrows host bits to create smaller networks. With /26 there are 2^6 = 64 addresses per subnet, 62 usable (minus the network and broadcast addresses).
+NAT lets many private devices share one public IP. ARP maps an IP address to a MAC address.
+
+---
+@type: note
+@title: TCP, UDP and Ports
+@module: Module 4: Transport layer
+@subtopic: Transport
+
+TCP is connection-oriented and reliable: a three-way handshake (SYN, SYN-ACK, ACK), acknowledgements, retransmission, ordering, flow control and congestion control. UDP is connectionless and faster with no guarantee, used for video calls, gaming and DNS.
+Ports identify applications: HTTP 80, HTTPS 443, FTP 21, SSH 22, SMTP 25, DNS 53.
+A socket is an IP address plus a port.
+
+---
+@type: note
+@title: HTTP, DNS and Security
+@module: Module 5: Application layer
+@subtopic: Web
+
+DNS turns domain names into IP addresses. A browser checks its cache, then asks a resolver, which asks root, TLD and authoritative servers.
+HTTP is stateless. Methods: GET reads, POST creates, PUT replaces, DELETE removes. Status codes: 200 OK, 301 redirect, 404 not found, 500 server error. HTTPS is HTTP over TLS, which encrypts data and verifies the server with a certificate.
+A firewall filters traffic by rules; a VPN creates an encrypted tunnel.
+
+---
+@type: note
+@title: Data Link Layer: Error Detection and Access
+@module: Module 2: OSI and TCP/IP
+@subtopic: Data link
+
+The data link layer delivers frames between neighbouring devices. Error detection: parity bit, checksum and CRC (cyclic redundancy check, used in Ethernet). Hamming code can also correct a single-bit error.
+Flow control: stop-and-wait, go-back-N and selective repeat sliding window protocols. Medium access: CSMA/CD (Ethernet, detect collisions), CSMA/CA (Wi-Fi, avoid collisions) and ALOHA.
+A MAC address is a 48-bit hardware address. A switch builds a MAC table by learning source addresses and floods frames with unknown destinations.
+
+---
+@type: note
+@title: Routing Algorithms and Protocols
+@module: Module 3: Network layer
+@subtopic: Routing
+
+Routing finds the best path for packets. Distance vector (Bellman-Ford; RIP) shares the routing table with neighbours and can suffer count-to-infinity. Link state (Dijkstra; OSPF) floods link information so each router builds the full map.
+Interior gateway protocols (RIP, OSPF) work inside one autonomous system; BGP connects autonomous systems across the Internet.
+A routing table lists the destination network, next hop and metric. The longest prefix match decides which entry is used.
+
+---
+@type: note
+@title: IPv6, ICMP and DHCP
+@module: Module 3: Network layer
+@subtopic: Support protocols
+
+IPv6 uses 128-bit addresses written in hexadecimal, removing the need for NAT and simplifying headers. ICMP carries error and control messages; ping and traceroute use it. DHCP automatically gives a device an IP address, subnet mask, gateway and DNS server (steps: discover, offer, request, acknowledge).
+ARP finds a MAC address from an IP address on the local network.
+TTL (time to live) in the IP header is reduced by each router and stops packets from looping forever.
+
+---
+@type: note
+@title: TCP in Depth: Flow and Congestion Control
+@module: Module 4: Transport layer
+@subtopic: TCP
+
+Flow control stops a fast sender from overwhelming a slow receiver, using the receiver's window size. Congestion control reduces the sending rate when the network is overloaded: slow start grows the window exponentially, congestion avoidance grows it linearly, and a loss halves it.
+Connection close uses a four-way handshake (FIN, ACK, FIN, ACK). Sequence numbers allow ordering and retransmission; a timeout triggers resending of unacknowledged data.
+UDP has only an 8-byte header with ports, length and checksum.
+
+---
+@type: note
+@title: Application Layer Protocols
+@module: Module 5: Application layer
+@subtopic: Protocols
+
+HTTP/1.1 reuses connections; HTTP/2 multiplexes many requests over one connection; HTTP/3 runs over QUIC (UDP). Cookies keep state for a stateless protocol. FTP uses two connections (control and data). SMTP sends mail, while POP3 downloads and IMAP syncs mail. DNS uses mostly UDP port 53.
+REST APIs and WebSockets: REST uses request-response; WebSockets keep a two-way connection open for live data such as chat.
+CDNs store copies of content near users to cut delay.
+
+---
+@type: note
+@title: Network Security Basics
+@module: Module 5: Application layer
+@subtopic: Security
+
+Confidentiality (encryption), integrity (hashes and signatures) and authentication (certificates, passwords) are the main goals. Symmetric encryption (AES) uses one shared key and is fast; asymmetric encryption (RSA) uses a public and private key pair and is used for key exchange and signatures.
+TLS combines both: asymmetric cryptography agrees on a key, then fast symmetric encryption protects the data.
+Common attacks: phishing, man-in-the-middle, DDoS, SQL injection and ARP spoofing. Defences include firewalls, HTTPS, VPNs and updates.
+
+---
+@type: mcq
+@title: CN MCQ Set - Easy
+@module: Module 1: Networking Basics
+@difficulty: Easy
+
+Q1. Which device forwards data using MAC addresses?
+A) Router
+B) Repeater
+C) Switch
+D) Hub
+Answer: C
+Explanation: A switch learns MAC addresses per port.
+
+Q2. How many layers does the OSI model have?
+A) 5
+B) 7
+C) 6
+D) 4
+Answer: B
+Explanation: Seven layers.
+
+Q3. Which protocol is connectionless?
+A) TCP
+B) UDP
+C) HTTP
+D) FTP
+Answer: B
+Explanation: UDP sends without a connection.
+
+Q4. Default port of HTTPS?
+A) 80
+B) 25
+C) 443
+D) 21
+Answer: C
+Explanation: HTTPS uses 443.
+
+Q5. DNS is used to?
+A) Route packets
+B) Resolve names to IP addresses
+C) Encrypt data
+D) Assign MAC addresses
+Answer: B
+Explanation: It maps domain names to IPs.
+
+Q6. Which topology has a central device?
+A) Star
+B) Ring
+C) Mesh
+D) Bus
+Answer: A
+Explanation: All nodes connect to a hub or switch.
+
+---
+@type: mcq
+@title: CN MCQ Set - Medium
+@module: Module 3: Network layer
+@difficulty: Medium
+
+Q1. How many usable hosts are in a /26 subnet?
+A) 30
+B) 64
+C) 62
+D) 126
+Answer: C
+Explanation: 64 addresses minus network and broadcast.
+
+Q2. TCP connection setup is called?
+A) Two-way handshake
+B) Four-way handshake
+C) Polling
+D) Three-way handshake
+Answer: D
+Explanation: SYN, SYN-ACK, ACK.
+
+Q3. ARP maps?
+A) MAC to IP
+B) Name to IP
+C) Port to IP
+D) IP to MAC
+Answer: D
+Explanation: It finds the MAC for a given IP.
+
+Q4. Which layer is responsible for routing?
+A) Network
+B) Session
+C) Transport
+D) Data link
+Answer: A
+Explanation: IP lives at the network layer.
+
+Q5. NAT is used to?
+A) Encrypt traffic
+B) Assign ports
+C) Share one public IP among many private devices
+D) Resolve names
+Answer: C
+Explanation: It translates private to public addresses.
+
+Q6. Which HTTP status code means 'not found'?
+A) 200
+B) 500
+C) 404
+D) 301
+Answer: C
+Explanation: 404 means the resource was not found.
+
+---
+@type: mcq
+@title: CN MCQ Set - Data Link and Network
+@module: Module 3: Network layer
+@difficulty: Medium
+
+Q1. Which error detection method is used in Ethernet?
+A) CRC
+B) Parity only
+C) Hamming code
+D) None
+Answer: A
+Explanation: Cyclic redundancy check.
+
+Q2. Which protocol is used by Wi-Fi to avoid collisions?
+A) CSMA/CD
+B) ALOHA
+C) CSMA/CA
+D) Token ring
+Answer: C
+Explanation: Collision avoidance.
+
+Q3. OSPF is which type of routing protocol?
+A) Path vector
+B) Static
+C) Distance vector
+D) Link state
+Answer: D
+Explanation: It uses Dijkstra.
+
+Q4. BGP is used?
+A) For MAC learning
+B) Between autonomous systems
+C) Inside a LAN
+D) For DHCP
+Answer: B
+Explanation: Inter-domain routing.
+
+Q5. DHCP steps are?
+A) Open, Close
+B) Discover, Offer, Request, Acknowledge
+C) Syn, Ack
+D) Query, Reply
+Answer: B
+Explanation: DORA.
+
+Q6. TTL protects against?
+A) Congestion
+B) Spoofing
+C) Collisions
+D) Routing loops
+Answer: D
+Explanation: Packets are discarded at zero.
+
+Q7. ICMP is used by?
+A) SMTP
+B) Ping
+C) SSH
+D) FTP
+Answer: B
+Explanation: Echo request and reply.
+
+Q8. Which address does a switch use?
+A) Port only
+B) URL
+C) MAC
+D) IP
+Answer: C
+Explanation: Layer 2.
+
+---
+@type: mcq
+@title: CN MCQ Set - Transport and Application
+@module: Module 4: Transport layer
+@difficulty: Medium
+
+Q1. Slow start grows the congestion window?
+A) Randomly
+B) Linearly
+C) Constantly
+D) Exponentially
+Answer: D
+Explanation: Doubles each round.
+
+Q2. TCP connection termination uses a?
+A) Broadcast
+B) One message
+C) Two-way handshake
+D) Four-way handshake
+Answer: D
+Explanation: FIN, ACK, FIN, ACK.
+
+Q3. HTTP/3 runs over?
+A) ARP
+B) ICMP
+C) QUIC (UDP)
+D) TCP
+Answer: C
+Explanation: QUIC.
+
+Q4. Which protocol downloads emails to the client?
+A) HTTP
+B) DNS
+C) SMTP
+D) POP3
+Answer: D
+Explanation: POP3.
+
+Q5. Which key does RSA use to verify a signature?
+A) No key
+B) Shared key
+C) Private key
+D) Public key
+Answer: D
+Explanation: The sender signs with the private key.
+
+Q6. A man-in-the-middle attack is stopped mainly by?
+A) Hubs
+B) Larger packets
+C) Faster internet
+D) TLS with certificates
+Answer: D
+Explanation: Authenticates and encrypts.
+
+Q7. UDP header size is?
+A) 4 bytes
+B) 40 bytes
+C) 8 bytes
+D) 20 bytes
+Answer: C
+Explanation: Ports, length and checksum.
+
+Q8. Flow control in TCP uses?
+A) Receiver window
+B) MAC
+C) Router table
+D) DNS
+Answer: A
+Explanation: Receiver tells how much it can accept.
+
+---
+@type: quiz
+@title: CN Quick Quiz - Transport and Web
+@module: Module 4: Transport layer
+@difficulty: Medium
+
+Q1. Which protocol would you choose for live video calls?
+A) TCP
+B) FTP
+C) SMTP
+D) UDP
+Answer: D
+Explanation: Speed matters more than perfect delivery.
+
+Q2. The PDU at the transport layer is called?
+A) Segment
+B) Packet
+C) Bit
+D) Frame
+Answer: A
+Explanation: Segments for TCP, datagrams for UDP.
+
+Q3. HTTP is?
+A) Encrypted
+B) Stateful
+C) Stateless
+D) Connection-less at IP level only
+Answer: C
+Explanation: Each request is independent.
+
+Q4. Which port does SSH use?
+A) 22
+B) 23
+C) 20
+D) 25
+Answer: A
+Explanation: SSH uses port 22.
+
+Q5. Which method is used to create a resource?
+A) GET
+B) TRACE
+C) HEAD
+D) POST
+Answer: D
+Explanation: POST submits data to create.
+
+Q6. TLS provides?
+A) Routing
+B) Only compression
+C) Addressing
+D) Encryption and server authentication
+Answer: D
+Explanation: It secures HTTPS.
+
+---
+@type: quiz
+@title: CN Quick Quiz - Addressing
+@module: Module 3: Network layer
+@difficulty: Easy
+
+Q1. Which is a private IP?
+A) 1.1.1.1
+B) 142.250.0.1
+C) 8.8.4.4
+D) 10.0.0.5
+Answer: D
+Explanation: 10.0.0.0/8.
+
+Q2. What does /24 mean?
+A) 24 routers
+B) 24 hosts
+C) 24 network bits
+D) 24 ports
+Answer: C
+Explanation: The mask 255.255.255.0.
+
+Q3. Broadcast address of 192.168.1.0/24 is?
+A) 192.168.1.1
+B) 255.255.255.255 only
+C) 192.168.0.255
+D) 192.168.1.255
+Answer: D
+Explanation: Host bits all 1.
+
+Q4. How many usable hosts in a /30?
+A) 4
+B) 6
+C) 30
+D) 2
+Answer: D
+Explanation: 4 addresses minus 2.
+
+Q5. Which class has the first octet 128 to 191?
+A) A
+B) B
+C) C
+D) D
+Answer: B
+Explanation: Class B.
+
+Q6. The loopback address range starts at?
+A) 127.0.0.0
+B) 192.0.0.0
+C) 0.0.0.0
+D) 10.0.0.0
+Answer: A
+Explanation: 127.0.0.1 is localhost.
+
+---
+@type: quiz
+@title: CN Quick Quiz - Security
+@module: Module 5: Application layer
+@difficulty: Easy
+
+Q1. AES is a?
+A) Protocol
+B) Symmetric cipher
+C) Hash
+D) Asymmetric cipher
+Answer: B
+Explanation: Same key to encrypt and decrypt.
+
+Q2. Which is a hash function?
+A) RSA
+B) TLS
+C) AES
+D) SHA-256
+Answer: D
+Explanation: SHA-256.
+
+Q3. HTTPS uses port?
+A) 80
+B) 25
+C) 21
+D) 443
+Answer: D
+Explanation: Port 443.
+
+Q4. A firewall?
+A) Filters network traffic
+B) Assigns IPs
+C) Stores files
+D) Routes mail
+Answer: A
+Explanation: It allows or blocks traffic.
+
+Q5. DDoS aims to?
+A) Steal passwords only
+B) Speed up networks
+C) Encrypt data
+D) Make a service unavailable
+Answer: D
+Explanation: Overload with traffic.
+
+Q6. A digital certificate proves?
+A) Speed
+B) Identity of a server
+C) Size of data
+D) Location only
+Answer: B
+Explanation: Issued by a certificate authority.
+
+---
+@type: mockTest
+@title: CN Full Mock Test
+@module: Module 1: Networking Basics
+@duration: 25
+@positive: 1
+@negative: 0.33
+
+Q1. Which layer handles end-to-end delivery?
+A) Network
+B) Data link
+C) Transport
+D) Physical
+Answer: C
+
+Q2. The size of an IPv4 address is?
+A) 32 bits
+B) 128 bits
+C) 64 bits
+D) 48 bits
+Answer: A
+
+Q3. The size of an IPv6 address is?
+A) 32 bits
+B) 64 bits
+C) 128 bits
+D) 256 bits
+Answer: C
+
+Q4. A MAC address is how long?
+A) 32 bits
+B) 48 bits
+C) 64 bits
+D) 128 bits
+Answer: B
+
+Q5. Which device connects two different networks?
+A) Hub
+B) Switch
+C) Router
+D) Repeater
+Answer: C
+
+Q6. Which protocol sends email?
+A) POP3
+B) IMAP
+C) SMTP
+D) HTTP
+Answer: C
+
+Q7. Which class of IPv4 has default mask 255.255.0.0?
+A) B
+B) A
+C) D
+D) C
+Answer: A
+
+Q8. The OSI layer that handles encryption and format is?
+A) Session
+B) Presentation
+C) Transport
+D) Network
+Answer: B
+
+Q9. Congestion control is a feature of?
+A) TCP
+B) IP
+C) ARP
+D) UDP
+Answer: A
+
+Q10. Which one is a private IP address?
+A) 8.8.8.8
+B) 192.168.1.5
+C) 1.1.1.1
+D) 172.217.0.1
+Answer: B
+
+Q11. The command to test connectivity is?
+A) tar
+B) ping
+C) ssh
+D) scp
+Answer: B
+
+Q12. A DNS record that maps a name to an IPv4 address is?
+A) MX
+B) CNAME
+C) A
+D) TXT
+Answer: C
+
+Q13. CRC is used at which layer for error detection?
+A) Session
+B) Network
+C) Data link
+D) Application
+Answer: C
+
+Q14. Which topology has the highest redundancy?
+A) Star
+B) Bus
+C) Ring
+D) Mesh
+Answer: D
+
+Q15. The loopback address is?
+A) 192.168.0.1
+B) 10.0.0.1
+C) 255.255.255.0
+D) 127.0.0.1
+Answer: D
+
+---
+@type: mockTest
+@title: CN Full Mock Test 2
+@module: Module 3: Network layer
+@duration: 30
+@positive: 1
+@negative: 0.33
+
+Q1. Which layer does a router operate at?
+A) Network
+B) Physical
+C) Application
+D) Data link
+Answer: A
+
+Q2. A /27 subnet has how many addresses?
+A) 27
+B) 32
+C) 16
+D) 64
+Answer: B
+
+Q3. Which protocol resolves an IP address to a MAC address?
+A) RARP only
+B) DHCP
+C) ARP
+D) DNS
+Answer: C
+
+Q4. Which one is a distance vector protocol?
+A) BGP
+B) IS-IS
+C) RIP
+D) OSPF
+Answer: C
+
+Q5. Which command traces the route to a host?
+A) netstat
+B) ssh
+C) ping
+D) traceroute
+Answer: D
+
+Q6. The three-way handshake's second message is?
+A) RST
+B) SYN-ACK
+C) FIN
+D) ACK
+Answer: B
+
+Q7. Which protocol provides secure remote login?
+A) HTTP
+B) SSH
+C) Telnet
+D) FTP
+Answer: B
+
+Q8. Which of these is a connection-oriented protocol?
+A) TCP
+B) IP
+C) ICMP
+D) UDP
+Answer: A
+
+Q9. Which header field limits the lifetime of an IP packet?
+A) TTL
+B) ToS
+C) Flags
+D) Checksum
+Answer: A
+
+Q10. CSMA/CD is used in?
+A) Satellite
+B) Bluetooth
+C) Wired Ethernet
+D) Wi-Fi
+Answer: C
+
+Q11. Which port does DNS use by default?
+A) 80
+B) 110
+C) 143
+D) 53
+Answer: D
+
+Q12. Which record type gives the mail servers of a domain?
+A) PTR
+B) NS
+C) A
+D) MX
+Answer: D
+
+Q13. What is the maximum value of an IPv4 octet?
+A) 1024
+B) 256
+C) 255
+D) 127
+Answer: C
+
+Q14. What does NAT change in a packet?
+A) The protocol
+B) The source or destination IP address
+C) The MAC address only
+D) The payload
+Answer: B
+
+Q15. Which technology gives a private encrypted tunnel over the Internet?
+A) DNS
+B) DHCP
+C) NAT
+D) VPN
+Answer: D
+
+Q16. Which topology uses a single backbone cable?
+A) Bus
+B) Mesh
+C) Ring
+D) Star
+Answer: A
+
+Q17. Which layer adds a header with port numbers?
+A) Transport
+B) Network
+C) Data link
+D) Physical
+Answer: A
+
+Q18. What is the default subnet mask of Class C?
+A) 255.255.255.0
+B) 255.255.255.255
+C) 255.0.0.0
+D) 255.255.0.0
+Answer: A
+
+Q19. Which is the best protocol for downloading large files reliably?
+A) ARP
+B) TCP-based HTTP
+C) ICMP
+D) UDP only
+Answer: B
+
+Q20. Which device regenerates a weak signal?
+A) Repeater
+B) Router
+C) Firewall
+D) DNS server
+Answer: A
+
+Q21. Which fields does a TCP segment include?
+A) MAC address
+B) Cookie
+C) Sequence and acknowledgement numbers
+D) URL
+Answer: C
+
+Q22. A web page request is sent using which HTTP method by default?
+A) GET
+B) POST
+C) DELETE
+D) PUT
+Answer: A
+
+Q23. What does the checksum do?
+A) Compresses
+B) Routes
+C) Detects errors
+D) Encrypts
+Answer: C
+
+Q24. What is a socket?
+A) IP address plus port
+B) MAC plus IP
+C) URL plus port
+D) Domain only
+Answer: A
+
+---
+@type: interviewQuestion
+@module: Interview Questions
+Q: What happens when you type a URL in the browser?
+A: The browser checks its DNS cache and resolves the domain to an IP, opens a TCP connection (three-way handshake) and a TLS session for HTTPS, sends an HTTP request, the server replies and the browser renders the page.
+
+Q: TCP versus UDP?
+A: TCP is reliable, ordered and connection-oriented with flow and congestion control. UDP is connectionless and fast with no delivery guarantee. TCP suits web and email; UDP suits streaming, gaming and DNS.
+
+Q: Explain the OSI model briefly.
+A: Seven layers: physical, data link, network, transport, session, presentation, application. Each layer serves the one above and uses the one below, which keeps networking modular.
+
+Q: Router versus switch?
+A: A switch connects devices inside one network using MAC addresses. A router connects different networks and forwards packets using IP addresses.
+
+Q: What is subnetting?
+A: Dividing a network into smaller subnets by borrowing host bits. It improves security and traffic control and uses addresses efficiently.
+
+Q: What is the difference between HTTP and HTTPS?
+A: HTTPS is HTTP over TLS: the data is encrypted and the server is verified with a certificate, so it cannot be easily read or tampered with.
+
+Q: Explain the difference between a hub, a switch and a router.
+A: A hub repeats bits to every port. A switch forwards frames to the right port using MAC addresses. A router forwards packets between different networks using IP addresses.
+
+Q: What is DHCP and why is it useful?
+A: It automatically assigns IP addresses, masks, gateways and DNS servers to devices, so nobody has to configure each device by hand and address clashes are avoided.
+
+Q: Explain TCP congestion control.
+A: TCP slowly increases its sending window (slow start, then linear growth) and reduces it sharply when packets are lost, to share the network fairly and avoid overload.
+
+Q: What is the difference between symmetric and asymmetric encryption?
+A: Symmetric uses one shared secret key and is fast. Asymmetric uses a public and private key pair; it is slower and used for key exchange and signatures. TLS uses both.
+
+Q: How does DNS work?
+A: A resolver checks its cache, then asks a root server, a top-level domain server and finally the domain's authoritative server, which returns the IP address. Results are cached for a time-to-live period.
+
+Q: What is NAT?
+A: Network Address Translation lets many devices on a private network share a single public IP by rewriting addresses and ports in packets.
+
+Q: What is a VPN?
+A: A virtual private network creates an encrypted tunnel across a public network so traffic is private and appears to come from the VPN's location.
+
+Q: What is the difference between a MAC address and an IP address?
+A: A MAC address is a fixed hardware address used inside a local network. An IP address is a logical address used to route packets across networks and it can change.
+
+---
+@type: video
+@module: Networking Basics
+https://www.youtube.com/watch?v=1L4QxwMZtyk | Computer Networks: The Only Course You Need
+
+---
+@type: video
+@module: OSI and TCP/IP
+https://www.youtube.com/watch?v=ATbouXQQ-Ks | Computer Networks Explained: OSI, TCP/IP, IP Addressing, Subnetting
+https://www.youtube.com/watch?v=DAFooyXv2B0 | Computer Networks Simplified: OSI and TCP/IP Models
+
+---
+@type: resource
+@module: Practice and Reading
+https://www.youtube.com/playlist?list=PLWkguCWKqN9MdQXjSM5DE17NU7_RQA_MH | Computer Networking Full Course (playlist)
+https://www.geeksforgeeks.org/computer-network-tutorials/ | GeeksforGeeks Computer Network

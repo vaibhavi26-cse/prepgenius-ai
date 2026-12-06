@@ -1,0 +1,225 @@
+@type: note
+@title: OSI and TCP/IP Models
+@module: Module 1: Models
+@subtopic: OSI and TCP/IP Models
+
+OSI has 7 layers: Physical, Data Link, Network, Transport, Session, Presentation, Application. TCP/IP groups these into 4 or 5 layers.
+Important devices: Hub (layer 1), Switch (layer 2), Router (layer 3).
+
+---
+@type: note
+@title: TCP, UDP, DNS and HTTP
+@module: Module 2: Protocols
+@subtopic: TCP, UDP, DNS and HTTP
+
+TCP is reliable and connection-oriented (three-way handshake: SYN, SYN-ACK, ACK). UDP is fast and connectionless.
+DNS converts domain names to IP addresses. HTTP uses port 80 and HTTPS uses port 443 with TLS encryption.
+
+---
+@type: mcq
+@title: CN MCQ Set - Easy
+@module: Module 1: Models
+@difficulty: Easy
+
+Q1. What is the default port of HTTP?
+A) 443
+B) 25
+C) 21
+D) 80
+Answer: D
+Explanation: HTTPS uses 443.
+
+Q2. Which protocol translates domain names to IP addresses?
+A) DNS
+B) SMTP
+C) DHCP
+D) FTP
+Answer: A
+Explanation: DNS is the internet phone book.
+
+
+---
+@type: mcq
+@title: CN MCQ Set - Medium
+@module: Module 1: Models
+@difficulty: Medium
+
+Q1. Which protocol is connectionless?
+A) HTTP
+B) FTP
+C) UDP
+D) TCP
+Answer: C
+Explanation: UDP sends datagrams without a handshake.
+
+Q2. How long is an IPv4 address?
+A) 48 bits
+B) 128 bits
+C) 64 bits
+D) 32 bits
+Answer: D
+Explanation: IPv6 uses 128 bits.
+
+Q3. Which layer is responsible for routing?
+A) Transport layer
+B) Session layer
+C) Data link layer
+D) Network layer
+Answer: D
+Explanation: IP works at the network layer.
+
+Q4. What is the default port of HTTPS?
+A) 443
+B) 22
+C) 80
+D) 53
+Answer: A
+Explanation: HTTP over TLS.
+
+Q5. How many bits are in a MAC address?
+A) 48
+B) 64
+C) 32
+D) 128
+Answer: A
+Explanation: It is written as six hexadecimal pairs.
+
+
+---
+@type: mcq
+@title: CN MCQ Set - Hard
+@module: Module 1: Models
+@difficulty: Hard
+
+Q1. What is the TCP three-way handshake order?
+A) SYN, ACK, SYN-ACK
+B) SYN, FIN, ACK
+C) ACK, SYN, FIN
+D) SYN, SYN-ACK, ACK
+Answer: D
+Explanation: Client SYN, server SYN-ACK, client ACK.
+
+Q2. Which device works at layer 3 of the OSI model?
+A) Repeater
+B) Hub
+C) Router
+D) Switch
+Answer: C
+Explanation: Routers forward packets using IP addresses.
+
+Q3. Which protocol is used to SEND email?
+A) ARP
+B) SNMP
+C) FTP
+D) SMTP
+Answer: D
+Explanation: POP3 and IMAP retrieve email.
+
+
+---
+@type: quiz
+@title: CN Practice Quiz
+@module: Module 1: Models
+@difficulty: Medium
+
+Q1. What is the default port of HTTP?
+A) 25
+B) 443
+C) 21
+D) 80
+Answer: D
+Explanation: HTTPS uses 443.
+
+Q2. Which protocol translates domain names to IP addresses?
+A) SMTP
+B) DNS
+C) DHCP
+D) FTP
+Answer: B
+Explanation: DNS is the internet phone book.
+
+Q3. Which protocol is connectionless?
+A) FTP
+B) HTTP
+C) UDP
+D) TCP
+Answer: C
+Explanation: UDP sends datagrams without a handshake.
+
+Q4. How long is an IPv4 address?
+A) 32 bits
+B) 48 bits
+C) 128 bits
+D) 64 bits
+Answer: A
+Explanation: IPv6 uses 128 bits.
+
+Q5. Which layer is responsible for routing?
+A) Session layer
+B) Transport layer
+C) Network layer
+D) Data link layer
+Answer: C
+Explanation: IP works at the network layer.
+
+Q6. What is the default port of HTTPS?
+A) 53
+B) 80
+C) 22
+D) 443
+Answer: D
+Explanation: HTTP over TLS.
+
+Q7. How many bits are in a MAC address?
+A) 48
+B) 64
+C) 128
+D) 32
+Answer: A
+Explanation: It is written as six hexadecimal pairs.
+
+Q8. What is the TCP three-way handshake order?
+A) SYN, ACK, SYN-ACK
+B) ACK, SYN, FIN
+C) SYN, SYN-ACK, ACK
+D) SYN, FIN, ACK
+Answer: C
+Explanation: Client SYN, server SYN-ACK, client ACK.
+
+Q9. Which device works at layer 3 of the OSI model?
+A) Repeater
+B) Switch
+C) Hub
+D) Router
+Answer: D
+Explanation: Routers forward packets using IP addresses.
+
+Q10. Which protocol is used to SEND email?
+A) SNMP
+B) SMTP
+C) FTP
+D) ARP
+Answer: B
+Explanation: POP3 and IMAP retrieve email.
+
+
+---
+@type: interviewQuestion
+@module: Module 1: Models
+Q: TCP vs UDP?
+A: TCP is reliable, ordered and connection-oriented; UDP is fast, connectionless and gives no guarantee. TCP for web and email, UDP for streaming and games.
+
+Q: What happens when you type a URL in the browser?
+A: DNS finds the IP, a TCP and TLS connection is made, an HTTP request is sent, the server responds with HTML and the browser renders it.
+
+Q: HTTP vs HTTPS?
+A: HTTPS is HTTP over TLS: it encrypts data and authenticates the server with a certificate.
+
+Q: What is DNS?
+A: The system that translates domain names into IP addresses using resolvers and name servers with caching.
+
+Q: IP address vs MAC address?
+A: An IP address is a logical network-layer address that can change. A MAC address is a physical address of the network card.
+
+Q: What is subnetting and NAT?
+A: Subnetting splits a network into smaller ones using a mask. NAT lets many private addresses share one public IP.

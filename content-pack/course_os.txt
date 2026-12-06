@@ -1,0 +1,225 @@
+@type: note
+@title: Process, Thread and Scheduling
+@module: Module 1: Processes
+@subtopic: Process, Thread and Scheduling
+
+A process is a program in execution with its own memory. A thread is a lightweight unit inside a process sharing its memory.
+Scheduling: FCFS (simple, convoy effect), SJF (minimum waiting time, can starve), Round Robin (fair, uses time quantum), Priority (needs aging to avoid starvation).
+
+---
+@type: note
+@title: Paging, Virtual Memory and Deadlock
+@module: Module 2: Memory and Deadlock
+@subtopic: Paging, Virtual Memory and Deadlock
+
+Paging splits memory into fixed-size pages mapped by a page table. Virtual memory loads pages on demand; a page fault brings a missing page from disk. Too many faults cause thrashing.
+Deadlock needs four conditions together: mutual exclusion, hold and wait, no preemption and circular wait.
+
+---
+@type: mcq
+@title: OS MCQ Set - Easy
+@module: Module 1: Processes
+@difficulty: Easy
+
+Q1. Which of these is NOT an operating system?
+A) Windows
+B) Linux
+C) MySQL
+D) macOS
+Answer: C
+Explanation: MySQL is a database.
+
+Q2. A program in execution is called a:
+A) Compiler
+B) Process
+C) Kernel
+D) File
+Answer: B
+Explanation: A process is a running program with its own resources.
+
+
+---
+@type: mcq
+@title: OS MCQ Set - Medium
+@module: Module 1: Processes
+@difficulty: Medium
+
+Q1. Which scheduling algorithm uses a time quantum?
+A) FCFS
+B) Priority
+C) SJF
+D) Round Robin
+Answer: D
+Explanation: Each process gets a fixed slice in turn.
+
+Q2. Which is NOT a necessary condition for deadlock?
+A) Preemption
+B) Mutual exclusion
+C) Circular wait
+D) Hold and wait
+Answer: A
+Explanation: Deadlock needs NO preemption.
+
+Q3. A page fault occurs when:
+A) A file is missing
+B) The page is not in RAM
+C) The disk is full
+D) The CPU overheats
+Answer: B
+Explanation: The OS must load the page from disk.
+
+Q4. Which tool is used to solve the critical-section problem?
+A) Loader
+B) Compiler
+C) Linker
+D) Semaphore
+Answer: D
+Explanation: Semaphores and mutexes control access.
+
+Q5. Threads of the same process share:
+A) Program counter
+B) Code and data memory
+C) Registers
+D) Stack
+Answer: B
+Explanation: Each thread has its own stack and registers.
+
+Q6. Which scheduling algorithm can starve long jobs?
+A) None
+B) FCFS
+C) SJF
+D) Round Robin
+Answer: C
+Explanation: Shorter jobs keep arriving first.
+
+
+---
+@type: mcq
+@title: OS MCQ Set - Hard
+@module: Module 1: Processes
+@difficulty: Hard
+
+Q1. Thrashing means:
+A) Disk failure
+B) CPU overheating
+C) Deadlock
+D) Excessive paging that slows the system
+Answer: D
+Explanation: The OS spends more time swapping than executing.
+
+Q2. Belady's anomaly occurs in:
+A) None
+B) Optimal
+C) LRU
+D) FIFO page replacement
+Answer: D
+Explanation: More frames can cause more faults under FIFO.
+
+
+---
+@type: quiz
+@title: OS Practice Quiz
+@module: Module 1: Processes
+@difficulty: Medium
+
+Q1. Which of these is NOT an operating system?
+A) Linux
+B) macOS
+C) Windows
+D) MySQL
+Answer: D
+Explanation: MySQL is a database.
+
+Q2. A program in execution is called a:
+A) Process
+B) File
+C) Kernel
+D) Compiler
+Answer: A
+Explanation: A process is a running program with its own resources.
+
+Q3. Which scheduling algorithm uses a time quantum?
+A) SJF
+B) Priority
+C) FCFS
+D) Round Robin
+Answer: D
+Explanation: Each process gets a fixed slice in turn.
+
+Q4. Which is NOT a necessary condition for deadlock?
+A) Circular wait
+B) Hold and wait
+C) Mutual exclusion
+D) Preemption
+Answer: D
+Explanation: Deadlock needs NO preemption.
+
+Q5. A page fault occurs when:
+A) A file is missing
+B) The page is not in RAM
+C) The CPU overheats
+D) The disk is full
+Answer: B
+Explanation: The OS must load the page from disk.
+
+Q6. Which tool is used to solve the critical-section problem?
+A) Compiler
+B) Loader
+C) Semaphore
+D) Linker
+Answer: C
+Explanation: Semaphores and mutexes control access.
+
+Q7. Threads of the same process share:
+A) Code and data memory
+B) Program counter
+C) Registers
+D) Stack
+Answer: A
+Explanation: Each thread has its own stack and registers.
+
+Q8. Which scheduling algorithm can starve long jobs?
+A) FCFS
+B) SJF
+C) Round Robin
+D) None
+Answer: B
+Explanation: Shorter jobs keep arriving first.
+
+Q9. Thrashing means:
+A) Excessive paging that slows the system
+B) CPU overheating
+C) Disk failure
+D) Deadlock
+Answer: A
+Explanation: The OS spends more time swapping than executing.
+
+Q10. Belady's anomaly occurs in:
+A) LRU
+B) None
+C) Optimal
+D) FIFO page replacement
+Answer: D
+Explanation: More frames can cause more faults under FIFO.
+
+
+---
+@type: interviewQuestion
+@module: Module 1: Processes
+Q: What is the difference between a process and a thread?
+A: A process is a program in execution with its own address space. A thread is a lightweight unit inside a process sharing its memory.
+
+Q: What are the conditions for deadlock?
+A: Mutual exclusion, hold and wait, no preemption and circular wait, all together.
+
+Q: Explain CPU scheduling algorithms.
+A: FCFS runs in arrival order, SJF runs the shortest job first, Round Robin gives each process a time quantum and Priority runs the highest priority first.
+
+Q: What is virtual memory?
+A: A technique that lets a process use more memory than RAM by keeping only needed pages in RAM and the rest on disk.
+
+Q: Mutex vs semaphore?
+A: A mutex is a lock owned by one thread. A semaphore is a counter used to control access to a limited number of resources.
+
+Q: What is a context switch?
+A: Saving the state of the running process and loading the saved state of another so the CPU can switch between them.

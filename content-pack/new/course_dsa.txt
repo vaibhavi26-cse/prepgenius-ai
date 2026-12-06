@@ -1,0 +1,982 @@
+@type: note
+@title: Complexity and Big-O
+@module: Module 1: Fundamentals
+@subtopic: Time and space complexity
+
+Big-O describes how running time or memory grows as the input size n grows. Common classes from fastest to slowest: O(1), O(log n), O(n), O(n log n), O(n^2), O(2^n).
+How to find it: count the loops. One loop over n is O(n). A loop inside a loop is O(n^2). Halving the input every step is O(log n). Drop constants and smaller terms: 3n + 10 is O(n).
+Worst case is what interviewers usually ask for. Always state both time and space complexity, for example: 'merge sort is O(n log n) time and O(n) extra space'.
+
+---
+@type: note
+@title: Arrays and Strings
+@module: Module 2: Linear structures
+@subtopic: Arrays
+
+An array keeps elements in contiguous memory, so reading arr[i] is O(1). Inserting or deleting in the middle is O(n) because elements must shift.
+Two common patterns: two pointers (one at each end, or a slow and a fast pointer) and the sliding window (keep a window of size k and move it one step at a time instead of recomputing). Both turn many O(n^2) brute-force answers into O(n).
+Strings behave like arrays of characters. Remember that in many languages strings are immutable, so building a string in a loop is costly; use a list or builder.
+
+---
+@type: note
+@title: Linked Lists, Stacks and Queues
+@module: Module 2: Linear structures
+@subtopic: Linked structures
+
+Linked list: nodes joined by pointers. Insert or delete at a known node is O(1); access by position is O(n). Types: singly, doubly and circular. Classic tricks: slow and fast pointers find the middle or detect a cycle; reversing a list needs three pointers (prev, curr, next).
+Stack: last in, first out. Used for undo, function calls and matching brackets. Queue: first in, first out. Used for scheduling and BFS. A deque allows insert and delete at both ends.
+Monotonic stack is a stack kept in sorted order; it solves 'next greater element' style questions in O(n).
+
+---
+@type: note
+@title: Searching and Sorting
+@module: Module 3: Algorithms
+@subtopic: Binary search and sorting
+
+Binary search needs sorted data. Compare with the middle element and discard half each time: O(log n). It also works on an answer range ('smallest speed that finishes in time').
+Sorting: bubble, selection and insertion sort are O(n^2). Merge sort is O(n log n) always and stable, but needs O(n) extra space. Quick sort is O(n log n) on average and O(n^2) in the worst case, and sorts in place. Heap sort is O(n log n) in place but not stable.
+A sort is stable if equal elements keep their original order.
+
+---
+@type: note
+@title: Trees and Graphs
+@module: Module 4: Trees and graphs
+@subtopic: Traversals
+
+Binary tree traversals: inorder (left, root, right) gives sorted order for a BST; preorder (root, left, right); postorder (left, right, root); level order uses a queue. A balanced BST gives O(log n) search, insert and delete; a skewed one degrades to O(n).
+Graphs are stored as an adjacency list (best for sparse graphs) or an adjacency matrix. BFS uses a queue and finds the shortest path in an unweighted graph; DFS uses recursion or a stack and is used for cycle detection, components and topological sort.
+Dijkstra finds shortest paths with non-negative weights using a min-heap in O((V + E) log V).
+
+---
+@type: note
+@title: Recursion and Dynamic Programming
+@module: Module 5: Dynamic programming
+@subtopic: DP basics
+
+Recursion solves a problem by solving smaller copies of it. Every recursive solution needs a base case and a step that moves toward it.
+Dynamic programming applies when a problem has overlapping subproblems and optimal substructure. Top-down: recursion plus a cache (memoization). Bottom-up: fill a table (tabulation). Fibonacci falls from O(2^n) to O(n) with memoization.
+To design DP: define the state, write the recurrence, set the base cases, decide the order, then optimise the space. Classics: climbing stairs, knapsack, longest common subsequence, coin change.
+
+---
+@type: note
+@title: Hashing and Hash Maps
+@module: Module 2: Linear structures
+@subtopic: Hashing
+
+A hash function turns a key into an array index. A hash map gives average O(1) insert, search and delete. Two keys can land on the same index; this is a collision. Chaining stores colliding keys in a list at that index; open addressing probes for the next free slot (linear, quadratic or double hashing).
+Load factor = items / table size. When it grows too large the table is resized and rehashed to keep operations fast.
+Typical uses: counting frequencies, finding duplicates, two-sum, grouping anagrams and caching. A hash set stores only keys. Hash maps give no ordering; use a tree map when you need sorted keys.
+
+---
+@type: note
+@title: Heaps and Priority Queues
+@module: Module 4: Trees and graphs
+@subtopic: Heaps
+
+A binary heap is a complete binary tree stored in an array. In a min-heap every parent is smaller than its children, so the minimum is at the root. Insert and remove-min take O(log n); peek takes O(1); building a heap from n items takes O(n).
+Index rules (0-based): parent (i - 1)/2, left child 2i + 1, right child 2i + 2.
+Uses: priority queues, Dijkstra, top-k elements (keep a min-heap of size k), merging k sorted lists and finding a running median with two heaps.
+
+---
+@type: note
+@title: Binary Search Trees, AVL and Tries
+@module: Module 4: Trees and graphs
+@subtopic: BST
+
+A BST keeps smaller keys on the left and larger on the right, so search, insert and delete are O(h), where h is the height. A sorted insertion order makes a BST skewed (h = n). AVL and red-black trees stay balanced using rotations, keeping h = O(log n).
+An AVL tree allows a balance factor (left height - right height) of -1, 0 or 1. Rotations: LL, RR, LR and RL.
+A trie stores strings character by character. Search and insert take O(length of word) regardless of how many words are stored. Used for autocomplete and prefix search.
+
+---
+@type: note
+@title: Greedy Algorithms
+@module: Module 3: Algorithms
+@subtopic: Greedy
+
+A greedy algorithm makes the best local choice at each step and never reconsiders. It works only when the problem has the greedy-choice property and optimal substructure.
+Classics: activity selection (sort by finish time), fractional knapsack (sort by value per weight), Huffman coding, coin change with canonical coins, and minimum spanning trees with Kruskal and Prim.
+Greedy fails on 0/1 knapsack and on coin change with odd coin sets (coins 1, 3, 4 for amount 6: greedy gives 4 + 1 + 1 but 3 + 3 is better); use dynamic programming there.
+
+---
+@type: note
+@title: Backtracking
+@module: Module 5: Dynamic programming
+@subtopic: Backtracking
+
+Backtracking builds a solution step by step and undoes (backtracks) a step when it leads to a dead end. It explores a decision tree and prunes branches that cannot work.
+Template: choose, explore, un-choose. Classics: permutations, subsets, N-Queens, Sudoku, word search and combination sum.
+Without pruning the cost is exponential, for example O(n!) for permutations. Good pruning conditions are what make backtracking usable in practice.
+
+---
+@type: note
+@title: Graph Algorithms: MST and Topological Sort
+@module: Module 4: Trees and graphs
+@subtopic: Graphs
+
+A spanning tree connects all V vertices with V - 1 edges and no cycle. A minimum spanning tree (MST) has the smallest total weight. Kruskal sorts edges and adds the cheapest edge that does not form a cycle, using union-find; it runs in O(E log E). Prim grows the tree from one vertex using a min-heap; O(E log V).
+Topological sort orders the vertices of a DAG so every edge goes from earlier to later. Kahn's algorithm repeatedly removes vertices with in-degree 0; it also detects cycles.
+Bellman-Ford handles negative edge weights in O(VE); Floyd-Warshall finds all-pairs shortest paths in O(V^3).
+
+---
+@type: note
+@title: Bit Manipulation and Math Tricks
+@module: Module 3: Algorithms
+@subtopic: Bits
+
+Operators: AND (&), OR (|), XOR (^), NOT (~), left shift (<<) and right shift (>>). x << 1 doubles a number; x >> 1 halves it.
+Tricks: x & 1 checks if a number is odd; x & (x - 1) clears the lowest set bit; a number is a power of two when x > 0 and x & (x - 1) == 0; XOR of a number with itself is 0, so XOR over an array finds the single non-repeating element.
+Math: GCD by Euclid (gcd(a, b) = gcd(b, a % b)), sieve of Eratosthenes for primes in O(n log log n) and modular arithmetic for large results.
+
+---
+@type: note
+@title: Common Interview Patterns
+@module: Module 5: Dynamic programming
+@subtopic: Patterns
+
+Recognise the pattern, then pick the tool. Sorted array or answer range: binary search. Subarray or substring with a condition: sliding window. Pairs in a sorted array: two pointers. Parent-child or dependency order: DFS, BFS or topological sort. Top k or kth largest: heap. Count ways or min cost with choices: dynamic programming. Generate all possibilities: backtracking. Prefix sums answer range-sum queries in O(1) after O(n) preparation.
+Always discuss: brute force, optimisation, complexity and edge cases (empty input, one element, duplicates, negative numbers).
+
+---
+@type: mcq
+@title: DSA MCQ Set - Easy
+@module: Module 1: Fundamentals
+@difficulty: Easy
+
+Q1. Which data structure follows the LIFO principle?
+A) Tree
+B) Stack
+C) Queue
+D) Array
+Answer: B
+Explanation: The last element pushed is the first one popped.
+
+Q2. What is the time complexity of reading an array element by index?
+A) O(log n)
+B) O(1)
+C) O(n)
+D) O(n^2)
+Answer: B
+Explanation: Indexing jumps straight to the address.
+
+Q3. What is the worst-case time complexity of binary search?
+A) O(1)
+B) O(log n)
+C) O(n log n)
+D) O(n)
+Answer: B
+Explanation: The range halves at every step.
+
+Q4. Which traversal of a binary search tree gives sorted order?
+A) Postorder
+B) Level order
+C) Inorder
+D) Preorder
+Answer: C
+Explanation: Left, root, right visits keys in ascending order.
+
+Q5. Which structure is used in BFS?
+A) Array only
+B) Stack
+C) Queue
+D) Heap
+Answer: C
+Explanation: BFS visits level by level, which needs FIFO order.
+
+Q6. Which of these is NOT a linear data structure?
+A) Tree
+B) Stack
+C) Queue
+D) Linked list
+Answer: A
+Explanation: A tree is hierarchical.
+
+---
+@type: mcq
+@title: DSA MCQ Set - Medium
+@module: Module 3: Algorithms
+@difficulty: Medium
+
+Q1. Which sorting algorithm is stable and always O(n log n)?
+A) Quick sort
+B) Merge sort
+C) Heap sort
+D) Selection sort
+Answer: B
+Explanation: Merge sort keeps equal items in order and never degrades.
+
+Q2. Which technique finds a cycle in a linked list using O(1) space?
+A) Slow and fast pointers
+B) Sorting
+C) Recursion
+D) Hash set
+Answer: A
+Explanation: If a cycle exists the fast pointer meets the slow one.
+
+Q3. What is the worst-case time of quick sort?
+A) O(n log n)
+B) O(n)
+C) O(log n)
+D) O(n^2)
+Answer: D
+Explanation: A bad pivot on sorted input splits the array unevenly.
+
+Q4. Which algorithm finds shortest paths with non-negative edge weights?
+A) Prim
+B) Dijkstra
+C) Kruskal
+D) Topological sort
+Answer: B
+Explanation: Dijkstra relaxes edges using a min-heap.
+
+Q5. Memoization mainly removes which problem in recursion?
+A) Large inputs
+B) Repeated subproblems
+C) Base cases
+D) Stack overflow
+Answer: B
+Explanation: Results of overlapping subproblems are cached.
+
+Q6. Which structure gives the next greater element in O(n)?
+A) Hash map
+B) Monotonic stack
+C) Trie
+D) Binary heap
+Answer: B
+Explanation: Each element is pushed and popped once.
+
+---
+@type: mcq
+@title: DSA MCQ Set - Hashing and Heaps
+@module: Module 2: Linear structures
+@difficulty: Medium
+
+Q1. Average time to search in a hash table is?
+A) O(log n)
+B) O(1)
+C) O(n log n)
+D) O(n)
+Answer: B
+Explanation: A good hash spreads keys evenly.
+
+Q2. Which technique resolves collisions by storing items in a list at the slot?
+A) Rehashing
+B) Sorting
+C) Probing
+D) Chaining
+Answer: D
+Explanation: Chaining keeps a linked list per slot.
+
+Q3. The minimum of a min-heap is found at?
+A) Last leaf
+B) Root
+C) Middle
+D) Any leaf
+Answer: B
+Explanation: The root is always the smallest.
+
+Q4. Time to build a heap from n items is?
+A) O(log n)
+B) O(n)
+C) O(n log n)
+D) O(n^2)
+Answer: B
+Explanation: Bottom-up heapify is linear.
+
+Q5. In a 0-indexed array heap the left child of index i is?
+A) i + 1
+B) 2i + 1
+C) 2i
+D) 2i + 2
+Answer: B
+Explanation: Left child is 2i + 1.
+
+Q6. Which structure suits finding the top k largest elements?
+A) Stack
+B) Min-heap of size k
+C) Hash set
+D) Queue
+Answer: B
+Explanation: Keep the k largest; drop the smallest.
+
+Q7. What does load factor measure?
+A) Memory in bytes
+B) Items / table size
+C) Collisions only
+D) Hash speed
+Answer: B
+Explanation: It decides when to resize.
+
+Q8. Which is true about hash maps?
+A) They give average O(1) lookup
+B) They need sorted input
+C) They use binary search
+D) They keep keys sorted
+Answer: A
+Explanation: Order is not maintained.
+
+---
+@type: mcq
+@title: DSA MCQ Set - Trees and Graphs
+@module: Module 4: Trees and graphs
+@difficulty: Medium
+
+Q1. A balanced BST of n nodes has height about?
+A) n
+B) n^2
+C) sqrt n
+D) log n
+Answer: D
+Explanation: Balanced means O(log n).
+
+Q2. Which rotation fixes a left-left imbalance in AVL?
+A) Right rotation
+B) Right-left
+C) Left-right
+D) Left rotation
+Answer: A
+Explanation: LL imbalance needs one right rotation.
+
+Q3. Which data structure stores strings by prefix?
+A) Heap
+B) Stack
+C) Queue
+D) Trie
+Answer: D
+Explanation: Tries share common prefixes.
+
+Q4. Kruskal's algorithm uses which structure to avoid cycles?
+A) Queue
+B) Heap only
+C) Union-find
+D) Stack
+Answer: C
+Explanation: Union-find tracks connected components.
+
+Q5. A spanning tree of V vertices has how many edges?
+A) 2V
+B) V + 1
+C) V - 1
+D) V
+Answer: C
+Explanation: It connects all vertices without a cycle.
+
+Q6. Which algorithm handles negative edge weights?
+A) Prim
+B) Dijkstra
+C) Kruskal
+D) Bellman-Ford
+Answer: D
+Explanation: Bellman-Ford relaxes edges V - 1 times.
+
+Q7. Topological sort exists only for?
+A) Any graph
+B) Cyclic graphs
+C) Directed acyclic graphs
+D) Trees only
+Answer: C
+Explanation: A cycle has no valid order.
+
+Q8. Floyd-Warshall solves?
+A) Sorting
+B) All-pairs shortest path
+C) MST
+D) Single-source shortest path
+Answer: B
+Explanation: It computes distances between all pairs.
+
+---
+@type: mcq
+@title: DSA MCQ Set - Greedy, DP and Backtracking
+@module: Module 5: Dynamic programming
+@difficulty: Hard
+
+Q1. Which problem is NOT solved correctly by greedy in general?
+A) 0/1 knapsack
+B) Activity selection
+C) Huffman coding
+D) Fractional knapsack
+Answer: A
+Explanation: 0/1 knapsack needs dynamic programming.
+
+Q2. Backtracking is best described as?
+A) Divide and conquer
+B) Sorting
+C) Greedy choice
+D) Brute force with pruning
+Answer: D
+Explanation: It abandons dead-end branches early.
+
+Q3. The number of permutations of n distinct items is?
+A) n
+B) 2^n
+C) n!
+D) n^2
+Answer: C
+Explanation: n factorial.
+
+Q4. The number of subsets of n items is?
+A) 2^n
+B) n log n
+C) n!
+D) n^2
+Answer: A
+Explanation: Each item is in or out.
+
+Q5. LCS of two strings of length m and n takes how much time with DP?
+A) O(m x n)
+B) O(log n)
+C) O(2^n)
+D) O(m + n)
+Answer: A
+Explanation: A table of m x n states.
+
+Q6. Which technique solves the N-Queens puzzle?
+A) Binary search
+B) Greedy
+C) Hashing
+D) Backtracking
+Answer: D
+Explanation: Place a queen, backtrack on conflict.
+
+Q7. x & (x - 1) does what?
+A) Doubles x
+B) Negates x
+C) Clears the lowest set bit
+D) Sets all bits
+Answer: C
+Explanation: A standard bit trick.
+
+Q8. Coin change for amount 6 with coins 1, 3, 4: minimum coins?
+A) 1
+B) 3
+C) 2
+D) 4
+Answer: C
+Explanation: 3 + 3 works; greedy gives 3 coins.
+
+---
+@type: quiz
+@title: DSA Quick Quiz - Trees and Graphs
+@module: Module 4: Trees and graphs
+@difficulty: Medium
+
+Q1. A binary tree with n nodes has how many edges?
+A) 2n
+B) n + 1
+C) n
+D) n - 1
+Answer: D
+Explanation: Every node except the root has one parent edge.
+
+Q2. Which traversal uses a queue?
+A) Postorder
+B) Preorder
+C) Level order
+D) Inorder
+Answer: C
+Explanation: Level order processes nodes level by level.
+
+Q3. What data structure does DFS commonly use?
+A) Heap
+B) Hash table
+C) Stack or recursion
+D) Queue
+Answer: C
+Explanation: DFS goes deep first and backtracks.
+
+Q4. Topological sort applies to which graphs?
+A) Any graph
+B) Undirected graphs
+C) Directed acyclic graphs
+D) Complete graphs
+Answer: C
+Explanation: A cycle makes an ordering impossible.
+
+Q5. An adjacency list needs how much space?
+A) O(E^2)
+B) O(V log V)
+C) O(V^2)
+D) O(V + E)
+Answer: D
+Explanation: One entry per vertex and per edge.
+
+Q6. A skewed BST makes search take?
+A) O(n log n)
+B) O(1)
+C) O(n)
+D) O(log n)
+Answer: C
+Explanation: It behaves like a linked list.
+
+---
+@type: quiz
+@title: DSA Quick Quiz - Sorting and Searching
+@module: Module 3: Algorithms
+@difficulty: Easy
+
+Q1. Binary search needs the data to be?
+A) Unique
+B) Sorted
+C) Small
+D) Linked
+Answer: B
+Explanation: It halves a sorted range.
+
+Q2. Which sort repeatedly swaps adjacent items?
+A) Bubble sort
+B) Heap sort
+C) Quick sort
+D) Merge sort
+Answer: A
+Explanation: Bubble sort.
+
+Q3. Insertion sort best case is?
+A) O(n log n)
+B) O(n^2)
+C) O(1)
+D) O(n)
+Answer: D
+Explanation: Already sorted input.
+
+Q4. Which sort uses a pivot?
+A) Merge sort
+B) Bubble sort
+C) Counting sort
+D) Quick sort
+Answer: D
+Explanation: Partition around a pivot.
+
+Q5. Counting sort time is?
+A) O(log n)
+B) O(n!)
+C) O(n + k)
+D) O(n^2)
+Answer: C
+Explanation: k is the value range.
+
+Q6. Which sort is in-place and O(n log n) worst case?
+A) Merge sort
+B) Heap sort
+C) Counting sort
+D) Quick sort
+Answer: B
+Explanation: Heap sort.
+
+---
+@type: quiz
+@title: DSA Quick Quiz - Dynamic Programming
+@module: Module 5: Dynamic programming
+@difficulty: Medium
+
+Q1. Memoization is?
+A) Greedy
+B) Sorting
+C) Bottom-up filling
+D) Top-down recursion with a cache
+Answer: D
+Explanation: Cache results of subproblems.
+
+Q2. Fibonacci with DP takes?
+A) O(2^n)
+B) O(n^2)
+C) O(log n)
+D) O(n)
+Answer: D
+Explanation: Each value is computed once.
+
+Q3. Climbing stairs (1 or 2 steps) for n = 4 gives how many ways?
+A) 5
+B) 8
+C) 4
+D) 3
+Answer: A
+Explanation: Ways: 1,1,2,3,5.
+
+Q4. Which problem is a classic 2D DP?
+A) Longest common subsequence
+B) Stack sort
+C) Two sum
+D) Binary search
+Answer: A
+Explanation: State is two indices.
+
+Q5. DP works when subproblems?
+A) Are random
+B) Overlap
+C) Do not repeat
+D) Are sorted
+Answer: B
+Explanation: Overlap lets us reuse results.
+
+Q6. Space can often be reduced in DP by?
+A) Hashing
+B) Using recursion
+C) Sorting
+D) Keeping only the previous row
+Answer: D
+Explanation: Rolling array.
+
+---
+@type: mockTest
+@title: DSA Full Mock Test
+@module: Module 1: Fundamentals
+@duration: 30
+@positive: 1
+@negative: 0.33
+
+Q1. What is the time complexity of inserting at the beginning of an array of n items?
+A) O(n^2)
+B) O(n)
+C) O(1)
+D) O(log n)
+Answer: B
+
+Q2. Which data structure suits an undo feature?
+A) Graph
+B) Queue
+C) Heap
+D) Stack
+Answer: D
+
+Q3. Merge sort needs how much extra space?
+A) O(log n)
+B) O(1)
+C) O(n^2)
+D) O(n)
+Answer: D
+
+Q4. The height of a balanced BST with n nodes is about?
+A) sqrt n
+B) log n
+C) n log n
+D) n
+Answer: B
+
+Q5. Which is the best structure to get the minimum element quickly?
+A) Min-heap
+B) Stack
+C) Queue
+D) Array
+Answer: A
+
+Q6. Hashing gives average search time of?
+A) O(log n)
+B) O(n^2)
+C) O(n)
+D) O(1)
+Answer: D
+
+Q7. BFS finds the shortest path in which graphs?
+A) Unweighted graphs
+B) Negative-weight graphs
+C) Cyclic only
+D) Weighted graphs
+Answer: A
+
+Q8. Which traversal visits the root first?
+A) Inorder
+B) Preorder
+C) Postorder
+D) None
+Answer: B
+
+Q9. The space complexity of recursive Fibonacci (call stack depth) is?
+A) O(1)
+B) O(log n)
+C) O(2^n)
+D) O(n)
+Answer: D
+
+Q10. Which problem is solved by the sliding window technique?
+A) Tree height
+B) Shortest path
+C) Longest substring with k distinct characters
+D) Topological order
+Answer: C
+
+Q11. Dynamic programming needs overlapping subproblems and?
+A) Sorted input
+B) Optimal substructure
+C) Greedy choice
+D) A heap
+Answer: B
+
+Q12. Which sort is best when the array is almost sorted?
+A) Quick sort
+B) Selection sort
+C) Heap sort
+D) Insertion sort
+Answer: D
+
+Q13. The number of nodes in a full binary tree of height h (root at height 0) is at most?
+A) h^2
+B) 2^(h+1) - 1
+C) 2h
+D) 2^h
+Answer: B
+
+Q14. Kruskal's algorithm builds a?
+A) Max flow
+B) Shortest path
+C) Minimum spanning tree
+D) Topological order
+Answer: C
+
+Q15. Which data structure is used to implement recursion internally?
+A) Call stack
+B) Queue
+C) Heap memory
+D) Hash table
+Answer: A
+
+---
+@type: mockTest
+@title: DSA Full Mock Test 2
+@module: Module 3: Algorithms
+@duration: 35
+@positive: 1
+@negative: 0.33
+
+Q1. Insertion into a hash map with chaining costs on average?
+A) O(n^2)
+B) O(log n)
+C) O(1)
+D) O(n)
+Answer: C
+
+Q2. Which traversal of a tree is used to copy it?
+A) Postorder
+B) Inorder
+C) Level order
+D) Preorder
+Answer: D
+
+Q3. Which data structure implements a priority queue best?
+A) Queue
+B) Array unsorted
+C) Heap
+D) Stack
+Answer: C
+
+Q4. The minimum number of nodes in an AVL tree of height 3 is?
+A) 4
+B) 7
+C) 12
+D) 8
+Answer: B
+
+Q5. Kth largest element in an array can be found in average?
+A) O(1)
+B) O(n^3)
+C) O(log n)
+D) O(n) with quickselect
+Answer: D
+
+Q6. Which is the best structure for LRU cache?
+A) Stack
+B) Hash map + doubly linked list
+C) Array
+D) Heap
+Answer: B
+
+Q7. Detecting a cycle in a directed graph can use?
+A) Binary search
+B) DFS with colours
+C) Hashing only
+D) Sorting
+Answer: B
+
+Q8. Time to find the shortest path in an unweighted graph with BFS?
+A) O(V^2 E)
+B) O(E log V)
+C) O(V + E)
+D) O(1)
+Answer: C
+
+Q9. Dijkstra with a binary heap runs in?
+A) O(V^3)
+B) O((V + E) log V)
+C) O(E)
+D) O(V)
+Answer: B
+
+Q10. Which one is NOT a stable sort?
+A) Merge sort
+B) Heap sort
+C) Bubble sort
+D) Insertion sort
+Answer: B
+
+Q11. The number of ways to pick 2 items from 5 is?
+A) 10
+B) 5
+C) 25
+D) 20
+Answer: A
+
+Q12. Space complexity of iterative inorder traversal with a stack on a skewed tree?
+A) O(log n)
+B) O(1)
+C) O(n^2)
+D) O(n)
+Answer: D
+
+Q13. A queue can be implemented using two stacks with amortised cost of?
+A) O(n) per operation
+B) O(log n)
+C) O(1) per operation
+D) O(n^2)
+Answer: C
+
+Q14. Which problem uses the sliding window technique?
+A) Tree height
+B) Maximum sum of k consecutive elements
+C) MST
+D) Topological sort
+Answer: B
+
+Q15. A complete binary tree with 15 nodes has height?
+A) 4
+B) 2
+C) 5
+D) 3
+Answer: D
+
+Q16. Which algorithm finds strongly connected components?
+A) Binary search
+B) Prim
+C) Kosaraju
+D) Kruskal
+Answer: C
+
+Q17. Which is true for a max-heap?
+A) Parent is greater than or equal to its children
+B) Left child is bigger
+C) All leaves are equal
+D) Root is the smallest
+Answer: A
+
+Q18. Reversing a linked list iteratively takes?
+A) O(n) time, O(1) space
+B) O(n^2) time
+C) O(1) time
+D) O(n) space
+Answer: A
+
+Q19. What is the time complexity of checking if a string is a palindrome using two pointers?
+A) O(n)
+B) O(1)
+C) O(n^2)
+D) O(log n)
+Answer: A
+
+Q20. Which one is a divide and conquer algorithm?
+A) Merge sort
+B) Linear search
+C) Selection sort
+D) Bubble sort
+Answer: A
+
+Q21. The worst-case time of inserting into an unbalanced BST is?
+A) O(n)
+B) O(1)
+C) O(n log n)
+D) O(log n)
+Answer: A
+
+Q22. Which technique is used to find the longest increasing subsequence in O(n log n)?
+A) Binary search with a tails array
+B) Trie
+C) Queue
+D) Greedy
+Answer: A
+
+Q23. In a union-find structure, path compression helps?
+A) Add edges
+B) Speed up find operations
+C) Sort elements
+D) Reverse edges
+Answer: B
+
+Q24. A Bloom filter may give?
+A) False positives
+B) Sorted output
+C) Exact answers
+D) False negatives only
+Answer: A
+
+Q25. Which of these is the best for 'next greater element' problems?
+A) Queue
+B) Union-find
+C) Monotonic stack
+D) Trie
+Answer: C
+
+---
+@type: interviewQuestion
+@module: Interview Questions
+Q: What is the difference between an array and a linked list?
+A: An array stores items in contiguous memory with O(1) index access but O(n) middle inserts. A linked list stores nodes joined by pointers, with O(1) insert at a known node but O(n) access.
+
+Q: How do you detect a cycle in a linked list?
+A: Use slow and fast pointers. The slow pointer moves one step and the fast pointer two. If they ever meet there is a cycle; if the fast pointer reaches null there is none. It takes O(n) time and O(1) space.
+
+Q: When would you choose a hash map?
+A: When you need average O(1) lookup, insert and delete by key, for example counting frequencies or checking for duplicates. The cost is extra memory and no ordering.
+
+Q: Explain BFS versus DFS.
+A: BFS uses a queue and explores level by level, so it gives shortest paths in unweighted graphs. DFS uses a stack or recursion and goes deep first, which suits cycle detection, topological sort and connected components.
+
+Q: What is dynamic programming?
+A: A method for problems with overlapping subproblems and optimal substructure. Store the answers of subproblems (memoization or a table) so each is computed once, which turns exponential recursion into polynomial time.
+
+Q: Why is quick sort preferred even though its worst case is O(n^2)?
+A: It has an excellent average of O(n log n), sorts in place and is cache friendly. Random or median pivots make the worst case very unlikely.
+
+Q: How does a hash map work internally?
+A: A hash function maps a key to a bucket index. Collisions are handled by chaining or probing. When the load factor crosses a limit the table is resized and keys are rehashed. Average operations are O(1).
+
+Q: When is a min-heap better than sorting?
+A: When you need only the smallest or the top k items, or a stream of values. A heap gives each in O(log n) instead of sorting everything in O(n log n).
+
+Q: How do you reverse a linked list?
+A: Use three pointers prev, curr and next. For each node save next, point curr.next to prev, then move prev and curr forward. O(n) time and O(1) space.
+
+Q: Explain the difference between BFS and DFS with an example use of each.
+A: BFS (queue) finds the shortest path in an unweighted graph, such as the fewest moves in a maze. DFS (stack or recursion) suits cycle detection or exploring all paths, such as solving a puzzle.
+
+Q: What is the difference between a greedy and a DP approach?
+A: Greedy picks the best local option and never revisits it; it is fast but correct only for some problems. DP considers all subproblems and reuses results, so it works when greedy fails, like 0/1 knapsack.
+
+Q: How would you find the middle of a linked list in one pass?
+A: Move a slow pointer one step and a fast pointer two steps at a time. When the fast pointer reaches the end, the slow pointer is at the middle.
+
+Q: What is a trie and where is it used?
+A: A tree where each edge is a character, so words share prefixes. Search and insert take O(word length). Used for autocomplete, spell check and prefix matching.
+
+Q: How do you find the kth largest element?
+A: Keep a min-heap of size k and push each element, popping the smallest when the size exceeds k; the root is the answer in O(n log k). Quickselect solves it in average O(n).
+
+Q: How do you detect a cycle in a directed graph?
+A: Run DFS and track nodes in the current recursion stack; reaching one of them again means a cycle. Kahn's algorithm also detects it: if not all nodes are removed, a cycle exists.
+
+Q: Why do we say recursion uses extra space?
+A: Each call adds a frame to the call stack, so recursion depth n costs O(n) space, and deep recursion can overflow the stack.
+
+---
+@type: video
+@module: Fundamentals
+https://www.youtube.com/watch?v=8hly31xKli0 | Algorithms and Data Structures Tutorial - Full Course for Beginners
+https://www.youtube.com/watch?v=pkYVOmU3MgA | Data Structures and Algorithms in Python - Full Course for Beginners
+
+---
+@type: video
+@module: Complexity and Big O
+https://www.youtube.com/watch?v=0W9sY9Uf8JM | Data Structures and Algorithms Full Course (Big O, arrays, linked lists)
+
+---
+@type: resource
+@module: Practice and Reading
+https://www.youtube.com/playlist?list=PLMSNxvR49560IniI3AMeNyf4m174vK4Mm | Algorithms and Data Structures (freeCodeCamp playlist)
+https://www.geeksforgeeks.org/data-structures/ | GeeksforGeeks Data Structures
+https://www.bigocheatsheet.com/ | Big-O Cheat Sheet

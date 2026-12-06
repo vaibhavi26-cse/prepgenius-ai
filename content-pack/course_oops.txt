@@ -1,0 +1,227 @@
+@type: note
+@title: The Four Pillars of OOP
+@module: Module 1: Core concepts
+@subtopic: The Four Pillars of OOP
+
+Encapsulation: bundle data and methods together and hide data using private access.
+Abstraction: show only what an object does and hide how it does it.
+Inheritance: a child class reuses and extends a parent class.
+Polymorphism: the same call behaves differently based on the object. Overloading is resolved at compile time, overriding at run time.
+
+---
+@type: note
+@title: Abstract Class vs Interface and SOLID
+@module: Module 2: Design
+@subtopic: Abstract Class vs Interface and SOLID
+
+An abstract class can hold state and both implemented and unimplemented methods; a class extends only one. An interface is a contract; a class can implement many.
+SOLID: Single responsibility, Open/closed, Liskov substitution, Interface segregation, Dependency inversion. Together they keep code easy to change and test.
+
+---
+@type: mcq
+@title: OOPS MCQ Set - Easy
+@module: Module 1: Core concepts
+@difficulty: Easy
+
+Q1. Which of these is NOT a pillar of OOP?
+A) Polymorphism
+B) Encapsulation
+C) Compilation
+D) Inheritance
+Answer: C
+Explanation: The four pillars are encapsulation, abstraction, inheritance and polymorphism.
+
+Q2. An object is an instance of a:
+A) Variable
+B) Class
+C) Method
+D) Package
+Answer: B
+Explanation: A class is the blueprint and an object is created from it.
+
+
+---
+@type: mcq
+@title: OOPS MCQ Set - Medium
+@module: Module 1: Core concepts
+@difficulty: Medium
+
+Q1. Method overloading is an example of:
+A) Compile-time polymorphism
+B) Run-time polymorphism
+C) Inheritance
+D) Abstraction
+Answer: A
+Explanation: Overloads are resolved by the compiler.
+
+Q2. Which Java keyword stops a class from being inherited?
+A) abstract
+B) private
+C) static
+D) final
+Answer: D
+Explanation: A final class cannot be extended.
+
+Q3. Which of these cannot be instantiated?
+A) Final class
+B) Abstract class
+C) Public class
+D) Concrete class
+Answer: B
+Explanation: Abstract classes may have unimplemented methods.
+
+Q4. Binding a method call at run time is called:
+A) Static binding
+B) Compile binding
+C) Dynamic binding
+D) Early binding
+Answer: C
+Explanation: Overridden methods use dynamic dispatch.
+
+Q5. Hiding internal details and exposing only behaviour is called:
+A) Inheritance
+B) Casting
+C) Abstraction
+D) Overloading
+Answer: C
+Explanation: Abstraction shows what an object does, not how.
+
+
+---
+@type: mcq
+@title: OOPS MCQ Set - Hard
+@module: Module 1: Core concepts
+@difficulty: Hard
+
+Q1. Which statement about constructors is true?
+A) They can be abstract
+B) They can be final
+C) They can be inherited
+D) They can be overloaded
+Answer: D
+Explanation: A class may define many constructors with different parameters.
+
+Q2. The diamond problem arises in:
+A) Encapsulation
+B) Single inheritance
+C) Multiple inheritance
+D) Method overloading
+Answer: C
+Explanation: Two parents share a base class, so a member becomes ambiguous.
+
+Q3. Which SOLID principle says to depend on abstractions, not concrete classes?
+A) Open/Closed
+B) Dependency Inversion
+C) Single Responsibility
+D) Liskov Substitution
+Answer: B
+Explanation: High-level modules should not depend on low-level details.
+
+
+---
+@type: quiz
+@title: OOPS Practice Quiz
+@module: Module 1: Core concepts
+@difficulty: Medium
+
+Q1. Which of these is NOT a pillar of OOP?
+A) Encapsulation
+B) Polymorphism
+C) Inheritance
+D) Compilation
+Answer: D
+Explanation: The four pillars are encapsulation, abstraction, inheritance and polymorphism.
+
+Q2. An object is an instance of a:
+A) Package
+B) Method
+C) Variable
+D) Class
+Answer: D
+Explanation: A class is the blueprint and an object is created from it.
+
+Q3. Method overloading is an example of:
+A) Run-time polymorphism
+B) Inheritance
+C) Abstraction
+D) Compile-time polymorphism
+Answer: D
+Explanation: Overloads are resolved by the compiler.
+
+Q4. Which Java keyword stops a class from being inherited?
+A) final
+B) static
+C) private
+D) abstract
+Answer: A
+Explanation: A final class cannot be extended.
+
+Q5. Which of these cannot be instantiated?
+A) Abstract class
+B) Final class
+C) Public class
+D) Concrete class
+Answer: A
+Explanation: Abstract classes may have unimplemented methods.
+
+Q6. Binding a method call at run time is called:
+A) Dynamic binding
+B) Early binding
+C) Compile binding
+D) Static binding
+Answer: A
+Explanation: Overridden methods use dynamic dispatch.
+
+Q7. Hiding internal details and exposing only behaviour is called:
+A) Overloading
+B) Casting
+C) Inheritance
+D) Abstraction
+Answer: D
+Explanation: Abstraction shows what an object does, not how.
+
+Q8. Which statement about constructors is true?
+A) They can be inherited
+B) They can be abstract
+C) They can be final
+D) They can be overloaded
+Answer: D
+Explanation: A class may define many constructors with different parameters.
+
+Q9. The diamond problem arises in:
+A) Encapsulation
+B) Single inheritance
+C) Multiple inheritance
+D) Method overloading
+Answer: C
+Explanation: Two parents share a base class, so a member becomes ambiguous.
+
+Q10. Which SOLID principle says to depend on abstractions, not concrete classes?
+A) Liskov Substitution
+B) Single Responsibility
+C) Open/Closed
+D) Dependency Inversion
+Answer: D
+Explanation: High-level modules should not depend on low-level details.
+
+
+---
+@type: interviewQuestion
+@module: Module 1: Core concepts
+Q: What are the four pillars of OOP?
+A: Encapsulation, abstraction, inheritance and polymorphism.
+
+Q: What is the difference between overloading and overriding?
+A: Overloading is the same method name with different parameters, resolved at compile time. Overriding is a subclass redefining a parent method, resolved at run time.
+
+Q: Difference between abstract class and interface?
+A: An abstract class can have state and concrete methods and is extended once. An interface defines a contract and a class can implement many.
+
+Q: What is encapsulation?
+A: Wrapping data and the methods that use it into one unit and restricting direct access using private members with getters and setters.
+
+Q: What is the diamond problem?
+A: Ambiguity in multiple inheritance when a class inherits the same base through two parents. Solved using interfaces, virtual inheritance or explicit overriding.
+
+Q: Name the SOLID principles.
+A: Single responsibility, Open/closed, Liskov substitution, Interface segregation and Dependency inversion.

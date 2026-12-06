@@ -1,0 +1,226 @@
+@type: note
+@title: Keys and Normalization
+@module: Module 1: Basics
+@subtopic: Keys and Normalization
+
+Primary key: uniquely identifies a row and cannot be NULL. Foreign key: refers to a primary key in another table. Candidate keys are all possible unique identifiers.
+Normalization removes redundancy. 1NF: atomic values. 2NF: no partial dependency. 3NF: no transitive dependency. BCNF: every determinant is a candidate key.
+
+---
+@type: note
+@title: ACID, Joins and Indexing
+@module: Module 2: Transactions
+@subtopic: ACID, Joins and Indexing
+
+ACID: Atomicity (all or nothing), Consistency, Isolation, Durability.
+Joins: INNER returns matches only; LEFT keeps all left rows; RIGHT keeps all right rows; FULL keeps both.
+An index (usually a B+ tree) speeds up reads but slows writes and uses extra space.
+
+---
+@type: mcq
+@title: DBMS MCQ Set - Easy
+@module: Module 1: Basics
+@difficulty: Easy
+
+Q1. Can a primary key column contain NULL?
+A) No
+B) Yes
+C) Only once
+D) Only in MySQL
+Answer: A
+Explanation: A primary key must be unique and not null.
+
+Q2. Which command removes all rows but keeps the table structure?
+A) DROP
+B) TRUNCATE
+C) RENAME
+D) ALTER
+Answer: B
+Explanation: DROP would delete the table itself.
+
+
+---
+@type: mcq
+@title: DBMS MCQ Set - Medium
+@module: Module 1: Basics
+@difficulty: Medium
+
+Q1. Which normal form removes partial dependency?
+A) 3NF
+B) 2NF
+C) BCNF
+D) 1NF
+Answer: B
+Explanation: 2NF removes partial dependency on part of a composite key.
+
+Q2. In ACID, the letter I stands for:
+A) Isolation
+B) Indexing
+C) Inheritance
+D) Integrity
+Answer: A
+Explanation: Concurrent transactions must not interfere.
+
+Q3. Which join returns only matching rows from both tables?
+A) LEFT JOIN
+B) FULL JOIN
+C) CROSS JOIN
+D) INNER JOIN
+Answer: D
+Explanation: Non-matching rows are dropped.
+
+Q4. Which clause filters groups after GROUP BY?
+A) LIMIT
+B) WHERE
+C) ORDER BY
+D) HAVING
+Answer: D
+Explanation: WHERE filters rows before grouping.
+
+Q5. A foreign key is used to:
+A) Speed up queries
+B) Encrypt data
+C) Link two tables
+D) Take backups
+Answer: C
+Explanation: It references the primary key of another table.
+
+
+---
+@type: mcq
+@title: DBMS MCQ Set - Hard
+@module: Module 1: Basics
+@difficulty: Hard
+
+Q1. Which structure do most database indexes use?
+A) Linked list
+B) Stack
+C) Queue
+D) B+ tree
+Answer: D
+Explanation: B+ trees keep data sorted with few disk reads.
+
+Q2. Which isolation level prevents dirty reads at minimum?
+A) Read Uncommitted
+B) Read Committed
+C) Both prevent it
+D) None of them
+Answer: B
+Explanation: Read Uncommitted allows dirty reads.
+
+Q3. A deadlock in a database happens when:
+A) An index is rebuilt
+B) A table is dropped
+C) Transactions wait for each other's locks in a cycle
+D) Two users log in
+Answer: C
+Explanation: No transaction can proceed.
+
+
+---
+@type: quiz
+@title: DBMS Practice Quiz
+@module: Module 1: Basics
+@difficulty: Medium
+
+Q1. Can a primary key column contain NULL?
+A) Only once
+B) Only in MySQL
+C) No
+D) Yes
+Answer: C
+Explanation: A primary key must be unique and not null.
+
+Q2. Which command removes all rows but keeps the table structure?
+A) ALTER
+B) DROP
+C) TRUNCATE
+D) RENAME
+Answer: C
+Explanation: DROP would delete the table itself.
+
+Q3. Which normal form removes partial dependency?
+A) 2NF
+B) BCNF
+C) 1NF
+D) 3NF
+Answer: A
+Explanation: 2NF removes partial dependency on part of a composite key.
+
+Q4. In ACID, the letter I stands for:
+A) Indexing
+B) Inheritance
+C) Isolation
+D) Integrity
+Answer: C
+Explanation: Concurrent transactions must not interfere.
+
+Q5. Which join returns only matching rows from both tables?
+A) FULL JOIN
+B) INNER JOIN
+C) CROSS JOIN
+D) LEFT JOIN
+Answer: B
+Explanation: Non-matching rows are dropped.
+
+Q6. Which clause filters groups after GROUP BY?
+A) LIMIT
+B) ORDER BY
+C) WHERE
+D) HAVING
+Answer: D
+Explanation: WHERE filters rows before grouping.
+
+Q7. A foreign key is used to:
+A) Take backups
+B) Encrypt data
+C) Speed up queries
+D) Link two tables
+Answer: D
+Explanation: It references the primary key of another table.
+
+Q8. Which structure do most database indexes use?
+A) Linked list
+B) Queue
+C) B+ tree
+D) Stack
+Answer: C
+Explanation: B+ trees keep data sorted with few disk reads.
+
+Q9. Which isolation level prevents dirty reads at minimum?
+A) None of them
+B) Both prevent it
+C) Read Uncommitted
+D) Read Committed
+Answer: D
+Explanation: Read Uncommitted allows dirty reads.
+
+Q10. A deadlock in a database happens when:
+A) Two users log in
+B) Transactions wait for each other's locks in a cycle
+C) An index is rebuilt
+D) A table is dropped
+Answer: B
+Explanation: No transaction can proceed.
+
+
+---
+@type: interviewQuestion
+@module: Module 1: Basics
+Q: What is normalization?
+A: Organising data to remove redundancy and avoid insert, update and delete anomalies, using normal forms 1NF to BCNF.
+
+Q: Explain the ACID properties.
+A: Atomicity (all or nothing), Consistency (valid states), Isolation (no interference) and Durability (committed data survives failures).
+
+Q: What is the difference between primary key and foreign key?
+A: A primary key uniquely identifies each row and cannot be NULL. A foreign key references the primary key of another table to link them.
+
+Q: Explain types of joins.
+A: INNER returns matching rows, LEFT returns all left rows plus matches, RIGHT the reverse, FULL returns all rows from both, CROSS gives the Cartesian product.
+
+Q: What is an index?
+A: A data structure, usually a B+ tree, that lets the database find rows quickly without scanning the table. It speeds reads but slows writes.
+
+Q: Difference between SQL and NoSQL?
+A: SQL is relational with fixed schemas and strong ACID support. NoSQL stores documents, key-values, columns or graphs with flexible schemas and scales horizontally.

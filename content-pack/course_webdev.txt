@@ -1,0 +1,109 @@
+@type: note
+@title: HTML, CSS and JavaScript Basics
+@module: Module 1: Frontend
+@subtopic: HTML, CSS and JavaScript Basics
+
+Use semantic HTML elements (header, nav, main, section, footer) for structure, accessibility and SEO.
+CSS box model: content, padding, border, margin. Flexbox arranges items in one dimension and Grid in two.
+JavaScript: let and const are block-scoped, var is function-scoped. Closures remember variables from their outer scope.
+
+---
+@type: note
+@title: React and REST Essentials
+@module: Module 2: React and APIs
+@subtopic: React and REST Essentials
+
+React builds UI from components. Props are read-only inputs and state is data a component manages itself; changing state re-renders.
+REST uses HTTP methods: GET reads, POST creates, PUT or PATCH updates, DELETE removes. APIs usually exchange JSON and return status codes like 200, 201, 400, 401, 404 and 500.
+
+---
+@type: mcq
+@title: Web Development MCQ Set
+@module: Module 1: Frontend
+@difficulty: Easy
+
+Q1. Which HTML element is the most semantically correct for the main navigation links?
+A) <section>
+B) <span>
+C) <nav>
+D) <div>
+Answer: C
+Explanation: nav marks navigation links.
+
+Q2. Which CSS property controls the space INSIDE an element's border?
+A) gap
+B) outline
+C) margin
+D) padding
+Answer: D
+Explanation: Margin is outside the border.
+
+Q3. Which hook stores state in a React function component?
+A) useMemo
+B) useState
+C) useEffect
+D) useRef
+Answer: B
+Explanation: useState returns the value and a setter.
+
+Q4. Which HTTP method is normally used to create a new resource?
+A) POST
+B) DELETE
+C) HEAD
+D) GET
+Answer: A
+Explanation: GET reads and DELETE removes.
+
+Q5. What does JSON stand for?
+A) Joined Source Object Name
+B) JavaScript Object Notation
+C) Java Standard Output Network
+D) JavaScript Online Notes
+Answer: B
+Explanation: A lightweight data format.
+
+Q6. Which keyword declares a block-scoped variable that can be reassigned?
+A) static
+B) var
+C) const
+D) let
+Answer: D
+Explanation: const cannot be reassigned.
+
+Q7. Which status code means 'Not Found'?
+A) 404
+B) 401
+C) 500
+D) 200
+Answer: A
+Explanation: 401 is unauthorized and 500 is server error.
+
+Q8. Which CSS layout system is designed for two-dimensional layouts?
+A) Grid
+B) Float
+C) Inline
+D) Flexbox
+Answer: A
+Explanation: Flexbox is one-dimensional.
+
+
+---
+@type: interviewQuestion
+@module: Module 1: Frontend
+Q: What is semantic HTML?
+A: Using elements like header, nav, main and footer that describe meaning, helping accessibility and SEO.
+
+Q: Props vs state in React?
+A: Props are read-only inputs from a parent. State is data owned by a component; changing it re-renders the component.
+
+Q: What is the CSS box model?
+A: Content, padding, border and margin, from inside out.
+
+Q: Explain REST and HTTP methods.
+A: REST models resources by URL. GET reads, POST creates, PUT or PATCH updates and DELETE removes. It is stateless and usually returns JSON.
+
+Q: What is a closure?
+A: A function that remembers variables from its lexical scope even after the outer function has returned.
+
+Q: Explain the JavaScript event loop.
+A: JavaScript is single-threaded. Async callbacks wait in queues and the event loop pushes them onto the call stack when it is empty, with promise callbacks (microtasks) first.

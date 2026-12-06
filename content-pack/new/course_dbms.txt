@@ -1,0 +1,936 @@
+@type: note
+@title: DBMS and the Relational Model
+@module: Module 1: Basics
+@subtopic: Relational model
+
+A DBMS stores, retrieves and protects data. The relational model keeps data in tables (relations) made of rows (tuples) and columns (attributes).
+Keys: a super key identifies a row uniquely; a candidate key is a minimal super key; the primary key is the chosen candidate key (unique, not null); a foreign key links to the primary key of another table and enforces referential integrity.
+Schema is the structure of the database; an instance is the data at a moment in time.
+
+---
+@type: note
+@title: SQL Essentials
+@module: Module 2: SQL
+@subtopic: Queries and joins
+
+DDL defines structure (CREATE, ALTER, DROP). DML changes data (INSERT, UPDATE, DELETE). DQL reads data (SELECT). TCL controls transactions (COMMIT, ROLLBACK).
+Joins: INNER returns matching rows; LEFT keeps all rows of the left table; RIGHT keeps all of the right; FULL keeps all of both; CROSS gives every pairing.
+WHERE filters rows before grouping; HAVING filters groups after GROUP BY. Aggregates are COUNT, SUM, AVG, MIN and MAX. A subquery is a query inside another query.
+
+---
+@type: note
+@title: Normalization
+@module: Module 3: Design
+@subtopic: Normal forms
+
+Normalization removes redundancy and update anomalies. 1NF: every cell holds one atomic value. 2NF: 1NF and no partial dependency of a non-key column on part of a composite key. 3NF: 2NF and no transitive dependency (non-key depends on non-key). BCNF: every determinant is a candidate key.
+Example: a table Order(OrderID, CustomerID, CustomerName) repeats CustomerName for every order. Move customers to their own table and link by CustomerID.
+Denormalization deliberately adds redundancy to make reads faster.
+
+---
+@type: note
+@title: Transactions and ACID
+@module: Module 4: Transactions
+@subtopic: ACID
+
+A transaction is a group of operations treated as one unit. ACID: Atomicity (all or nothing), Consistency (moves the database from one valid state to another), Isolation (concurrent transactions do not disturb each other), Durability (committed data survives a crash).
+Isolation problems: dirty read, non-repeatable read and phantom read. Isolation levels from weakest to strongest: Read Uncommitted, Read Committed, Repeatable Read, Serializable.
+Deadlock happens when transactions wait on each other forever; the DBMS detects it and aborts one.
+
+---
+@type: note
+@title: Indexing and Query Speed
+@module: Module 5: Performance
+@subtopic: Indexes
+
+An index is a separate structure (usually a B+ tree) that lets the database find rows without scanning the whole table. Reads get faster; inserts, updates and deletes get slower and the index uses space.
+A clustered index decides the physical order of rows (one per table). A non-clustered index is a separate lookup (many per table).
+Index the columns used in WHERE, JOIN and ORDER BY. Use EXPLAIN to see the plan the database chose.
+
+---
+@type: note
+@title: ER Model and Database Design
+@module: Module 1: Basics
+@subtopic: ER diagrams
+
+An ER diagram models entities (things such as Student), attributes (properties such as Name) and relationships (such as Enrols). Attribute types: simple, composite, multivalued, derived and key.
+Cardinality: one-to-one, one-to-many and many-to-many. A many-to-many relationship becomes a separate junction table holding both foreign keys when converted to tables.
+A weak entity has no key of its own and depends on a strong entity. Generalisation and specialisation model parent and child entity types.
+
+---
+@type: note
+@title: Advanced SQL: Joins, Subqueries and Views
+@module: Module 2: SQL
+@subtopic: Advanced SQL
+
+A self join joins a table to itself, for example employees and their managers. A correlated subquery refers to a column of the outer query and runs once per outer row. EXISTS tests whether a subquery returns any row and is often faster than IN on large data.
+Set operations: UNION (distinct), UNION ALL (keeps duplicates), INTERSECT and EXCEPT. Window functions such as ROW_NUMBER, RANK and SUM() OVER (PARTITION BY ...) calculate across related rows without collapsing them.
+A view is a saved query that acts like a table; it simplifies queries and limits what users can see.
+
+---
+@type: note
+@title: Stored Procedures, Triggers and Constraints
+@module: Module 2: SQL
+@subtopic: Programmable SQL
+
+A stored procedure is a saved block of SQL that can be called with parameters; it reduces repeated code and network traffic. A trigger runs automatically on INSERT, UPDATE or DELETE and is used for auditing and enforcing rules. A function returns a value and can be used inside queries.
+Constraints keep data valid: PRIMARY KEY, FOREIGN KEY, UNIQUE, NOT NULL, CHECK and DEFAULT. ON DELETE CASCADE removes child rows with their parent.
+Cursors let you process rows one by one but are slower than set-based SQL.
+
+---
+@type: note
+@title: Concurrency Control and Recovery
+@module: Module 4: Transactions
+@subtopic: Locking
+
+Two-phase locking (2PL) acquires all locks first (growing phase) and releases them later (shrinking phase), which guarantees serialisable schedules. Shared locks allow reading; exclusive locks allow writing.
+Timestamp ordering and MVCC (multi-version concurrency control) let readers see a consistent snapshot without blocking writers; PostgreSQL and MySQL InnoDB use MVCC.
+Recovery uses a write-ahead log: changes are written to the log before the data pages. After a crash the DBMS redoes committed work and undoes uncommitted work. Checkpoints limit how much log has to be replayed.
+
+---
+@type: note
+@title: Functional Dependencies and Keys
+@module: Module 3: Design
+@subtopic: Dependencies
+
+A functional dependency X -> Y means that if two rows agree on X they must agree on Y. The closure of a set of attributes X+ is every attribute that X determines; if X+ contains all attributes, X is a candidate key.
+Armstrong's axioms: reflexivity, augmentation and transitivity. A decomposition should be lossless (the original table can be rebuilt by joining) and ideally dependency preserving.
+Example: with StudentID -> Name and (StudentID, CourseID) -> Grade, Name depends on part of the key, a partial dependency that 2NF removes.
+
+---
+@type: note
+@title: NoSQL and CAP Theorem
+@module: Module 5: Performance
+@subtopic: NoSQL
+
+NoSQL databases drop the fixed table schema for flexibility and horizontal scaling. Types: document (MongoDB), key-value (Redis), column-family (Cassandra) and graph (Neo4j).
+CAP theorem: a distributed system can guarantee only two of consistency, availability and partition tolerance at the same time. Since network partitions happen, the real choice is between consistency and availability.
+BASE (basically available, soft state, eventually consistent) is the looser counterpart of ACID. Choose SQL for transactions and relations, NoSQL for scale and flexible data.
+
+---
+@type: note
+@title: Query Processing and Optimisation
+@module: Module 5: Performance
+@subtopic: Optimiser
+
+A query is parsed, checked, turned into relational algebra and optimised into an execution plan. The optimiser picks the cheapest plan using statistics about tables and indexes.
+Heuristics: apply selections (WHERE) and projections early, join smaller tables first and use indexes for selective filters. Join algorithms: nested loop, hash join and merge join.
+Tips: avoid SELECT *, avoid functions on indexed columns in WHERE, and use EXPLAIN to find full table scans.
+
+---
+@type: mcq
+@title: DBMS MCQ Set - Easy
+@module: Module 1: Basics
+@difficulty: Easy
+
+Q1. Which key uniquely identifies each row and cannot be null?
+A) Composite only
+B) Foreign key
+C) Super key only
+D) Primary key
+Answer: D
+Explanation: The primary key is unique and not null.
+
+Q2. Which command removes a table's structure completely?
+A) DROP
+B) DELETE
+C) TRUNCATE
+D) REMOVE
+Answer: A
+Explanation: DROP removes the table itself.
+
+Q3. Which clause filters groups after GROUP BY?
+A) ORDER BY
+B) WHERE
+C) LIMIT
+D) HAVING
+Answer: D
+Explanation: HAVING works on aggregated groups.
+
+Q4. ACID stands for?
+A) Atomicity, Consistency, Isolation, Durability
+B) Access, Control, Integrity, Data
+C) Atomic, Concurrent, Isolated, Durable
+D) None
+Answer: A
+Explanation: The four properties of a transaction.
+
+Q5. Which join returns only matching rows from both tables?
+A) FULL JOIN
+B) LEFT JOIN
+C) CROSS JOIN
+D) INNER JOIN
+Answer: D
+Explanation: INNER JOIN keeps matches only.
+
+Q6. A foreign key is used to?
+A) Link two tables
+B) Encrypt data
+C) Speed up inserts
+D) Sort rows
+Answer: A
+Explanation: It references the primary key of another table.
+
+---
+@type: mcq
+@title: DBMS MCQ Set - Medium
+@module: Module 3: Design
+@difficulty: Medium
+
+Q1. Which normal form removes partial dependency?
+A) 2NF
+B) BCNF
+C) 3NF
+D) 1NF
+Answer: A
+Explanation: 2NF removes dependence on part of a composite key.
+
+Q2. Which isolation problem is reading uncommitted data?
+A) Phantom read
+B) Lost update
+C) Deadlock
+D) Dirty read
+Answer: D
+Explanation: Reading another transaction's uncommitted change.
+
+Q3. How many clustered indexes can a table have?
+A) Zero
+B) Two
+C) Unlimited
+D) One
+Answer: D
+Explanation: Rows can be physically ordered only one way.
+
+Q4. Which SQL statement undoes a transaction?
+A) COMMIT
+B) ROLLBACK
+C) REVOKE
+D) SAVEPOINT
+Answer: B
+Explanation: ROLLBACK reverts uncommitted changes.
+
+Q5. Which has a transitive dependency removed?
+A) 1NF
+B) 2NF
+C) 3NF
+D) None
+Answer: C
+Explanation: 3NF removes non-key to non-key dependency.
+
+Q6. How does DELETE differ from TRUNCATE?
+A) No difference
+B) DELETE can use WHERE and is logged row by row
+C) TRUNCATE can use WHERE
+D) DELETE drops the table
+Answer: B
+Explanation: TRUNCATE removes all rows quickly with no condition.
+
+---
+@type: mcq
+@title: DBMS MCQ Set - ER and Design
+@module: Module 1: Basics
+@difficulty: Medium
+
+Q1. A many-to-many relationship is converted into?
+A) A junction table
+B) Two views
+C) A single column
+D) A trigger
+Answer: A
+Explanation: The junction table holds both foreign keys.
+
+Q2. A multivalued attribute is shown as?
+A) Diamond
+B) Rectangle
+C) Double oval
+D) Single line
+Answer: C
+Explanation: Double oval in ER diagrams.
+
+Q3. A weak entity depends on?
+A) A trigger
+B) A view
+C) A strong entity
+D) An index
+Answer: C
+Explanation: It lacks its own key.
+
+Q4. X -> Y means?
+A) X is NULL
+B) X depends on Y
+C) Y depends on X
+D) They are unrelated
+Answer: C
+Explanation: X determines Y.
+
+Q5. A lossless decomposition means?
+A) Indexes are lost
+B) No data is stored
+C) Tables are deleted
+D) The original table can be rebuilt by a join
+Answer: D
+Explanation: No information is lost.
+
+Q6. If the closure X+ contains all attributes then X is?
+A) A foreign key
+B) A super key
+C) A trigger
+D) A view
+Answer: B
+Explanation: X determines everything.
+
+Q7. Which normal form requires every determinant to be a candidate key?
+A) 1NF
+B) BCNF
+C) 2NF
+D) 3NF
+Answer: B
+Explanation: BCNF.
+
+Q8. Which is a derived attribute?
+A) Roll number
+B) Phone
+C) Age from date of birth
+D) Name
+Answer: C
+Explanation: It is computed from another attribute.
+
+---
+@type: mcq
+@title: DBMS MCQ Set - Transactions and Recovery
+@module: Module 4: Transactions
+@difficulty: Medium
+
+Q1. Two-phase locking guarantees?
+A) Serialisability
+B) No locks
+C) Faster reads
+D) Deadlock freedom
+Answer: A
+Explanation: Growing and shrinking phases.
+
+Q2. MVCC lets readers?
+A) Delete logs
+B) Avoid indexes
+C) Skip commits
+D) See a snapshot without blocking writers
+Answer: D
+Explanation: Multiple versions are kept.
+
+Q3. Write-ahead logging means?
+A) Log is written before data pages
+B) Data is written first
+C) Logs are optional
+D) No log is used
+Answer: A
+Explanation: Needed for recovery.
+
+Q4. A checkpoint is used to?
+A) Create indexes
+B) Join tables
+C) Limit log replay after a crash
+D) Delete tables
+Answer: C
+Explanation: It marks a consistent point.
+
+Q5. Which lock allows several transactions to read together?
+A) No lock
+B) Exclusive lock
+C) Table drop
+D) Shared lock
+Answer: D
+Explanation: Shared locks are compatible.
+
+Q6. Which isolation level prevents phantom reads?
+A) Serializable
+B) Read Committed
+C) Read Uncommitted
+D) None
+Answer: A
+Explanation: Strongest level.
+
+Q7. Deadlock in a DBMS is resolved by?
+A) Aborting one transaction
+B) Adding an index
+C) Ignoring
+D) Rebooting
+Answer: A
+Explanation: A victim is chosen and rolled back.
+
+Q8. A non-repeatable read means?
+A) A row is missing
+B) A table is dropped
+C) A lock is shared
+D) A row read twice has different values
+Answer: D
+Explanation: Another transaction changed it in between.
+
+---
+@type: mcq
+@title: DBMS MCQ Set - SQL Practice
+@module: Module 2: SQL
+@difficulty: Medium
+
+Q1. UNION differs from UNION ALL because UNION?
+A) Keeps duplicates
+B) Needs an index
+C) Is faster
+D) Removes duplicates
+Answer: D
+Explanation: UNION returns distinct rows.
+
+Q2. Which statement returns rows with no match in the right table?
+A) CROSS JOIN
+B) INNER JOIN
+C) LEFT JOIN with IS NULL on the right key
+D) UNION
+Answer: C
+Explanation: Anti-join pattern.
+
+Q3. Which function numbers rows within a partition?
+A) COUNT()
+B) ROW_NUMBER()
+C) SUM()
+D) MAX()
+Answer: B
+Explanation: A window function.
+
+Q4. Which clause is evaluated first logically?
+A) ORDER BY
+B) SELECT
+C) HAVING
+D) FROM
+Answer: D
+Explanation: FROM then WHERE, GROUP BY, HAVING, SELECT, ORDER BY.
+
+Q5. ON DELETE CASCADE does what?
+A) Blocks deletion
+B) Updates parents
+C) Creates indexes
+D) Deletes child rows with the parent
+Answer: D
+Explanation: Child rows are removed automatically.
+
+Q6. Which is faster for existence checks on large data?
+A) EXISTS
+B) ORDER BY
+C) Always IN
+D) Always DISTINCT
+Answer: A
+Explanation: EXISTS can stop at the first match.
+
+---
+@type: quiz
+@title: DBMS Quick Quiz - SQL
+@module: Module 2: SQL
+@difficulty: Easy
+
+Q1. Which keyword removes duplicate rows from a SELECT?
+A) DISTINCT
+B) ONLY
+C) DIFFERENT
+D) UNIQUE
+Answer: A
+Explanation: DISTINCT returns unique rows.
+
+Q2. Which function counts rows?
+A) TOTAL()
+B) SUM()
+C) NUM()
+D) COUNT()
+Answer: D
+Explanation: COUNT counts rows.
+
+Q3. What does ORDER BY do by default?
+A) Nothing
+B) Ascending
+C) Descending
+D) Random
+Answer: B
+Explanation: The default is ASC.
+
+Q4. Which operator matches a pattern?
+A) BETWEEN
+B) LIKE
+C) IN
+D) EXISTS
+Answer: B
+Explanation: LIKE matches patterns with % and _.
+
+Q5. Which statement changes existing rows?
+A) SELECT
+B) UPDATE
+C) INSERT
+D) ALTER
+Answer: B
+Explanation: UPDATE modifies data.
+
+Q6. A subquery is?
+A) A table
+B) A view only
+C) An index
+D) A query inside another query
+Answer: D
+Explanation: Nested SELECT.
+
+---
+@type: quiz
+@title: DBMS Quick Quiz - Keys and Normalisation
+@module: Module 3: Design
+@difficulty: Easy
+
+Q1. A table with no repeating groups is in?
+A) 3NF
+B) 2NF
+C) BCNF
+D) 1NF
+Answer: D
+Explanation: Atomic values.
+
+Q2. A key made of two or more columns is?
+A) Foreign key
+B) Unique key
+C) Alternate key
+D) Composite key
+Answer: D
+Explanation: Composite.
+
+Q3. Which key can be NULL?
+A) Foreign key
+B) Primary key
+C) Both
+D) Neither
+Answer: A
+Explanation: Foreign keys can be NULL if allowed.
+
+Q4. Redundancy mainly causes?
+A) Smaller tables
+B) Better security
+C) Faster queries
+D) Update anomalies
+Answer: D
+Explanation: Anomalies.
+
+Q5. Which is a candidate key?
+A) A minimal set that identifies a row
+B) Any column
+C) A view
+D) A trigger
+Answer: A
+Explanation: Minimal super key.
+
+Q6. Denormalisation is done to?
+A) Avoid joins always
+B) Delete tables
+C) Speed up reads
+D) Remove keys
+Answer: C
+Explanation: Trade redundancy for speed.
+
+---
+@type: quiz
+@title: DBMS Quick Quiz - NoSQL and Performance
+@module: Module 5: Performance
+@difficulty: Medium
+
+Q1. Redis is a?
+A) Document store
+B) Graph store
+C) Relational database
+D) Key-value store
+Answer: D
+Explanation: Key-value.
+
+Q2. CAP stands for?
+A) Consistency, Availability, Partition tolerance
+B) Cache, Access, Performance
+C) Create, Alter, Print
+D) None
+Answer: A
+Explanation: The three properties.
+
+Q3. EXPLAIN is used to?
+A) Backup
+B) Create users
+C) See the query plan
+D) Delete rows
+Answer: C
+Explanation: It shows how the query runs.
+
+Q4. Which index helps a WHERE filter on a column?
+A) Index on that column
+B) No index
+C) Trigger
+D) View
+Answer: A
+Explanation: Indexes speed lookups.
+
+Q5. Which join algorithm builds a hash table?
+A) Hash join
+B) Merge join
+C) Cross join
+D) Nested loop
+Answer: A
+Explanation: Hash join.
+
+Q6. MongoDB stores?
+A) Documents
+B) Files
+C) Graphs
+D) Rows only
+Answer: A
+Explanation: JSON-like documents.
+
+---
+@type: mockTest
+@title: DBMS Full Mock Test
+@module: Module 1: Basics
+@duration: 25
+@positive: 1
+@negative: 0.33
+
+Q1. Which is a DDL command?
+A) SELECT
+B) COMMIT
+C) INSERT
+D) CREATE
+Answer: D
+
+Q2. The 'I' in ACID stands for?
+A) Index
+B) Insert
+C) Integrity
+D) Isolation
+Answer: D
+
+Q3. Which index structure do most databases use?
+A) Stack
+B) Queue
+C) Linked list
+D) B+ tree
+Answer: D
+
+Q4. A candidate key is?
+A) Any column
+B) A minimal super key
+C) A foreign key
+D) A duplicate key
+Answer: B
+
+Q5. Which join keeps all rows of the left table?
+A) INNER
+B) SELF
+C) LEFT
+D) CROSS
+Answer: C
+
+Q6. Which normal form deals with multi-valued atomic values?
+A) 4NF
+B) 3NF
+C) 1NF
+D) BCNF
+Answer: C
+
+Q7. What is a view?
+A) A physical copy of a table
+B) A trigger
+C) An index
+D) A virtual table from a query
+Answer: D
+
+Q8. Which problem does serializable isolation prevent?
+A) Only dirty reads
+B) Dirty, non-repeatable and phantom reads
+C) None
+D) Only deadlocks
+Answer: B
+
+Q9. Which constraint ensures no two rows share a value?
+A) CHECK
+B) UNIQUE
+C) NOT NULL
+D) DEFAULT
+Answer: B
+
+Q10. What does a trigger do?
+A) Runs automatically on an event
+B) Joins tables
+C) Creates an index
+D) Backs up data
+Answer: A
+
+Q11. Which command gives a user permission?
+A) GRANT
+B) COMMIT
+C) ALTER
+D) REVOKE
+Answer: A
+
+Q12. Which one is a NoSQL database?
+A) Oracle
+B) MongoDB
+C) MySQL
+D) PostgreSQL
+Answer: B
+
+Q13. Deadlock is?
+A) A missing index
+B) Two transactions waiting for each other
+C) A slow query
+D) A crashed disk
+Answer: B
+
+Q14. Which aggregate ignores NULL values?
+A) COUNT(*)
+B) AVG(column)
+C) Neither
+D) Both count NULLs
+Answer: B
+
+Q15. A weak entity depends on?
+A) An index
+B) A view
+C) A strong entity for its identity
+D) Nothing
+Answer: C
+
+---
+@type: mockTest
+@title: DBMS Full Mock Test 2
+@module: Module 2: SQL
+@duration: 30
+@positive: 1
+@negative: 0.33
+
+Q1. Which SQL command is DCL?
+A) SELECT
+B) UPDATE
+C) GRANT
+D) CREATE
+Answer: C
+
+Q2. Which function returns the number of non-null values in a column?
+A) COUNT(*)
+B) COUNT(column)
+C) SUM(column)
+D) LEN(column)
+Answer: B
+
+Q3. Which clause limits the number of rows returned in MySQL?
+A) LIMIT
+B) FIRST
+C) ROWNUM only
+D) TOP only
+Answer: A
+
+Q4. In a relation with n attributes, the maximum number of super keys is?
+A) n^2
+B) 2n
+C) n
+D) 2^n - 1
+Answer: D
+
+Q5. Which anomaly occurs when deleting a row removes unrelated facts?
+A) Deletion anomaly
+B) Insertion anomaly
+C) Update anomaly
+D) None
+Answer: A
+
+Q6. Which index type is typically used for equality lookups on hash structures?
+A) Bitmap only
+B) B+ tree only
+C) Full-text
+D) Hash index
+Answer: D
+
+Q7. A transaction that has completed all its operations successfully is?
+A) Aborted
+B) Committed
+C) Active
+D) Failed
+Answer: B
+
+Q8. The ACID property that survives a crash is?
+A) Atomicity
+B) Consistency
+C) Durability
+D) Isolation
+Answer: C
+
+Q9. Which command removes a view?
+A) REMOVE VIEW
+B) DROP VIEW
+C) TRUNCATE VIEW
+D) DELETE VIEW
+Answer: B
+
+Q10. Which SQL keyword sorts results?
+A) GROUP BY
+B) ORDER BY
+C) ARRANGE
+D) SORT BY
+Answer: B
+
+Q11. A relation is in 3NF if it is in 2NF and has no?
+A) Foreign keys
+B) Indexes
+C) Transitive dependencies
+D) Primary keys
+Answer: C
+
+Q12. In RDBMS, a tuple means?
+A) A column
+B) A table
+C) A key
+D) A row
+Answer: D
+
+Q13. Degree of a relation is the number of?
+A) Keys
+B) Attributes
+C) Tables
+D) Tuples
+Answer: B
+
+Q14. Cardinality of a relation is the number of?
+A) Views
+B) Keys
+C) Attributes
+D) Tuples
+Answer: D
+
+Q15. Which operator selects rows in relational algebra?
+A) Pi
+B) Tau
+C) Sigma
+D) Rho
+Answer: C
+
+Q16. Which operator projects columns in relational algebra?
+A) Mu
+B) Pi
+C) Rho
+D) Sigma
+Answer: B
+
+Q17. What is the result of a CROSS JOIN of tables with 3 and 4 rows?
+A) 12 rows
+B) 0 rows
+C) 1 row
+D) 7 rows
+Answer: A
+
+Q18. Which is NOT a valid SQL aggregate?
+A) AVG
+B) MEDIAN in standard SQL
+C) MAX
+D) SUM
+Answer: B
+
+Q19. Which statement adds a column to a table?
+A) MODIFY ROW
+B) UPDATE TABLE
+C) ALTER TABLE ... ADD
+D) INSERT COLUMN
+Answer: C
+
+Q20. A deadlock graph with a cycle indicates?
+A) A view
+B) An index
+C) Success
+D) Deadlock
+Answer: D
+
+Q21. MVCC stands for?
+A) Multi-Version Concurrency Control
+B) Multiple Value Column Check
+C) Master View Control
+D) None
+Answer: A
+
+Q22. Which type of key uniquely identifies rows but is not chosen as primary?
+A) Super key only
+B) Foreign key
+C) Composite only
+D) Alternate key
+Answer: D
+
+Q23. Which command shows the structure of a table in MySQL?
+A) SHOW DATA
+B) DESCRIBE
+C) INFO
+D) STRUCT
+Answer: B
+
+Q24. Which type of join returns all rows from both tables?
+A) SELF JOIN
+B) CROSS JOIN
+C) FULL OUTER JOIN
+D) INNER JOIN
+Answer: C
+
+Q25. SQL injection is prevented by?
+A) Bigger tables
+B) More indexes
+C) Parameterised queries
+D) Longer queries
+Answer: C
+
+---
+@type: interviewQuestion
+@module: Interview Questions
+Q: What is normalization and why do we do it?
+A: It organises tables to remove redundancy and update, insert and delete anomalies, by splitting data into related tables according to normal forms (1NF, 2NF, 3NF, BCNF).
+
+Q: Explain ACID with an example.
+A: Transferring money: atomicity means both the debit and credit happen or neither; consistency means the total stays correct; isolation means other transfers do not see a half-done one; durability means a committed transfer survives a crash.
+
+Q: Difference between WHERE and HAVING?
+A: WHERE filters individual rows before grouping. HAVING filters groups after GROUP BY, usually using aggregates.
+
+Q: What is an index and what is its drawback?
+A: A separate structure (often a B+ tree) that speeds up searching. It makes writes slower and uses extra storage.
+
+Q: Difference between DELETE, TRUNCATE and DROP?
+A: DELETE removes selected rows and can be rolled back. TRUNCATE removes all rows quickly without a condition. DROP removes the whole table including its structure.
+
+Q: SQL versus NoSQL - when to choose which?
+A: SQL for structured data with relationships and strong consistency. NoSQL when the schema is flexible or data is huge and needs easy horizontal scaling, for example documents in MongoDB.
+
+Q: Explain the difference between primary key, unique key and foreign key.
+A: A primary key uniquely identifies each row and cannot be NULL (one per table). A unique key also enforces uniqueness but allows a NULL and a table can have many. A foreign key references a key in another table to maintain integrity.
+
+Q: What are window functions?
+A: Functions such as ROW_NUMBER, RANK and SUM() OVER (PARTITION BY ...) that calculate across a set of related rows without collapsing them into one row like GROUP BY does.
+
+Q: What is the CAP theorem?
+A: A distributed system can offer only two of consistency, availability and partition tolerance at once. Because partitions are unavoidable, systems choose between consistency and availability.
+
+Q: How do you find the second highest salary?
+A: Use a subquery: SELECT MAX(salary) FROM emp WHERE salary < (SELECT MAX(salary) FROM emp); or use DENSE_RANK() and pick rank 2.
+
+Q: What is a deadlock and how does a DBMS handle it?
+A: Two transactions each hold a lock the other needs. The DBMS detects the cycle and aborts one transaction (the victim) so the other can continue.
+
+Q: What is the difference between clustered and non-clustered index?
+A: A clustered index defines the physical order of rows (one per table). A non-clustered index is a separate structure with pointers to rows (many per table).
+
+Q: When would you denormalise?
+A: When read speed matters more than storage and update simplicity, such as reporting tables, where joins are too costly.
+
+Q: What is SQL injection and how do you prevent it?
+A: Attackers insert SQL through user input. Prevent it with parameterised queries or prepared statements, input validation and least-privilege database accounts.
+
+---
+@type: video
+@module: Normalization
+https://www.youtube.com/watch?v=OUJuoCb5Jm0 | DBMS 17: Normalization in DBMS
+https://www.youtube.com/watch?v=UDFRhj_K508 | How to do database normalization (up to 3NF)
+
+---
+@type: resource
+@module: Practice and Reading
+https://www.youtube.com/playlist?list=PLLGlmW7jT-nTr1ory9o2MgsOmmx2w8FB3 | Database Normalization 1NF to 5NF (playlist)
+https://www.w3schools.com/sql/ | SQL tutorial - W3Schools
+https://www.geeksforgeeks.org/dbms/ | GeeksforGeeks DBMS

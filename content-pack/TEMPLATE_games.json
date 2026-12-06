@@ -1,0 +1,30 @@
+[
+  {
+    "game": "aptitude",
+    "topic": "Percentages",
+    "difficulty": "Easy",
+    "question": "What is 10% of 250?",
+    "options": ["20", "25", "30", "35"],
+    "answerIndex": 1,
+    "explanation": "10/100 x 250 = 25."
+  },
+  {
+    "game": "quickfire",
+    "topic": "DSA",
+    "difficulty": "Medium",
+    "question": "Which data structure uses FIFO order?",
+    "options": ["Stack", "Queue", "Tree", "Graph"],
+    "answerIndex": 1,
+    "explanation": "A queue removes the oldest element first."
+  },
+  {
+    "game": "debug",
+    "topic": "Python",
+    "difficulty": "Easy",
+    "question": "What is the bug in this code?",
+    "code": "def add(a, b):\n    return a - b",
+    "options": ["It subtracts instead of adding", "The function has no name", "return is wrong", "It needs a semicolon"],
+    "answerIndex": 0,
+    "explanation": "The operator should be +."
+  }
+]

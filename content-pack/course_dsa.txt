@@ -1,0 +1,228 @@
+@type: note
+@title: Complexity and Big-O
+@module: Module 1: Fundamentals
+@subtopic: Complexity and Big-O
+
+Big-O describes how running time or memory grows with input size n. Common classes from fastest to slowest: O(1), O(log n), O(n), O(n log n), O(n^2), O(2^n).
+How to find it: count the loops. One loop over n is O(n). A loop inside a loop is O(n^2). Halving the input each step is O(log n).
+Always state both time and space complexity in interviews.
+
+---
+@type: note
+@title: Arrays, Linked Lists, Stacks and Queues
+@module: Module 2: Linear structures
+@subtopic: Arrays, Linked Lists, Stacks and Queues
+
+Array: contiguous memory, O(1) access by index, O(n) insert or delete in the middle.
+Linked list: nodes joined by pointers, O(1) insert or delete at a known node, O(n) access. Types: singly, doubly and circular.
+Stack: LIFO, push and pop at the top. Used in undo, recursion and bracket matching.
+Queue: FIFO, enqueue at rear and dequeue at front. Used in scheduling and BFS.
+
+---
+@type: mcq
+@title: DSA MCQ Set - Easy
+@module: Module 1: Fundamentals
+@difficulty: Easy
+
+Q1. Which data structure follows the LIFO principle?
+A) Stack
+B) Tree
+C) Array
+D) Queue
+Answer: A
+Explanation: Last in, first out is a stack.
+
+Q2. What is the time complexity of accessing an array element by index?
+A) O(log n)
+B) O(1)
+C) O(n^2)
+D) O(n)
+Answer: B
+Explanation: Indexing is direct.
+
+Q3. What is the worst-case time complexity of binary search?
+A) O(1)
+B) O(n)
+C) O(log n)
+D) O(n log n)
+Answer: C
+Explanation: The range halves every step.
+
+
+---
+@type: mcq
+@title: DSA MCQ Set - Medium
+@module: Module 1: Fundamentals
+@difficulty: Medium
+
+Q1. Which traversal of a binary search tree gives sorted order?
+A) Postorder
+B) Inorder
+C) Preorder
+D) Level order
+Answer: B
+Explanation: Left, root, right yields ascending order.
+
+Q2. Which data structure does BFS use?
+A) Heap
+B) Queue
+C) Tree
+D) Stack
+Answer: B
+Explanation: A queue gives level-by-level order.
+
+Q3. What is the average time to search in a hash table?
+A) O(1)
+B) O(n^2)
+C) O(log n)
+D) O(n)
+Answer: A
+Explanation: Hashing gives constant-time lookup on average.
+
+Q4. What is the worst-case time complexity of quicksort?
+A) O(n)
+B) O(n log n)
+C) O(log n)
+D) O(n^2)
+Answer: D
+Explanation: Bad pivots give unbalanced partitions.
+
+
+---
+@type: mcq
+@title: DSA MCQ Set - Hard
+@module: Module 1: Fundamentals
+@difficulty: Hard
+
+Q1. Which algorithm finds shortest paths with non-negative edge weights?
+A) Kruskal
+B) Dijkstra
+C) Prim
+D) DFS
+Answer: B
+Explanation: Dijkstra uses a priority queue greedily.
+
+Q2. What is the space complexity of merge sort?
+A) O(1)
+B) O(log n)
+C) O(n)
+D) O(n^2)
+Answer: C
+Explanation: It needs an auxiliary array.
+
+Q3. Which method detects a cycle in a linked list?
+A) Kadane's algorithm
+B) Floyd's tortoise and hare
+C) Binary search
+D) Huffman coding
+Answer: B
+Explanation: A slow and a fast pointer meet if there is a cycle.
+
+
+---
+@type: quiz
+@title: DSA Practice Quiz
+@module: Module 1: Fundamentals
+@difficulty: Medium
+
+Q1. Which data structure follows the LIFO principle?
+A) Array
+B) Tree
+C) Stack
+D) Queue
+Answer: C
+Explanation: Last in, first out is a stack.
+
+Q2. What is the time complexity of accessing an array element by index?
+A) O(1)
+B) O(log n)
+C) O(n)
+D) O(n^2)
+Answer: A
+Explanation: Indexing is direct.
+
+Q3. What is the worst-case time complexity of binary search?
+A) O(log n)
+B) O(1)
+C) O(n log n)
+D) O(n)
+Answer: A
+Explanation: The range halves every step.
+
+Q4. Which traversal of a binary search tree gives sorted order?
+A) Level order
+B) Preorder
+C) Postorder
+D) Inorder
+Answer: D
+Explanation: Left, root, right yields ascending order.
+
+Q5. Which data structure does BFS use?
+A) Tree
+B) Heap
+C) Stack
+D) Queue
+Answer: D
+Explanation: A queue gives level-by-level order.
+
+Q6. What is the average time to search in a hash table?
+A) O(n)
+B) O(1)
+C) O(log n)
+D) O(n^2)
+Answer: B
+Explanation: Hashing gives constant-time lookup on average.
+
+Q7. What is the worst-case time complexity of quicksort?
+A) O(n^2)
+B) O(n)
+C) O(n log n)
+D) O(log n)
+Answer: A
+Explanation: Bad pivots give unbalanced partitions.
+
+Q8. Which algorithm finds shortest paths with non-negative edge weights?
+A) DFS
+B) Kruskal
+C) Prim
+D) Dijkstra
+Answer: D
+Explanation: Dijkstra uses a priority queue greedily.
+
+Q9. What is the space complexity of merge sort?
+A) O(log n)
+B) O(1)
+C) O(n^2)
+D) O(n)
+Answer: D
+Explanation: It needs an auxiliary array.
+
+Q10. Which method detects a cycle in a linked list?
+A) Binary search
+B) Huffman coding
+C) Floyd's tortoise and hare
+D) Kadane's algorithm
+Answer: C
+Explanation: A slow and a fast pointer meet if there is a cycle.
+
+
+---
+@type: interviewQuestion
+@module: Module 1: Fundamentals
+Q: What is the difference between an array and a linked list?
+A: An array stores elements in contiguous memory with O(1) index access but costly insertion in the middle. A linked list stores nodes joined by pointers, so insertion is O(1) at a known node but access is O(n).
+
+Q: Explain stack and queue with real examples.
+A: A stack is LIFO, like a pile of plates or the browser back button. A queue is FIFO, like a ticket line or a printer queue.
+
+Q: How does binary search work?
+A: On a sorted array, compare the target with the middle element and discard half of the range each step. Time is O(log n).
+
+Q: What is a hash table and how are collisions handled?
+A: A hash table maps keys to indexes using a hash function for O(1) average lookup. Collisions are handled by chaining or open addressing.
+
+Q: Compare BFS and DFS.
+A: BFS uses a queue and explores level by level, finding shortest paths in unweighted graphs. DFS uses a stack or recursion and goes deep first; it suits cycle detection and topological sort. Both are O(V+E).
+
+Q: What is dynamic programming?
+A: It solves problems with overlapping subproblems and optimal substructure by storing results, using memoization (top-down) or tabulation (bottom-up). Example: Fibonacci in O(n).

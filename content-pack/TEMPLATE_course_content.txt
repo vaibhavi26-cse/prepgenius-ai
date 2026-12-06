@@ -1,0 +1,51 @@
+HOW THIS WORKS
+- One block per item, blocks separated by a line with only ---
+- Lines starting with @ are settings. Allowed @type: note, mcq, quiz, mockTest, resource, interviewQuestion
+- In Admin > Import from document, first choose the course, then upload or paste this text.
+
+@type: note
+@title: Your note title
+@module: Module 1: Your module name
+@subtopic: Your subtopic
+
+Write the reading content here. Use short paragraphs. Leave a blank line between paragraphs.
+
+---
+@type: mcq
+@title: Your MCQ set name
+@module: Module 1: Your module name
+@difficulty: Easy
+
+Q1. Your question here?
+A) Option one
+B) Option two
+C) Option three
+D) Option four
+Answer: B
+Explanation: Why B is correct.
+
+---
+@type: mockTest
+@title: Your mock test name
+@module: Module 1: Your module name
+@duration: 30
+@positive: 1
+@negative: 0.33
+
+Q1. Your question here?
+A) Option one
+B) Option two
+C) Option three
+D) Option four
+Answer: A
+
+---
+@type: interviewQuestion
+@module: Module 1: Your module name
+Q: Your interview question?
+A: A short model answer.
+
+---
+@type: resource
+@module: Module 1: Your module name
+https://example.com/page | Short title for the link

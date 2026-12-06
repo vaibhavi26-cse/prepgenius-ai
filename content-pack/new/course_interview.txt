@@ -1,0 +1,608 @@
+@type: note
+@title: Tell Me About Yourself
+@module: Module 1: HR Interview
+@subtopic: Introduction
+
+Use the present-past-future shape in about 60 to 90 seconds. Present: who you are now and what you study or build. Past: one or two things that prepared you (a project, an internship, a result). Future: why this role and company are the next step.
+Keep it relevant. Skip family history and hobbies unless they support the role. End with a clear link to the job: 'That is why I am excited about this opportunity.'
+Practise it aloud until it sounds natural, not memorised.
+
+---
+@type: note
+@title: Answering with the STAR Method
+@module: Module 1: HR Interview
+@subtopic: Behavioural questions
+
+For 'tell me about a time when...' use STAR. Situation: set the scene briefly. Task: what you were responsible for. Action: what YOU did, step by step (use 'I', not 'we'). Result: the outcome, with numbers if possible, and what you learned.
+Prepare four stories: a teamwork story, a conflict or failure story, a leadership or initiative story and a deadline-pressure story. Most behavioural questions can be answered with one of these.
+Keep each answer under two minutes.
+
+---
+@type: note
+@title: Strengths, Weaknesses and Tough Questions
+@module: Module 1: HR Interview
+@subtopic: HR questions
+
+Strengths: pick two that match the job and back each with a short proof. Weakness: pick a real, non-critical weakness and show what you are doing to improve it. Do not say 'I am a perfectionist'.
+Why should we hire you: match your skills to the job description and add one unique point. Why do you want to leave or why this company: speak positively and research the company first.
+Salary: say you are open to the company's standard for the role and want to learn more about the responsibilities first.
+
+---
+@type: note
+@title: Technical Interview Strategy
+@module: Module 2: Technical Round
+@subtopic: Problem solving
+
+Repeat the problem in your own words and ask about input size and edge cases. Start with a simple brute-force idea and say its complexity, then improve it. Think aloud so the interviewer follows your reasoning.
+Write clean code with meaningful names, then test it with a small example and an edge case (empty input, one element, duplicates). State time and space complexity at the end.
+If you are stuck, say what you have tried and ask for a hint. Staying calm matters more than instant answers.
+
+---
+@type: note
+@title: Resume, Projects and Etiquette
+@module: Module 3: Preparation
+@subtopic: Resume
+
+Keep the resume to one page. Use strong action verbs and numbers: 'Built a REST API serving 500 requests per minute' beats 'Worked on backend'. List only skills you can answer questions on.
+Be ready to explain every project: the problem, your role, the tech stack, one hard bug you fixed and what you would improve.
+Etiquette: arrive 10 minutes early, test your camera and internet for online rounds, dress neatly, listen without interrupting, and ask one or two thoughtful questions at the end. Send a short thank-you email.
+
+---
+@type: note
+@title: Group Discussion Skills
+@module: Module 3: Preparation
+@subtopic: Group discussion
+
+In a group discussion recruiters watch communication, listening, leadership and teamwork. Start with a short opening only if you have a clear point; do not interrupt; build on others' ideas ('as Rahul said...'); and summarise if the discussion drifts.
+Structure your point as point, reason, example. Use facts and short numbers rather than long opinions. Stay calm when someone disagrees and never become personal.
+Quality beats quantity: three clear points are better than constant talking.
+
+---
+@type: note
+@title: Online and Aptitude Round Preparation
+@module: Module 3: Preparation
+@subtopic: Online rounds
+
+Many companies begin with an online assessment of aptitude, reasoning, technical MCQs and coding. Practise under time limits and learn the platform's rules (negative marking, no going back).
+For coding rounds, read the constraints first to choose the right complexity, write a correct simple solution first, then optimise. Test with custom inputs before submitting.
+For video interviews: stable internet, good light, a quiet background, camera at eye level and notes only for key points.
+
+---
+@type: note
+@title: Project Explanation Strategy
+@module: Module 2: Technical Round
+@subtopic: Projects
+
+Explain a project in this order: what problem it solves, who uses it, the architecture in one minute, your own contribution, one hard problem and its fix, and what you would improve. Draw a quick diagram if the interviewer allows.
+Expect questions on technology choices ('why MongoDB, why React'), security, scaling and testing. Honest answers such as 'I did not implement X yet, but I would do it by...' are respected; claiming things you cannot explain is not.
+Know your numbers: users, API count, features, response time and what is deployed where.
+
+---
+@type: note
+@title: Managerial and Situational Questions
+@module: Module 1: HR Interview
+@subtopic: Situational
+
+Situational questions test judgement. Examples: a teammate is not contributing, you disagree with your lead, or you get an unclear task. Answer by clarifying the facts, speaking directly and respectfully, focusing on the shared goal and escalating only after trying to solve it yourself.
+Avoid blaming. Show ownership: what you did, what you learned and what you would do differently.
+Prepare short answers for strengths and weaknesses, teamwork, leadership, failure and time management.
+
+---
+@type: note
+@title: Negotiation, Offers and Professional Communication
+@module: Module 3: Preparation
+@subtopic: Offer stage
+
+When you receive an offer, thank the company, read the full terms and ask for time if you need it. If you negotiate, do it politely and with reasons (skills, other offers or market data).
+Write professional emails: a clear subject, a short greeting, the point in the first two lines and a polite closing. Reply to recruiters within a day.
+On LinkedIn keep a clear photo, a headline with your skills, projects with links and consistent details with your resume.
+
+---
+@type: mcq
+@title: Interview MCQ Set - HR
+@module: Module 1: HR Interview
+@difficulty: Easy
+
+Q1. What does the 'A' in STAR stand for?
+A) Action
+B) Answer
+C) Attitude
+D) Aim
+Answer: A
+Explanation: Situation, Task, Action, Result.
+
+Q2. What is the best way to answer 'What is your weakness'?
+A) Say perfectionism
+B) Blame others
+C) Say you have none
+D) Give a real, minor weakness and how you are improving
+Answer: D
+Explanation: It shows honesty and growth.
+
+Q3. How long should 'Tell me about yourself' last?
+A) As long as possible
+B) 1 to 2 minutes
+C) 10 seconds
+D) 5 minutes
+Answer: B
+Explanation: Short and relevant.
+
+Q4. In a behavioural answer you should mostly say?
+A) We
+B) One
+C) They
+D) I
+Answer: D
+Explanation: Interviewers want your own contribution.
+
+Q5. Which is a good question to ask at the end?
+A) When can I leave early?
+B) What does success look like in the first six months?
+C) How much leave do I get?
+D) Nothing
+Answer: B
+Explanation: It shows interest in the role.
+
+Q6. Before an online interview you should?
+A) Test camera, mic and internet
+B) Sleep through
+C) Change your resume
+D) Skip research
+Answer: A
+Explanation: Avoid technical problems.
+
+---
+@type: mcq
+@title: Interview MCQ Set - Technical and Projects
+@module: Module 2: Technical Round
+@difficulty: Medium
+
+Q1. What is the best order to explain a project?
+A) Only the tech names
+B) Problem, solution, your role, challenge
+C) Code line by line
+D) Only the results
+Answer: B
+Explanation: It keeps the interviewer oriented.
+
+Q2. If you do not know an answer, you should?
+A) Honestly say so and explain how you would find it
+B) Guess confidently
+C) Stay silent
+D) Change the subject
+Answer: A
+Explanation: Honesty is valued.
+
+Q3. What should you do first on a coding question?
+A) Start coding
+B) Say it is easy
+C) Ask to skip
+D) Clarify inputs, outputs and constraints
+Answer: D
+Explanation: Avoids wrong assumptions.
+
+Q4. Which statement about your resume projects is true?
+A) Keep them secret
+B) Be ready to explain everything on it
+C) Anything is fine
+D) List only the names
+Answer: B
+Explanation: Interviewers may ask about any line.
+
+Q5. In a group discussion you should?
+A) Stay silent
+B) Listen and build on others' points
+C) Interrupt
+D) Argue loudly
+Answer: B
+Explanation: Collaboration matters.
+
+Q6. For video interviews you should?
+A) Check camera, light and internet
+B) Eat during the interview
+C) Use a noisy room
+D) Hide the camera
+Answer: A
+Explanation: Technical readiness.
+
+---
+@type: mcq
+@title: Interview MCQ Set - Situational
+@module: Module 1: HR Interview
+@difficulty: Easy
+
+Q1. A teammate misses deadlines. A good first step is?
+A) Complain to everyone
+B) Do nothing
+C) Talk to them privately to understand the problem
+D) Take their credit
+Answer: C
+Explanation: Be direct and respectful.
+
+Q2. When you disagree with your lead you should?
+A) Ignore them
+B) Share your view with reasons, then follow the decision
+C) Argue publicly
+D) Refuse the work
+Answer: B
+Explanation: Professional disagreement.
+
+Q3. When a task is unclear you should?
+A) Wait silently
+B) Delegate it
+C) Guess
+D) Ask clarifying questions early
+Answer: D
+Explanation: Clarify requirements.
+
+Q4. A good example of a weakness answer is?
+A) A real weakness plus how you are improving
+B) I am perfect
+C) I work too hard
+D) I have none
+Answer: A
+Explanation: Honest and growing.
+
+Q5. What is the best reason for leaving a previous role or course?
+A) Complaints about people
+B) Positive growth reasons
+C) Salary only
+D) No reason
+Answer: B
+Explanation: Stay positive.
+
+Q6. What makes a good question to ask the interviewer?
+A) About their age
+B) About gossip
+C) About the role, team and growth
+D) About holidays only
+Answer: C
+Explanation: Shows interest.
+
+---
+@type: quiz
+@title: Interview Quick Quiz - Technical Round
+@module: Module 2: Technical Round
+@difficulty: Medium
+
+Q1. What should you do first when given a coding problem?
+A) Start typing
+B) Say you cannot do it
+C) Clarify the problem and edge cases
+D) Ask for the answer
+Answer: C
+Explanation: Understanding avoids wrong solutions.
+
+Q2. You get stuck. The best move is to?
+A) Stay silent
+B) Give up
+C) Guess randomly
+D) Explain your thinking and ask for a hint
+Answer: D
+Explanation: Communication is part of the test.
+
+Q3. After writing code you should?
+A) Submit immediately
+B) Test with examples and edge cases
+C) Delete it
+D) Rewrite everything
+Answer: B
+Explanation: Testing catches bugs.
+
+Q4. What should you state at the end of a solution?
+A) Time and space complexity
+B) The language version
+C) Nothing
+D) Your salary
+Answer: A
+Explanation: Interviewers always ask.
+
+Q5. A strong resume bullet contains?
+A) Personal photos
+B) Action verb and a number
+C) Only responsibilities
+D) Long paragraphs
+Answer: B
+Explanation: Results are measurable.
+
+Q6. Which skills should be on your resume?
+A) All you have ever seen
+B) Only ones you can discuss
+C) Random keywords
+D) Hobbies only
+Answer: B
+Explanation: Be ready for follow-up questions.
+
+---
+@type: quiz
+@title: Interview Quick Quiz - Communication
+@module: Module 3: Preparation
+@difficulty: Easy
+
+Q1. A good email subject is?
+A) Clear and specific
+B) Blank
+C) All capital letters
+D) A long story
+Answer: A
+Explanation: It sets expectations.
+
+Q2. Body language in an interview should be?
+A) Looking away
+B) Open, with eye contact
+C) Slouching
+D) Closed arms
+Answer: B
+Explanation: Confident posture.
+
+Q3. How long should your self-introduction be?
+A) Five seconds
+B) Thirty minutes
+C) Ten minutes
+D) About a minute
+Answer: D
+Explanation: Short and focused.
+
+Q4. Why research the company?
+A) To criticise it
+B) To argue
+C) No reason
+D) To tailor answers and ask good questions
+Answer: D
+Explanation: Preparation shows interest.
+
+Q5. A thank-you email after an interview is?
+A) A mistake
+B) Unnecessary always
+C) A good professional habit
+D) Rude
+Answer: C
+Explanation: It leaves a good impression.
+
+Q6. The best way to handle nervousness is?
+A) Rush
+B) Memorise word for word
+C) Avoid interviews
+D) Practise and prepare
+Answer: D
+Explanation: Practice builds confidence.
+
+---
+@type: mockTest
+@title: Interview Prep Mock Test
+@module: Module 1: HR Interview
+@duration: 15
+@positive: 1
+@negative: 0.33
+
+Q1. Which structure helps answer behavioural questions?
+A) PERT
+B) STAR
+C) CRUD
+D) SWOT
+Answer: B
+
+Q2. 'Tell me about yourself' should focus on?
+A) Friends
+B) Salary
+C) Present, past and future relevant to the role
+D) Childhood stories
+Answer: C
+
+Q3. Which is the best response to 'Why should we hire you?'
+A) Avoid answering
+B) Because I need a job
+C) Match skills to the job and add a unique strength
+D) Say you are the best
+Answer: C
+
+Q4. When asked about a failure, you should?
+A) Describe it honestly and what you learned
+B) Change topic
+C) Blame teammates
+D) Deny any failure
+Answer: A
+
+Q5. The ideal length of a fresher resume is?
+A) Five pages
+B) One page
+C) Half a page
+D) Ten pages
+Answer: B
+
+Q6. A good habit during technical rounds is to?
+A) Avoid questions
+B) Rush
+C) Stay silent
+D) Think aloud
+Answer: D
+
+Q7. When you do not know an answer, you should?
+A) Leave
+B) Say what you know and how you would find out
+C) Argue
+D) Make something up
+Answer: B
+
+Q8. What should you research before the interview?
+A) Only salary
+B) The interviewer's family
+C) The company and role
+D) Nothing
+Answer: C
+
+Q9. How early should you arrive?
+A) Exactly on time
+B) 1 hour late
+C) About 10 minutes early
+D) 30 minutes late
+Answer: C
+
+Q10. Which question about salary is best early on?
+A) Ask about the role first and stay flexible
+B) Demand the highest amount
+C) Refuse to talk
+D) Lie
+Answer: A
+
+---
+@type: mockTest
+@title: Interview Prep Mock Test 2
+@module: Module 2: Technical Round
+@duration: 20
+@positive: 1
+@negative: 0.33
+
+Q1. What is the best answer to 'Tell me about a challenge you faced'?
+A) Say you faced none
+B) Blame others
+C) Use STAR with a real example
+D) Give a vague story
+Answer: C
+
+Q2. Which of these is a bad habit in an interview?
+A) Asking a clarifying question
+B) Taking notes
+C) Interrupting the interviewer
+D) Taking a short pause to think
+Answer: C
+
+Q3. Why do interviewers ask about your projects?
+A) No reason
+B) To check real skills and depth
+C) To compare names
+D) To waste time
+Answer: B
+
+Q4. How should you answer 'What are your salary expectations?'
+A) Ask for the interviewer's salary
+B) Say you are flexible based on the role and market
+C) Give an unrealistic number
+D) Refuse to answer
+Answer: B
+
+Q5. Which is the best way to show leadership as a student?
+A) Claim others' work
+B) Say you are a born leader
+C) Describe a project or event you organised
+D) Avoid the topic
+Answer: C
+
+Q6. When explaining a technical concept you should?
+A) Read from notes
+B) Use simple words and an example
+C) Speak very fast
+D) Use as much jargon as possible
+Answer: B
+
+Q7. What should you do if you make a mistake in your answer?
+A) Blame the question
+B) Ignore it
+C) Correct it calmly
+D) Panic
+Answer: C
+
+Q8. In a panel interview you should?
+A) Look only at one
+B) Address all panel members
+C) Look at the floor
+D) Ignore questions
+Answer: B
+
+Q9. The best final question to ask is?
+A) When do I get a holiday?
+B) Do you like your job?
+C) Can I leave early?
+D) What are the next steps in the process?
+Answer: D
+
+Q10. What is the right way to talk about a team conflict?
+A) Say there was none always
+B) Focus on the resolution and learning
+C) Complain about the manager
+D) Blame the others
+Answer: B
+
+Q11. A strong resume summary is?
+A) A list of hobbies
+B) Blank
+C) Half a page
+D) 2 to 3 lines tailored to the role
+Answer: D
+
+Q12. Which of these should not be on a resume?
+A) Education
+B) Projects
+C) Skills
+D) False information
+Answer: D
+
+Q13. Why practise mock interviews?
+A) To memorise answers
+B) To avoid preparation
+C) To improve clarity and confidence
+D) To impress friends only
+Answer: C
+
+Q14. What is a good sign of active listening?
+A) Looking at the phone
+B) Paraphrasing the question before answering
+C) Silence
+D) Interrupting
+Answer: B
+
+Q15. An example of a closed question?
+A) Do you know Java?
+B) Describe your best project.
+C) Why this company?
+D) How do you solve problems?
+Answer: A
+
+---
+@type: interviewQuestion
+@module: Interview Questions
+Q: Why do you want to work here?
+A: Name two specific things about the company (a product, a technology, its culture) and connect them to your skills and goals, for example: 'I want to work on large-scale web products and your team does exactly that.'
+
+Q: Where do you see yourself in five years?
+A: Show ambition that fits the role: becoming a strong engineer, taking on more responsibility and growing with the company. Avoid mentioning competitors or leaving soon.
+
+Q: Tell me about a time you worked in a team.
+A: Use STAR: describe the project and your part, what you did to help the team (for example fixing a blocker or splitting tasks), and the measurable result.
+
+Q: How do you handle pressure or deadlines?
+A: Explain that you prioritise tasks, break work into small steps, communicate early if something is at risk and give a short real example.
+
+Q: Do you have any questions for us?
+A: Always ask one or two: what a typical day looks like, how new joiners are trained, or what the team is working on now.
+
+Q: Tell me about a time you failed.
+A: Pick a real, small failure, explain what happened and your part, what you changed and the better result afterwards. Show learning, not blame.
+
+Q: How do you explain a project to a non-technical person?
+A: Start with the problem it solves in plain words, use an everyday analogy, show what the user does and avoid jargon.
+
+Q: What would you do if you could not finish a task on time?
+A: Tell the lead early, explain the reason, propose a realistic new plan or reduced scope and ask for help if needed.
+
+Q: Why should we pick you over other candidates?
+A: Match two or three of your strongest skills and projects to the job, show quick learning and add a real example of impact.
+
+Q: How do you prioritise multiple deadlines?
+A: List tasks by deadline and impact, break them into small steps, communicate if there is a conflict and review your plan every day.
+
+Q: Tell me about a time you led a team.
+A: Describe a college project or event: your goal, how you divided the work, how you handled a problem and the result.
+
+---
+@type: video
+@module: HR Interview
+https://www.youtube.com/watch?v=-kNAoj7DJAc | Tell Me About Yourself - Interview Answers
+https://www.youtube.com/watch?v=ijT2IzE_ylQ | 10 Most Asked HR Interview Questions and Answers
+https://www.youtube.com/watch?v=VytIm4IaqXY | Common Job Interview Questions and How to Answer Them
+
+---
+@type: resource
+@module: Practice and Reading
+https://www.interviewbit.com/ | Interview Prep - InterviewBit
+https://www.indeed.com/career-advice/interviewing/how-to-use-the-star-interview-response-technique | STAR method guide - Indeed

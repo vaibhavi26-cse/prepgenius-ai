@@ -1,0 +1,1004 @@
+@type: note
+@title: HTML and CSS Fundamentals
+@module: Module 1: Frontend Basics
+@subtopic: HTML and CSS
+
+HTML gives a page its structure with elements such as headings, paragraphs, links, images, lists, forms and semantic tags (header, nav, main, section, footer). Semantic tags help accessibility and search engines.
+CSS controls the look. Selectors target elements by tag, class (.name) or id (#name). The box model is content, padding, border and margin. Flexbox lays out items in one direction; Grid lays out rows and columns. Media queries make the design responsive for different screen sizes.
+Specificity decides which rule wins: inline style beats id, id beats class, class beats tag.
+
+---
+@type: note
+@title: JavaScript Essentials
+@module: Module 1: Frontend Basics
+@subtopic: JavaScript
+
+Use let and const instead of var. const cannot be reassigned. Data types: number, string, boolean, null, undefined, object, symbol and bigint. Functions can be declared, written as arrow functions and passed as values.
+Useful array methods: map (transform), filter (select), reduce (combine), find and forEach. The DOM lets JavaScript read and change the page; addEventListener reacts to clicks and input.
+Async code: a Promise represents a future value; async/await makes promise code look sequential; fetch() calls an API. The event loop lets JavaScript do non-blocking work on a single thread.
+
+---
+@type: note
+@title: React Basics
+@module: Module 2: React
+@subtopic: React
+
+React builds the UI from reusable components. JSX is HTML-like syntax inside JavaScript. Props pass data from parent to child and are read-only. State is data owned by a component; changing it with useState re-renders the component.
+useEffect runs side effects such as fetching data after render; its dependency array controls when it runs. Lists need a unique key. Keep shared state in the nearest common parent, or use context for global data like the logged-in user.
+React Router switches pages without reloading the whole site.
+
+---
+@type: note
+@title: Node.js, Express and REST APIs
+@module: Module 3: Backend
+@subtopic: Backend
+
+Node.js runs JavaScript on the server. Express is a small framework that maps routes to handler functions. Middleware is a function that runs between the request and the response, for example to check a login token.
+REST uses HTTP methods on resources: GET /users reads, POST /users creates, PUT or PATCH updates, DELETE removes. Return clear status codes: 200, 201, 400, 401, 404, 500.
+Structure code as routes, controllers and models, and keep secrets in environment variables.
+
+---
+@type: note
+@title: Databases and Authentication
+@module: Module 3: Backend
+@subtopic: MongoDB and JWT
+
+MongoDB stores documents (JSON-like) in collections. Mongoose adds schemas and validation in Node. Design for how the data is read: embed data that is read together, reference data that is shared.
+Passwords must be hashed (bcrypt), never stored as plain text. After login the server issues a JWT, a signed token the client sends with each request; the server verifies the signature to know who the user is.
+Protect routes with middleware, validate every input, enable CORS only for your frontend and never expose secrets.
+
+---
+@type: note
+@title: Advanced CSS: Flexbox, Grid and Responsive Design
+@module: Module 1: Frontend Basics
+@subtopic: Layout
+
+Flexbox works in one direction: display flex, flex-direction, justify-content (main axis), align-items (cross axis), gap and flex-wrap. Grid works in two dimensions: grid-template-columns, grid-template-rows, gap and fr units. Use Flexbox for components and Grid for page layout.
+Responsive design is mobile first: write base styles for small screens, then add min-width media queries. Use relative units (rem, %, vw), max-width on images and the viewport meta tag.
+CSS variables (--primary) make themes easy; position (relative, absolute, fixed, sticky) controls placement.
+
+---
+@type: note
+@title: DOM, Events and Browser APIs
+@module: Module 1: Frontend Basics
+@subtopic: DOM
+
+The DOM is the page as a tree of objects. Select with querySelector, change with textContent, classList and style, and create nodes with createElement. Event delegation puts one listener on a parent to handle many children.
+Browser storage: localStorage (kept until cleared), sessionStorage (cleared with the tab) and cookies (sent to the server with each request). fetch() calls APIs and returns a promise; always check response.ok.
+Other APIs: geolocation, history, IntersectionObserver and the Web Speech API.
+
+---
+@type: note
+@title: ES6+ JavaScript Features
+@module: Module 1: Frontend Basics
+@subtopic: Modern JavaScript
+
+Arrow functions, template literals, destructuring (const {a, b} = obj), spread and rest (...), default parameters, optional chaining (a?.b) and modules (import and export) are everyday tools.
+Closures: a function remembers the variables of the place where it was created. this depends on how a function is called; arrow functions take this from the surrounding scope. Hoisting moves declarations to the top: var is hoisted as undefined, let and const are in the temporal dead zone.
+Call, apply and bind set this explicitly. Prototypes are how JavaScript objects inherit.
+
+---
+@type: note
+@title: React Hooks, Routing and State Management
+@module: Module 2: React
+@subtopic: Advanced React
+
+useState holds local state; useEffect handles side effects and cleanup; useRef holds a mutable value or a DOM element; useMemo and useCallback cache values and functions; useContext reads shared data without prop drilling. Custom hooks reuse logic (useFetch).
+Controller components keep form values in state. Lifting state up shares it between siblings. For larger apps use context, Redux or Zustand.
+React Router: BrowserRouter, Routes, Route, Link, useNavigate and protected routes that redirect when the user is not logged in. Code splitting with lazy and Suspense loads pages when needed.
+
+---
+@type: note
+@title: Express, Middleware and Error Handling
+@module: Module 3: Backend
+@subtopic: Express
+
+An Express app is a chain of middleware. Order matters: body parser, CORS, authentication, routes, then an error handler (a function with four parameters err, req, res, next). Use async handlers and send consistent JSON errors.
+Validate input with a library such as Joi or express-validator. Use helmet for headers and rate limiting to slow abuse. Keep configuration in environment variables with dotenv.
+Test APIs with Postman or curl and log requests with morgan.
+
+---
+@type: note
+@title: MongoDB and Mongoose in Depth
+@module: Module 3: Backend
+@subtopic: MongoDB
+
+Mongoose models define a schema with types, defaults and validators. CRUD: create, find, findOne, findByIdAndUpdate and deleteOne. populate() replaces a referenced id with the actual document, like a join.
+Indexes speed up queries; use a unique index for emails. The aggregation pipeline ($match, $group, $sort, $project, $lookup) does reports and analytics on the server.
+Design tips: embed data that is read together, reference data that grows without limit and avoid very large arrays.
+
+---
+@type: note
+@title: Deployment, Git and Performance
+@module: Module 4: Deployment
+@subtopic: Deploy
+
+Git tracks changes: init, add, commit, branch, merge, push and pull. Use meaningful commit messages and branches for features; pull requests allow review.
+Deploy a frontend on Netlify or Vercel (build with npm run build) and the backend on a Node host such as Vercel functions or Render with environment variables set. Use a managed database such as MongoDB Atlas and allow the host's IP.
+Performance: compress and lazy-load images, split bundles, cache responses, use pagination and a CDN. Measure with Lighthouse.
+
+---
+@type: mcq
+@title: Web Dev MCQ Set - Easy
+@module: Module 1: Frontend Basics
+@difficulty: Easy
+
+Q1. Which HTML tag creates a hyperlink?
+A) <href>
+B) <link>
+C) <url>
+D) <a>
+Answer: D
+Explanation: The anchor tag holds the link.
+
+Q2. Which CSS property changes text colour?
+A) background
+B) text-style
+C) font-color
+D) color
+Answer: D
+Explanation: Use the color property.
+
+Q3. Which keyword declares a constant in JavaScript?
+A) const
+B) let
+C) static
+D) var
+Answer: A
+Explanation: const cannot be reassigned.
+
+Q4. Which method adds a click handler?
+A) listen()
+B) onPress()
+C) addEventListener()
+D) attach()
+Answer: C
+Explanation: addEventListener('click', fn).
+
+Q5. What does JSON stand for?
+A) Java Standard Object Names
+B) Joined Script Object Network
+C) JS Online Node
+D) JavaScript Object Notation
+Answer: D
+Explanation: A text data format.
+
+Q6. Which HTTP method is normally used to read data?
+A) PUT
+B) POST
+C) DELETE
+D) GET
+Answer: D
+Explanation: GET reads.
+
+---
+@type: mcq
+@title: Web Dev MCQ Set - Medium
+@module: Module 2: React
+@difficulty: Medium
+
+Q1. In React, data passed from parent to child is called?
+A) State
+B) Props
+C) Context only
+D) Hooks
+Answer: B
+Explanation: Props are read-only inputs.
+
+Q2. Which hook stores local component state?
+A) useEffect
+B) useRef
+C) useMemo
+D) useState
+Answer: D
+Explanation: useState returns value and setter.
+
+Q3. What does array.map() return?
+A) The same array
+B) Nothing
+C) A single value
+D) A new array
+Answer: D
+Explanation: It transforms each item into a new array.
+
+Q4. What is the purpose of the key prop in lists?
+A) Help React track items
+B) Routing
+C) Styling
+D) Security
+Answer: A
+Explanation: Keys identify list items.
+
+Q5. What does a JWT contain once signed?
+A) Only a password
+B) An image
+C) Encoded claims plus a signature
+D) A database
+Answer: C
+Explanation: The signature prevents tampering.
+
+Q6. Which tool hashes passwords in Node?
+A) cors
+B) axios
+C) nodemon
+D) bcrypt
+Answer: D
+Explanation: bcrypt is a hashing library.
+
+---
+@type: mcq
+@title: Web Dev MCQ Set - JavaScript Deep Dive
+@module: Module 1: Frontend Basics
+@difficulty: Medium
+
+Q1. What does optional chaining a?.b do?
+A) Deletes b
+B) Creates b
+C) Returns undefined if a is null or undefined
+D) Throws an error
+Answer: C
+Explanation: It avoids errors on missing values.
+
+Q2. Which declaration is hoisted but not initialised?
+A) function expression
+B) var
+C) const
+D) let
+Answer: B
+Explanation: var is undefined before assignment.
+
+Q3. Closures allow a function to?
+A) Run faster
+B) Remember its outer variables
+C) Delete variables
+D) Skip memory
+Answer: B
+Explanation: Lexical scope.
+
+Q4. Which method creates a new function with a fixed this?
+A) bind
+B) apply
+C) call
+D) map
+Answer: A
+Explanation: bind returns a new function.
+
+Q5. What does the spread operator ... do on an array?
+A) Expands its items
+B) Counts items
+C) Deletes items
+D) Sorts it
+Answer: A
+Explanation: It copies or expands.
+
+Q6. localStorage data lasts?
+A) Until cleared
+B) 10 seconds
+C) Until the tab closes
+D) One request
+Answer: A
+Explanation: Persistent storage.
+
+Q7. Which method checks that an HTTP response succeeded in fetch?
+A) response.done
+B) response.fine
+C) response.end
+D) response.ok
+Answer: D
+Explanation: True for 2xx status.
+
+Q8. What does Promise.all do?
+A) Waits for all promises to resolve
+B) Sorts promises
+C) Cancels others
+D) Runs only one
+Answer: A
+Explanation: Resolves when all are done.
+
+---
+@type: mcq
+@title: Web Dev MCQ Set - React and Backend
+@module: Module 2: React
+@difficulty: Medium
+
+Q1. Which hook caches an expensive calculation?
+A) useState
+B) useRef
+C) useEffect
+D) useMemo
+Answer: D
+Explanation: Memoises a value.
+
+Q2. What is prop drilling?
+A) Passing props through many levels
+B) Styling props
+C) Testing props
+D) Deleting props
+Answer: A
+Explanation: Context avoids it.
+
+Q3. An Express error-handling middleware has how many parameters?
+A) 2
+B) 1
+C) 4
+D) 3
+Answer: C
+Explanation: err, req, res, next.
+
+Q4. Which Mongoose method replaces an id with the full document?
+A) save
+B) find
+C) lean
+D) populate
+Answer: D
+Explanation: Like a join.
+
+Q5. Which Mongo aggregation stage filters documents?
+A) $match
+B) $group
+C) $limit
+D) $sort
+Answer: A
+Explanation: $match filters.
+
+Q6. Which React Router hook navigates in code?
+A) useEffect
+B) useState
+C) useParams
+D) useNavigate
+Answer: D
+Explanation: useNavigate.
+
+Q7. lazy() and Suspense are used for?
+A) Routing only
+B) Styling
+C) Code splitting
+D) Testing
+Answer: C
+Explanation: Load components on demand.
+
+Q8. Which hook runs cleanup when a component unmounts?
+A) useMemo
+B) useEffect (return function)
+C) useRef
+D) useContext
+Answer: B
+Explanation: Effects can return a cleanup.
+
+---
+@type: mcq
+@title: Web Dev MCQ Set - CSS and Deployment
+@module: Module 4: Deployment
+@difficulty: Easy
+
+Q1. Which unit is relative to the viewport width?
+A) px
+B) pt
+C) vw
+D) cm
+Answer: C
+Explanation: vw.
+
+Q2. Which CSS property makes a flex container?
+A) display: flex
+B) layout: flex
+C) position: flex
+D) flex: container
+Answer: A
+Explanation: display flex.
+
+Q3. Mobile-first CSS uses which media query?
+A) no media queries
+B) min-width
+C) print only
+D) max-width only
+Answer: B
+Explanation: Add styles as screens grow.
+
+Q4. Which Git command uploads commits to a remote?
+A) git pull
+B) git init
+C) git push
+D) git status
+Answer: C
+Explanation: push.
+
+Q5. Which service hosts a React build for free?
+A) MySQL
+B) Netlify
+C) Figma
+D) Postman
+Answer: B
+Explanation: Netlify and Vercel.
+
+Q6. Which file holds secrets locally and must not be committed?
+A) .env
+B) README.md
+C) package.json
+D) .gitignore
+Answer: A
+Explanation: Environment variables.
+
+---
+@type: quiz
+@title: Web Dev Quick Quiz - Backend
+@module: Module 3: Backend
+@difficulty: Medium
+
+Q1. Express middleware is?
+A) A function between request and response
+B) A CSS file
+C) A database
+D) A browser tool
+Answer: A
+Explanation: It can modify or stop a request.
+
+Q2. Which status code means a resource was created?
+A) 200
+B) 301
+C) 404
+D) 201
+Answer: D
+Explanation: 201 Created.
+
+Q3. Which statement about CORS is true?
+A) It hashes passwords
+B) It styles pages
+C) It controls which origins may call your API
+D) It stores data
+Answer: C
+Explanation: Browsers enforce it.
+
+Q4. MongoDB stores data as?
+A) Files
+B) Graphs only
+C) Documents
+D) Tables
+Answer: C
+Explanation: JSON-like documents.
+
+Q5. Environment variables are used for?
+A) Secrets and configuration
+B) Icons
+C) Layout
+D) Animations
+Answer: A
+Explanation: Keep keys out of code.
+
+Q6. Which method updates part of a resource?
+A) POST
+B) GET
+C) TRACE
+D) PATCH
+Answer: D
+Explanation: PATCH updates partially.
+
+---
+@type: quiz
+@title: Web Dev Quick Quiz - HTML and CSS
+@module: Module 1: Frontend Basics
+@difficulty: Easy
+
+Q1. Which HTML tag is used for the largest heading?
+A) <title>
+B) <h6>
+C) <head>
+D) <h1>
+Answer: D
+Explanation: h1.
+
+Q2. Which attribute gives an image an alternative text?
+A) title only
+B) href
+C) alt
+D) src
+Answer: C
+Explanation: alt helps accessibility.
+
+Q3. Which CSS selector targets a class?
+A) #name
+B) *name
+C) .name
+D) name
+Answer: C
+Explanation: Dot for class.
+
+Q4. Which property adds space outside the border?
+A) margin
+B) gap
+C) outline
+D) padding
+Answer: A
+Explanation: margin.
+
+Q5. What does z-index control?
+A) Width
+B) Font size
+C) Colour
+D) Stacking order
+Answer: D
+Explanation: Which element is on top.
+
+Q6. Which tag is semantic for navigation links?
+A) <nav>
+B) <span>
+C) <div>
+D) <b>
+Answer: A
+Explanation: nav.
+
+---
+@type: quiz
+@title: Web Dev Quick Quiz - Git and Deployment
+@module: Module 4: Deployment
+@difficulty: Easy
+
+Q1. Which command saves changes in Git?
+A) git merge
+B) git clone
+C) git push only
+D) git commit
+Answer: D
+Explanation: commit.
+
+Q2. Which command makes a copy of a repo?
+A) git clone
+B) git add
+C) git diff
+D) git branch
+Answer: A
+Explanation: clone.
+
+Q3. A branch is used to?
+A) Run a server
+B) Install packages
+C) Delete code
+D) Work on a feature separately
+Answer: D
+Explanation: Isolated work.
+
+Q4. What does 'npm run build' produce?
+A) A test file
+B) An optimised production build
+C) A database
+D) A Git repo
+Answer: B
+Explanation: It creates the dist or build folder.
+
+Q5. What does CORS protect?
+A) Memory
+B) Passwords
+C) Cross-origin browser requests
+D) Disk
+Answer: C
+Explanation: Same-origin policy.
+
+Q6. What is the main benefit of a CDN?
+A) Smaller databases
+B) Free domains
+C) Faster delivery from nearby servers
+D) More colours
+Answer: C
+Explanation: Lower latency.
+
+---
+@type: mockTest
+@title: Web Dev Full Mock Test
+@module: Module 1: Frontend Basics
+@duration: 25
+@positive: 1
+@negative: 0.33
+
+Q1. Which tag defines the main content of a page?
+A) <body>
+B) <div>
+C) <main>
+D) <meta>
+Answer: C
+
+Q2. CSS Flexbox is mainly for?
+A) One-dimensional layout
+B) Routing
+C) Database queries
+D) Security
+Answer: A
+
+Q3. Which property creates space inside an element border?
+A) margin
+B) spacing
+C) padding
+D) gap-outside
+Answer: C
+
+Q4. What does === check in JavaScript?
+A) Value only
+B) Reference only
+C) Type only
+D) Value and type
+Answer: D
+
+Q5. Which keyword pauses an async function until a promise resolves?
+A) wait
+B) pause
+C) await
+D) yield
+Answer: C
+
+Q6. Which array method keeps only items passing a test?
+A) reduce
+B) filter
+C) push
+D) map
+Answer: B
+
+Q7. What does useEffect do?
+A) Stores state
+B) Styles components
+C) Handles side effects after render
+D) Defines routes
+Answer: C
+
+Q8. The virtual DOM helps React to?
+A) Update only what changed efficiently
+B) Hash passwords
+C) Store data
+D) Write CSS
+Answer: A
+
+Q9. Which HTTP status means 'unauthorized'?
+A) 500
+B) 200
+C) 401
+D) 404
+Answer: C
+
+Q10. Which Express method defines a GET route?
+A) app.fetch()
+B) app.get()
+C) app.route.get
+D) app.read()
+Answer: B
+
+Q11. What does npm stand for?
+A) Node Package Manager
+B) New Program Module
+C) Node Public Machine
+D) None of these
+Answer: A
+
+Q12. A promise can be in which states?
+A) Start, stop
+B) Idle, run
+C) Pending, fulfilled, rejected
+D) Open, closed
+Answer: C
+
+Q13. Which CSS unit is relative to the root font size?
+A) px
+B) rem
+C) pt
+D) cm
+Answer: B
+
+Q14. Which one is a NoSQL database?
+A) SQLite
+B) MySQL
+C) MongoDB
+D) PostgreSQL
+Answer: C
+
+Q15. Which header usually carries a JWT?
+A) Content-Length
+B) Host
+C) Authorization
+D) Accept
+Answer: C
+
+---
+@type: mockTest
+@title: Web Dev Full Mock Test 2
+@module: Module 2: React
+@duration: 35
+@positive: 1
+@negative: 0.33
+
+Q1. Which method converts a JSON string into an object?
+A) JSON.object()
+B) parseJSON()
+C) JSON.stringify()
+D) JSON.parse()
+Answer: D
+
+Q2. Which array method returns a single accumulated value?
+A) filter
+B) map
+C) slice
+D) reduce
+Answer: D
+
+Q3. What will typeof null return?
+A) number
+B) undefined
+C) object
+D) null
+Answer: C
+
+Q4. Which statement about let is true?
+A) It is function-scoped
+B) It is hoisted as undefined
+C) It can be redeclared in the same scope
+D) It is block-scoped
+Answer: D
+
+Q5. In React, which prop is needed for items in a list?
+A) ref
+B) class
+C) id only
+D) key
+Answer: D
+
+Q6. The virtual DOM is?
+A) An in-memory representation used to compute minimal updates
+B) A browser plugin
+C) A database
+D) A CSS tool
+Answer: A
+
+Q7. Which hook would you use to fetch data on first render?
+A) useReducer only
+B) useEffect with an empty array
+C) useState
+D) useMemo
+Answer: B
+
+Q8. What does the HTTP status 403 mean?
+A) Forbidden
+B) Not found
+C) Created
+D) Server error
+Answer: A
+
+Q9. What does PUT usually do?
+A) Delete
+B) Read
+C) Replace a resource
+D) Nothing
+Answer: C
+
+Q10. Which one is used to hash passwords in Node.js?
+A) bcrypt
+B) cors
+C) axios
+D) dotenv
+Answer: A
+
+Q11. Which middleware parses JSON bodies in Express?
+A) morgan()
+B) cors()
+C) express.json()
+D) helmet()
+Answer: C
+
+Q12. What is the default port of MongoDB?
+A) 3306
+B) 5432
+C) 8080
+D) 27017
+Answer: D
+
+Q13. Which HTML element embeds JavaScript?
+A) <js>
+B) <link>
+C) <code>
+D) <script>
+Answer: D
+
+Q14. What does 'async' before a function do?
+A) Makes it static
+B) Makes it run in a new thread
+C) Makes it private
+D) Makes it return a promise
+Answer: D
+
+Q15. Which CSS rule makes text bold?
+A) bold: true
+B) font-style: bold
+C) font-weight: bold
+D) text-bold: yes
+Answer: C
+
+Q16. Which one is a valid way to declare an arrow function?
+A) def f(a)
+B) function => a
+C) f(a) -> a
+D) const f = (a) => a * 2
+Answer: D
+
+Q17. Which command installs dependencies from package.json?
+A) npm install
+B) npm start
+C) npm test
+D) npm init
+Answer: A
+
+Q18. Which statement about JWT is true?
+A) It is a CSS file
+B) It is a database
+C) It stores passwords
+D) It is signed so it cannot be changed unnoticed
+Answer: D
+
+Q19. What is the role of CORS?
+A) Hashes passwords
+B) Encrypts databases
+C) Compresses data
+D) Restricts which origins can call an API from a browser
+Answer: D
+
+Q20. Which CSS property sets the space between flex items?
+A) space
+B) margin-flex
+C) gap
+D) spacing
+Answer: C
+
+Q21. What is event bubbling?
+A) Events stop immediately
+B) Events travel from the target up to its parents
+C) Events repeat
+D) Events travel down only
+Answer: B
+
+Q22. What does localStorage.setItem do?
+A) Stores a key-value pair
+B) Deletes data
+C) Sends a request
+D) Reads a cookie
+Answer: A
+
+Q23. Which React hook gives you a mutable reference without re-rendering?
+A) useMemo
+B) useState
+C) useReducer
+D) useRef
+Answer: D
+
+Q24. Which HTTP method is idempotent and used to delete?
+A) PATCH
+B) DELETE
+C) CONNECT
+D) POST
+Answer: B
+
+Q25. In Mongoose, which option makes a field mandatory?
+A) need: true
+B) required: true
+C) must: true
+D) mandatory: true
+Answer: B
+
+Q26. What does 'git pull' do?
+A) Fetches and merges changes from the remote
+B) Creates a repo
+C) Deletes a branch
+D) Uploads changes
+Answer: A
+
+Q27. What is the purpose of environment variables?
+A) Style pages
+B) Speed up CSS
+C) Keep configuration and secrets out of code
+D) Create routes
+Answer: C
+
+Q28. Which tool checks website performance and accessibility?
+A) Lighthouse
+B) Mongoose
+C) Git
+D) Postman
+Answer: A
+
+Q29. Which of these is a frontend build tool?
+A) JWT
+B) Mongoose
+C) Express
+D) Vite
+Answer: D
+
+Q30. Which HTTP header carries the content format of a request body?
+A) Content-Type
+B) Host
+C) Accept-Language
+D) Cookie
+Answer: A
+
+Q31. In CSS, which has the highest specificity?
+A) Tag selector
+B) Class selector
+C) Inline style
+D) Universal selector
+Answer: C
+
+Q32. Which method adds an element to the end of an array?
+A) push
+B) slice
+C) shift
+D) pop
+Answer: A
+
+Q33. What does the 'defer' attribute on a script do?
+A) Hides it
+B) Runs it after the HTML is parsed
+C) Stops it
+D) Runs it twice
+Answer: B
+
+Q34. A REST API should be?
+A) Private only
+B) Encrypted only
+C) Stateful
+D) Stateless
+Answer: D
+
+---
+@type: interviewQuestion
+@module: Interview Questions
+Q: What is the difference between let, const and var?
+A: var is function-scoped and can be redeclared. let and const are block-scoped; const cannot be reassigned. Prefer const, then let.
+
+Q: Explain props versus state in React.
+A: Props are inputs passed from a parent and are read-only. State is data owned and changed by the component itself, and changing it re-renders the component.
+
+Q: What is the event loop?
+A: JavaScript runs on one thread. The event loop takes finished asynchronous tasks (timers, network responses) from the queue and runs them when the call stack is empty, so the page stays responsive.
+
+Q: How does JWT authentication work?
+A: On login the server signs a token holding the user's identity. The client sends it with each request; the server verifies the signature and trusts the claims without keeping a session.
+
+Q: What is REST?
+A: An API style using HTTP methods on resource URLs (GET, POST, PUT, DELETE), stateless requests and standard status codes.
+
+Q: How would you make a website responsive?
+A: Use flexible layouts (Flexbox or Grid), relative units, media queries and mobile-first CSS, and test on different screen sizes.
+
+Q: What is the difference between == and === in JavaScript?
+A: == compares values after type conversion; === compares value and type without conversion. Prefer === to avoid surprises.
+
+Q: Explain closures with an example.
+A: A closure is a function that remembers the variables of the scope where it was created, even after that scope has finished. A counter factory returning an inner function that increments a private variable is the classic example.
+
+Q: What happens when you type a URL and press enter, from a web developer's view?
+A: DNS lookup, a TCP and TLS connection, an HTTP request, the server responds with HTML, the browser parses it, loads CSS and JS and renders the page.
+
+Q: What is the difference between SQL and MongoDB, and why did you choose MongoDB?
+A: MongoDB stores flexible JSON-like documents without a fixed schema and scales horizontally; SQL uses fixed tables and joins. For a project with varied content types a document model is a natural fit.
+
+Q: How do you secure a Node.js API?
+A: Hash passwords, use JWT with expiry, validate input, enable CORS only for your frontend, use helmet and rate limiting, keep secrets in environment variables and keep packages updated.
+
+Q: What is the difference between localStorage, sessionStorage and cookies?
+A: localStorage persists until cleared; sessionStorage lasts for the tab session; cookies are small, can expire and are sent to the server with every request.
+
+Q: What is lifting state up in React?
+A: Moving shared state to the nearest common parent so sibling components can read and update it through props.
+
+Q: How do you improve the performance of a React app?
+A: Split code with lazy loading, memoise heavy components and calculations, avoid unnecessary re-renders, paginate lists and optimise images.
+
+---
+@type: video
+@module: Frontend Basics
+https://www.youtube.com/watch?v=ok5xxc9LhPg | Learn HTML5, CSS3 & JavaScript in One Shot
+https://www.youtube.com/watch?v=jgfq8OybWZQ | Front End Web Development Full Course (HTML, CSS & JavaScript)
+
+---
+@type: video
+@module: Full Stack
+https://www.youtube.com/watch?v=nu_pCVPKzTk | Full Stack Web Development for Beginners (HTML, CSS, JS, Node.js, MongoDB)
+
+---
+@type: resource
+@module: Practice and Reading
+https://www.youtube.com/playlist?list=PLWKjhJtqVAbmMuZ3saqRIBimAKIMYkt0E | Front End Developer Learning Path (freeCodeCamp playlist)
+https://developer.mozilla.org/en-US/docs/Learn | MDN Web Docs
+https://react.dev/learn | React documentation

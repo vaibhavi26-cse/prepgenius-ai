@@ -1,0 +1,753 @@
+@type: note
+@title: Percentages, Profit and Loss
+@module: Module 1: Quant shortcuts
+@subtopic: Percentages, Profit and Loss
+
+Percentage = (part / whole) x 100. Successive changes multiply: +20% then -20% is 1.2 x 0.8 = 0.96, a 4% fall.
+Profit % = (profit / cost price) x 100. Discount is always on the marked price. Selling price = cost price x (1 + profit%).
+
+---
+@type: note
+@title: Time, Work and Speed
+@module: Module 2: Quant shortcuts
+@subtopic: Time, Work and Speed
+
+Work: if A takes a days and B takes b days, together they take ab/(a+b) days.
+Speed: distance = speed x time. Convert km/h to m/s by multiplying with 5/18. Average speed for equal distances = 2ab/(a+b).
+
+---
+@type: mcq
+@title: Percentages Practice
+@module: Module 1: Quant shortcuts
+@difficulty: Medium
+
+Q1. What is 20% of 450?
+A) 90
+B) 100
+C) 80
+D) 70
+Answer: A
+Explanation: 20/100 x 450 = 90.
+
+Q2. What is 25% of 640?
+A) 180
+B) 140
+C) 160
+D) 150
+Answer: C
+Explanation: One quarter of 640 is 160.
+
+Q3. 50 is what percent of 200?
+A) 50%
+B) 40%
+C) 20%
+D) 25%
+Answer: D
+Explanation: 50/200 x 100 = 25%.
+
+Q4. A price rises by 20% and then falls by 20%. What is the net change?
+A) No change
+B) 4% increase
+C) 4% decrease
+D) 2% decrease
+Answer: C
+Explanation: 1.2 x 0.8 = 0.96, so the price is 4% lower.
+
+Q5. A number increased by 25% becomes 150. What is the number?
+A) 112.5
+B) 110
+C) 125
+D) 120
+Answer: D
+Explanation: x x 1.25 = 150, so x = 120.
+
+Q6. A student needs 40% to pass. He scores 180 marks and fails by 20 marks. What are the total marks?
+A) 400
+B) 500
+C) 450
+D) 550
+Answer: B
+Explanation: Pass mark = 200 = 40% of total, so total = 500.
+
+
+---
+@type: mcq
+@title: Profit and Loss Practice
+@module: Module 1: Quant shortcuts
+@difficulty: Medium
+
+Q1. Cost price is 200 and selling price is 250. What is the profit percentage?
+A) 30%
+B) 25%
+C) 20%
+D) 50%
+Answer: B
+Explanation: Profit 50 on cost 200 = 25%.
+
+Q2. The marked price is 800 and a 15% discount is given. What is the selling price?
+A) 680
+B) 720
+C) 660
+D) 700
+Answer: A
+Explanation: 15% of 800 = 120, so 800 - 120 = 680.
+
+Q3. An article is sold for 480 at a 20% profit. What is the cost price?
+A) 420
+B) 384
+C) 380
+D) 400
+Answer: D
+Explanation: CP x 1.2 = 480, so CP = 400.
+
+Q4. Two items are sold at 1200 each, one at 20% profit and the other at 20% loss. What is the overall result?
+A) 2% loss
+B) No profit no loss
+C) 4% profit
+D) 4% loss
+Answer: D
+Explanation: With equal profit and loss percentages, overall loss = (20 x 20)/100 = 4%.
+
+
+---
+@type: mcq
+@title: Time and Work Practice
+@module: Module 1: Quant shortcuts
+@difficulty: Medium
+
+Q1. A can finish a job in 10 days and B in 15 days. How many days will they take together?
+A) 8
+B) 12.5
+C) 6
+D) 5
+Answer: C
+Explanation: 1/10 + 1/15 = 1/6 per day.
+
+Q2. A can do a work in 12 days and B in 24 days. Together they will finish it in:
+A) 8 days
+B) 6 days
+C) 9 days
+D) 10 days
+Answer: A
+Explanation: 1/12 + 1/24 = 3/24 = 1/8.
+
+Q3. 6 men finish a work in 12 days. How many days will 9 men take?
+A) 8
+B) 9
+C) 18
+D) 6
+Answer: A
+Explanation: Man-days = 72, and 72/9 = 8.
+
+Q4. Pipe A fills a tank in 20 minutes and pipe B empties it in 30 minutes. If both are open, the tank fills in:
+A) 40 minutes
+B) 50 minutes
+C) 10 minutes
+D) 60 minutes
+Answer: D
+Explanation: 1/20 - 1/30 = 1/60 per minute.
+
+
+---
+@type: mcq
+@title: Speed Distance Time Practice
+@module: Module 1: Quant shortcuts
+@difficulty: Medium
+
+Q1. A car travels at 60 km/h for 3 hours. What distance does it cover?
+A) 200 km
+B) 180 km
+C) 150 km
+D) 120 km
+Answer: B
+Explanation: Distance = speed x time = 180 km.
+
+Q2. Convert 72 km/h into m/s.
+A) 18 m/s
+B) 15 m/s
+C) 25 m/s
+D) 20 m/s
+Answer: D
+Explanation: Multiply by 5/18: 72 x 5/18 = 20.
+
+Q3. A 150 m long train crosses a pole in 10 seconds. What is its speed?
+A) 15 km/h
+B) 54 km/h
+C) 36 km/h
+D) 60 km/h
+Answer: B
+Explanation: 15 m/s x 18/5 = 54 km/h.
+
+Q4. A man goes at 30 km/h and returns at 60 km/h. What is his average speed?
+A) 50 km/h
+B) 40 km/h
+C) 45 km/h
+D) 42 km/h
+Answer: B
+Explanation: Average = 2ab/(a+b) = 3600/90 = 40.
+
+Q5. Two trains of length 100 m and 120 m run in opposite directions at 40 km/h and 50 km/h. How long do they take to cross each other?
+A) 10 seconds
+B) 11 seconds
+C) 8.8 seconds
+D) 9 seconds
+Answer: C
+Explanation: Relative speed 90 km/h = 25 m/s; 220/25 = 8.8 s.
+
+
+---
+@type: mcq
+@title: Ratio Practice
+@module: Module 1: Quant shortcuts
+@difficulty: Medium
+
+Q1. Divide 120 in the ratio 2:3. What is the smaller part?
+A) 48
+B) 50
+C) 40
+D) 72
+Answer: A
+Explanation: 120 x 2/5 = 48.
+
+Q2. If a:b = 2:3 and b:c = 4:5, then a:b:c is:
+A) 8:12:15
+B) 6:9:15
+C) 2:3:5
+D) 8:12:5
+Answer: A
+Explanation: Make b equal: a:b = 8:12 and b:c = 12:15.
+
+Q3. The ages of two people are in the ratio 3:5 and their sum is 40. What is the age of the older person?
+A) 20
+B) 25
+C) 24
+D) 30
+Answer: B
+Explanation: 40 x 5/8 = 25.
+
+
+---
+@type: mcq
+@title: Probability Practice
+@module: Module 1: Quant shortcuts
+@difficulty: Medium
+
+Q1. A fair coin is tossed once. What is the probability of getting heads?
+A) 1/2
+B) 1/3
+C) 1/4
+D) 1
+Answer: A
+Explanation: One favourable outcome out of two.
+
+Q2. A fair die is rolled. What is the probability of an even number?
+A) 1/6
+B) 1/3
+C) 2/3
+D) 1/2
+Answer: D
+Explanation: Even numbers 2, 4, 6 give 3/6.
+
+Q3. Two coins are tossed. What is the probability of at least one head?
+A) 1/2
+B) 1/4
+C) 1
+D) 3/4
+Answer: D
+Explanation: Only TT has no head, so 1 - 1/4 = 3/4.
+
+Q4. A card is drawn from a pack of 52. What is the probability that it is a king?
+A) 1/13
+B) 1/26
+C) 1/4
+D) 1/52
+Answer: A
+Explanation: 4/52 = 1/13.
+
+Q5. Two dice are rolled. What is the probability that the sum is 7?
+A) 1/9
+B) 1/6
+C) 1/12
+D) 5/36
+Answer: B
+Explanation: 6 favourable pairs out of 36.
+
+
+---
+@type: mcq
+@title: Number Series Practice
+@module: Module 1: Quant shortcuts
+@difficulty: Medium
+
+Q1. Find the next number: 2, 4, 8, 16, ?
+A) 36
+B) 30
+C) 32
+D) 24
+Answer: C
+Explanation: Each term is doubled.
+
+Q2. Find the next number: 5, 10, 15, 20, ?
+A) 30
+B) 25
+C) 35
+D) 22
+Answer: B
+Explanation: Add 5 each time.
+
+Q3. Find the next number: 1, 4, 9, 16, 25, ?
+A) 49
+B) 30
+C) 36
+D) 35
+Answer: C
+Explanation: Squares of 1, 2, 3, ...
+
+Q4. Find the next number: 2, 6, 12, 20, 30, ?
+A) 40
+B) 42
+C) 36
+D) 44
+Answer: B
+Explanation: Differences are 4, 6, 8, 10, 12.
+
+Q5. Find the next number: 1, 1, 2, 3, 5, 8, ?
+A) 15
+B) 11
+C) 12
+D) 13
+Answer: D
+Explanation: Fibonacci: each term is the sum of the previous two.
+
+
+---
+@type: mcq
+@title: Averages Practice
+@module: Module 1: Quant shortcuts
+@difficulty: Medium
+
+Q1. What is the average of 10, 20 and 30?
+A) 25
+B) 20
+C) 15
+D) 30
+Answer: B
+Explanation: Sum 60 divided by 3.
+
+Q2. The average of 5 numbers is 20. If one number, 30, is removed, what is the new average?
+A) 17.5
+B) 20
+C) 18
+D) 22.5
+Answer: A
+Explanation: Sum 100 - 30 = 70, and 70/4 = 17.5.
+
+Q3. The average age of 4 students is 15. A new student joins and the average becomes 16. What is the new student's age?
+A) 25
+B) 21
+C) 18
+D) 20
+Answer: D
+Explanation: 5 x 16 - 4 x 15 = 20.
+
+
+---
+@type: mcq
+@title: Simple and Compound Interest Practice
+@module: Module 1: Quant shortcuts
+@difficulty: Medium
+
+Q1. What is the simple interest on 1000 at 10% per year for 2 years?
+A) 100
+B) 220
+C) 200
+D) 210
+Answer: C
+Explanation: SI = PRT/100 = 200.
+
+Q2. At 5% per year for 4 years the simple interest is 400. What is the principal?
+A) 2400
+B) 2500
+C) 1600
+D) 2000
+Answer: D
+Explanation: P = 400 x 100 / (5 x 4) = 2000.
+
+Q3. What is the compound interest on 1000 at 10% per year for 2 years?
+A) 210
+B) 220
+C) 200
+D) 121
+Answer: A
+Explanation: 1000 x 1.21 - 1000 = 210.
+
+
+---
+@type: mcq
+@title: Number System Practice
+@module: Module 1: Quant shortcuts
+@difficulty: Medium
+
+Q1. What is the HCF of 12 and 18?
+A) 9
+B) 6
+C) 3
+D) 36
+Answer: B
+Explanation: The largest number dividing both is 6.
+
+Q2. What is the LCM of 4 and 6?
+A) 10
+B) 2
+C) 12
+D) 24
+Answer: C
+Explanation: Smallest common multiple is 12.
+
+
+---
+@type: mockTest
+@title: Aptitude Full Mock Test
+@module: Module 1: Quant shortcuts
+@duration: 40
+@positive: 1
+@negative: 0.33
+
+Q1. What is 20% of 450?
+A) 90
+B) 80
+C) 100
+D) 70
+Answer: A
+Explanation: 20/100 x 450 = 90.
+
+Q2. What is 25% of 640?
+A) 150
+B) 140
+C) 180
+D) 160
+Answer: D
+Explanation: One quarter of 640 is 160.
+
+Q3. 50 is what percent of 200?
+A) 40%
+B) 25%
+C) 20%
+D) 50%
+Answer: B
+Explanation: 50/200 x 100 = 25%.
+
+Q4. A price rises by 20% and then falls by 20%. What is the net change?
+A) No change
+B) 4% increase
+C) 2% decrease
+D) 4% decrease
+Answer: D
+Explanation: 1.2 x 0.8 = 0.96, so the price is 4% lower.
+
+Q5. A number increased by 25% becomes 150. What is the number?
+A) 112.5
+B) 120
+C) 125
+D) 110
+Answer: B
+Explanation: x x 1.25 = 150, so x = 120.
+
+Q6. A student needs 40% to pass. He scores 180 marks and fails by 20 marks. What are the total marks?
+A) 450
+B) 550
+C) 500
+D) 400
+Answer: C
+Explanation: Pass mark = 200 = 40% of total, so total = 500.
+
+Q7. Cost price is 200 and selling price is 250. What is the profit percentage?
+A) 20%
+B) 30%
+C) 50%
+D) 25%
+Answer: D
+Explanation: Profit 50 on cost 200 = 25%.
+
+Q8. The marked price is 800 and a 15% discount is given. What is the selling price?
+A) 720
+B) 660
+C) 700
+D) 680
+Answer: D
+Explanation: 15% of 800 = 120, so 800 - 120 = 680.
+
+Q9. An article is sold for 480 at a 20% profit. What is the cost price?
+A) 400
+B) 384
+C) 420
+D) 380
+Answer: A
+Explanation: CP x 1.2 = 480, so CP = 400.
+
+Q10. Two items are sold at 1200 each, one at 20% profit and the other at 20% loss. What is the overall result?
+A) No profit no loss
+B) 4% loss
+C) 4% profit
+D) 2% loss
+Answer: B
+Explanation: With equal profit and loss percentages, overall loss = (20 x 20)/100 = 4%.
+
+Q11. A can finish a job in 10 days and B in 15 days. How many days will they take together?
+A) 8
+B) 5
+C) 12.5
+D) 6
+Answer: D
+Explanation: 1/10 + 1/15 = 1/6 per day.
+
+Q12. A can do a work in 12 days and B in 24 days. Together they will finish it in:
+A) 8 days
+B) 9 days
+C) 10 days
+D) 6 days
+Answer: A
+Explanation: 1/12 + 1/24 = 3/24 = 1/8.
+
+Q13. 6 men finish a work in 12 days. How many days will 9 men take?
+A) 18
+B) 8
+C) 9
+D) 6
+Answer: B
+Explanation: Man-days = 72, and 72/9 = 8.
+
+Q14. Pipe A fills a tank in 20 minutes and pipe B empties it in 30 minutes. If both are open, the tank fills in:
+A) 40 minutes
+B) 50 minutes
+C) 10 minutes
+D) 60 minutes
+Answer: D
+Explanation: 1/20 - 1/30 = 1/60 per minute.
+
+Q15. A car travels at 60 km/h for 3 hours. What distance does it cover?
+A) 180 km
+B) 150 km
+C) 120 km
+D) 200 km
+Answer: A
+Explanation: Distance = speed x time = 180 km.
+
+Q16. Convert 72 km/h into m/s.
+A) 25 m/s
+B) 20 m/s
+C) 18 m/s
+D) 15 m/s
+Answer: B
+Explanation: Multiply by 5/18: 72 x 5/18 = 20.
+
+Q17. A 150 m long train crosses a pole in 10 seconds. What is its speed?
+A) 36 km/h
+B) 60 km/h
+C) 54 km/h
+D) 15 km/h
+Answer: C
+Explanation: 15 m/s x 18/5 = 54 km/h.
+
+Q18. A man goes at 30 km/h and returns at 60 km/h. What is his average speed?
+A) 45 km/h
+B) 50 km/h
+C) 40 km/h
+D) 42 km/h
+Answer: C
+Explanation: Average = 2ab/(a+b) = 3600/90 = 40.
+
+Q19. Two trains of length 100 m and 120 m run in opposite directions at 40 km/h and 50 km/h. How long do they take to cross each other?
+A) 8.8 seconds
+B) 10 seconds
+C) 11 seconds
+D) 9 seconds
+Answer: A
+Explanation: Relative speed 90 km/h = 25 m/s; 220/25 = 8.8 s.
+
+Q20. Divide 120 in the ratio 2:3. What is the smaller part?
+A) 50
+B) 72
+C) 40
+D) 48
+Answer: D
+Explanation: 120 x 2/5 = 48.
+
+Q21. If a:b = 2:3 and b:c = 4:5, then a:b:c is:
+A) 8:12:5
+B) 8:12:15
+C) 2:3:5
+D) 6:9:15
+Answer: B
+Explanation: Make b equal: a:b = 8:12 and b:c = 12:15.
+
+Q22. The ages of two people are in the ratio 3:5 and their sum is 40. What is the age of the older person?
+A) 24
+B) 20
+C) 25
+D) 30
+Answer: C
+Explanation: 40 x 5/8 = 25.
+
+Q23. A fair coin is tossed once. What is the probability of getting heads?
+A) 1/2
+B) 1
+C) 1/4
+D) 1/3
+Answer: A
+Explanation: One favourable outcome out of two.
+
+Q24. A fair die is rolled. What is the probability of an even number?
+A) 1/3
+B) 2/3
+C) 1/2
+D) 1/6
+Answer: C
+Explanation: Even numbers 2, 4, 6 give 3/6.
+
+Q25. Two coins are tossed. What is the probability of at least one head?
+A) 1/2
+B) 1/4
+C) 1
+D) 3/4
+Answer: D
+Explanation: Only TT has no head, so 1 - 1/4 = 3/4.
+
+Q26. A card is drawn from a pack of 52. What is the probability that it is a king?
+A) 1/26
+B) 1/13
+C) 1/4
+D) 1/52
+Answer: B
+Explanation: 4/52 = 1/13.
+
+Q27. Two dice are rolled. What is the probability that the sum is 7?
+A) 1/9
+B) 1/6
+C) 5/36
+D) 1/12
+Answer: B
+Explanation: 6 favourable pairs out of 36.
+
+Q28. Find the next number: 2, 4, 8, 16, ?
+A) 36
+B) 32
+C) 24
+D) 30
+Answer: B
+Explanation: Each term is doubled.
+
+Q29. Find the next number: 5, 10, 15, 20, ?
+A) 22
+B) 25
+C) 30
+D) 35
+Answer: B
+Explanation: Add 5 each time.
+
+Q30. Find the next number: 1, 4, 9, 16, 25, ?
+A) 36
+B) 35
+C) 49
+D) 30
+Answer: A
+Explanation: Squares of 1, 2, 3, ...
+
+Q31. Find the next number: 2, 6, 12, 20, 30, ?
+A) 40
+B) 36
+C) 44
+D) 42
+Answer: D
+Explanation: Differences are 4, 6, 8, 10, 12.
+
+Q32. Find the next number: 1, 1, 2, 3, 5, 8, ?
+A) 11
+B) 12
+C) 13
+D) 15
+Answer: C
+Explanation: Fibonacci: each term is the sum of the previous two.
+
+Q33. What is the average of 10, 20 and 30?
+A) 15
+B) 30
+C) 25
+D) 20
+Answer: D
+Explanation: Sum 60 divided by 3.
+
+Q34. The average of 5 numbers is 20. If one number, 30, is removed, what is the new average?
+A) 18
+B) 20
+C) 17.5
+D) 22.5
+Answer: C
+Explanation: Sum 100 - 30 = 70, and 70/4 = 17.5.
+
+Q35. The average age of 4 students is 15. A new student joins and the average becomes 16. What is the new student's age?
+A) 20
+B) 21
+C) 25
+D) 18
+Answer: A
+Explanation: 5 x 16 - 4 x 15 = 20.
+
+Q36. What is the simple interest on 1000 at 10% per year for 2 years?
+A) 100
+B) 200
+C) 220
+D) 210
+Answer: B
+Explanation: SI = PRT/100 = 200.
+
+Q37. At 5% per year for 4 years the simple interest is 400. What is the principal?
+A) 2400
+B) 1600
+C) 2500
+D) 2000
+Answer: D
+Explanation: P = 400 x 100 / (5 x 4) = 2000.
+
+Q38. What is the compound interest on 1000 at 10% per year for 2 years?
+A) 220
+B) 121
+C) 210
+D) 200
+Answer: C
+Explanation: 1000 x 1.21 - 1000 = 210.
+
+Q39. What is the HCF of 12 and 18?
+A) 36
+B) 9
+C) 3
+D) 6
+Answer: D
+Explanation: The largest number dividing both is 6.
+
+Q40. What is the LCM of 4 and 6?
+A) 12
+B) 2
+C) 24
+D) 10
+Answer: A
+Explanation: Smallest common multiple is 12.
+
+
+---
+@type: interviewQuestion
+@module: Module 1: Quant shortcuts
+Q: How do you quickly calculate percentage change?
+A: Use multipliers: +20% is x1.2 and -20% is x0.8. Multiply them for successive changes.
+
+Q: How do you solve time and work problems?
+A: Treat total work as 1 or as the LCM of the days. A person finishing in n days does 1/n of the work per day, and rates add.
+
+Q: Permutation vs combination?
+A: Permutation counts arrangements where order matters (nPr). Combination counts selections where order does not matter (nCr).
+
+Q: How do you handle average speed questions?
+A: Average speed is total distance divided by total time. For equal distances at speeds a and b it is 2ab/(a+b).
+
+Q: How do you solve number series?
+A: Check differences, then second differences, then ratios, then look for squares, cubes, primes or Fibonacci patterns.

@@ -1,0 +1,254 @@
+.faiBubble {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 999;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--gradient-primary-btn);
+  box-shadow: 0 4px 20px rgba(139, 92, 246, 0.4);
+  transition: transform 0.2s var(--ease-premium);
+}
+
+.faiBubble:hover {
+  transform: scale(1.08);
+}
+
+.faiBubble__icon {
+  font-size: 28px;
+  line-height: 1;
+}
+
+.faiBubble__tooltip {
+  position: absolute;
+  right: 72px;
+  white-space: nowrap;
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  color: var(--text-primary);
+  padding: 8px 14px;
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  opacity: 1;
+  pointer-events: none;
+}
+
+.faiPanel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 420px;
+  max-width: 92vw;
+  z-index: 1000;
+  background: var(--surface-solid);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-left: 1px solid var(--glass-border);
+  box-shadow: -8px 0 40px rgba(0, 0, 0, 0.4);
+  display: flex;
+  flex-direction: column;
+  animation: faiSlideIn 0.25s var(--ease-premium);
+}
+
+.faiPanel--fullscreen {
+  width: 100vw;
+  max-width: 100vw;
+  left: 0;
+  border-left: none;
+}
+
+@keyframes faiSlideIn {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+.faiPanel__header {
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--glass-border);
+  margin-bottom: 0;
+}
+
+.faiPanel__controls {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.faiPanel__controls button {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--glass-border);
+  color: var(--text-secondary);
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s var(--ease-premium), color 0.15s var(--ease-premium);
+}
+
+.faiPanel__controls button:hover {
+  background: rgba(139, 92, 246, 0.16);
+  color: var(--text-primary);
+}
+
+.faiPanel__loginPrompt {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.faiPanel__loginBtn {
+  background: var(--gradient-primary-btn);
+  color: #fff;
+  border: none;
+  padding: 10px 28px;
+  border-radius: var(--radius-full);
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(139, 92, 246, 0.35);
+}
+
+.faiPanel__loading {
+  color: var(--text-secondary);
+  text-align: center;
+  font-size: var(--text-sm);
+}
+
+.faiPanel__inputBar {
+  margin: var(--space-3) var(--space-4) var(--space-4);
+}
+
+.aiChatPage__messages {
+  padding: var(--space-3) var(--space-5);
+}
+
+.faiPanel .aiChatPage__bubble--ai {
+  background: rgba(30, 24, 54, 0.95);
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  line-height: 1.6;
+}
+
+.faiPanel .aiChatPage__bubble--user {
+  background: rgba(139, 92, 246, 0.35);
+  border: 1px solid rgba(139, 92, 246, 0.4);
+}
+
+/* Markdown content inside AI bubbles */
+.faiPanel .aiChatPage__bubble--ai h1,
+.faiPanel .aiChatPage__bubble--ai h2 {
+  font-family: var(--font-heading);
+  font-size: var(--text-base);
+  font-weight: 700;
+  color: var(--color-purple-light);
+  margin: 14px 0 8px;
+}
+
+.faiPanel .aiChatPage__bubble--ai h3 {
+  font-family: var(--font-heading);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 12px 0 6px;
+}
+
+.faiPanel .aiChatPage__bubble--ai p {
+  margin: 6px 0;
+  color: var(--text-primary);
+  font-size: var(--text-sm);
+}
+
+.faiPanel .aiChatPage__bubble--ai ul,
+.faiPanel .aiChatPage__bubble--ai ol {
+  margin: 6px 0 6px 4px;
+  padding-left: 18px;
+}
+
+.faiPanel .aiChatPage__bubble--ai li {
+  margin: 6px 0;
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+}
+
+.faiPanel .aiChatPage__bubble--ai li::marker {
+  color: var(--color-purple-light);
+}
+
+.faiPanel .aiChatPage__bubble--ai li > ul,
+.faiPanel .aiChatPage__bubble--ai li > ol {
+  margin-top: 4px;
+}
+
+.faiPanel .aiChatPage__bubble--ai strong {
+  color: var(--color-purple-light);
+  font-weight: 700;
+}
+
+.faiPanel .aiChatPage__bubble--ai em {
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+.faiPanel .aiChatPage__bubble--ai code {
+  background: rgba(139, 92, 246, 0.15);
+  color: var(--color-purple-light);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.85em;
+  font-family: monospace;
+}
+
+.faiPanel .aiChatPage__bubble--ai hr {
+  border: none;
+  border-top: 1px solid var(--glass-border);
+  margin: 12px 0;
+}
+
+.faiPanel .aiChatPage__bubble--ai table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0;
+  font-size: 0.85em;
+}
+
+.faiPanel .aiChatPage__bubble--ai th,
+.faiPanel .aiChatPage__bubble--ai td {
+  border: 1px solid var(--glass-border);
+  padding: 6px 10px;
+  text-align: left;
+}
+
+.faiPanel .aiChatPage__bubble--ai th {
+  background: rgba(139, 92, 246, 0.15);
+  font-weight: 600;
+  color: var(--color-purple-light);
+}
+.faiPanel__hello{width:100%;margin:0 0 8px;color:#35526e;font-size:.9rem;line-height:1.4}
+
+/* light sky-blue chat bubbles (the old dark purple made the text unreadable) */
+.faiPanel .aiChatPage__bubble--ai { background: #eef7ff; border: 1px solid #cfe3f5; color: #0f2a43; }
+.faiPanel .aiChatPage__bubble--ai p,
+.faiPanel .aiChatPage__bubble--ai li,
+.faiPanel .aiChatPage__bubble--ai h3,
+.faiPanel .aiChatPage__bubble--ai strong { color: #0f2a43; }
+.faiPanel .aiChatPage__bubble--ai h1,
+.faiPanel .aiChatPage__bubble--ai h2 { color: #0c4a6e; }
+.faiPanel .aiChatPage__bubble--ai a { color: #0369a1; }
+.faiPanel .aiChatPage__bubble--ai code { background: #dff0ff; color: #0c4a6e; padding: 1px 5px; border-radius: 5px; }
+.faiPanel .aiChatPage__bubble--ai pre { background: #0f2a43; color: #e6f3ff; border-radius: 10px; padding: 10px; overflow-x: auto; }
+.faiPanel .aiChatPage__bubble--ai pre code { background: transparent; color: inherit; }
+.faiPanel .aiChatPage__bubble--user { background: #0ea5e9; border: 1px solid #0ea5e9; color: #fff; }

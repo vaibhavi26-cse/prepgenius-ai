@@ -1,0 +1,17 @@
+{
+  "best": "Gradient Boosting",
+  "results": {
+    "Linear Regression": {
+      "MAE": 2.78,
+      "R2": 0.9745
+    },
+    "Random Forest": {
+      "MAE": 2.85,
+      "R2": 0.9733
+    },
+    "Gradient Boosting": {
+      "MAE": 2.73,
+      "R2": 0.9757
+    }
+  }
+}

@@ -1,0 +1,18 @@
+.lbPage{max-width:860px;margin:0 auto;padding:8px 4px 40px}
+.lbPage h1{margin:0 0 4px;color:#0c4a6e}
+.lbSub{color:#5a7690;margin:0 0 16px}
+.lbTabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.lbTabs button{border:1px solid #cfe3f5;background:#fff;color:#35526e;border-radius:999px;padding:7px 14px;font-weight:600;cursor:pointer}
+.lbTabs button.on{background:#0ea5e9;border-color:#0ea5e9;color:#fff}
+.lbHow{font-size:.85rem;color:#5a7690;margin:0 0 14px}
+.lbCard{background:#fff;border:1px solid #d7e8f7;border-radius:16px;padding:16px}
+.lbMe{background:#eaf6ff;border:1px solid #cfe3f5;border-radius:12px;padding:10px 14px;margin-bottom:12px;color:#0c4a6e}
+.lbList{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.lbList li{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid #e3eef9;border-radius:12px}
+.lbList li.me{border-color:#0ea5e9;background:#f4faff}
+.lbRank{width:44px;font-weight:800;font-size:1.1rem;text-align:center;color:#0c4a6e}
+.lbName{flex:1;display:flex;flex-direction:column;font-weight:600;color:#0f2a43}
+.lbName small{font-weight:400;color:#5a7690}
+.lbPts{color:#0c4a6e}
+.lbEmpty{color:#5a7690;padding:16px 4px}
+.lbOutside{margin:12px 0 0;color:#5a7690;font-size:.9rem}

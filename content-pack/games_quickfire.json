@@ -1,0 +1,752 @@
+[
+ {
+  "game": "quickfire",
+  "topic": "DSA",
+  "difficulty": "Easy",
+  "question": "Which data structure follows the LIFO principle?",
+  "code": "",
+  "options": [
+   "Stack",
+   "Array",
+   "Queue",
+   "Tree"
+  ],
+  "answerIndex": 0,
+  "explanation": "Last in, first out is a stack."
+ },
+ {
+  "game": "quickfire",
+  "topic": "DSA",
+  "difficulty": "Easy",
+  "question": "What is the time complexity of accessing an array element by index?",
+  "code": "",
+  "options": [
+   "O(n^2)",
+   "O(log n)",
+   "O(1)",
+   "O(n)"
+  ],
+  "answerIndex": 2,
+  "explanation": "Indexing is direct."
+ },
+ {
+  "game": "quickfire",
+  "topic": "DSA",
+  "difficulty": "Easy",
+  "question": "What is the worst-case time complexity of binary search?",
+  "code": "",
+  "options": [
+   "O(n log n)",
+   "O(1)",
+   "O(log n)",
+   "O(n)"
+  ],
+  "answerIndex": 2,
+  "explanation": "The range halves every step."
+ },
+ {
+  "game": "quickfire",
+  "topic": "DSA",
+  "difficulty": "Medium",
+  "question": "Which traversal of a binary search tree gives sorted order?",
+  "code": "",
+  "options": [
+   "Postorder",
+   "Level order",
+   "Inorder",
+   "Preorder"
+  ],
+  "answerIndex": 2,
+  "explanation": "Left, root, right yields ascending order."
+ },
+ {
+  "game": "quickfire",
+  "topic": "DSA",
+  "difficulty": "Medium",
+  "question": "Which data structure does BFS use?",
+  "code": "",
+  "options": [
+   "Queue",
+   "Heap",
+   "Tree",
+   "Stack"
+  ],
+  "answerIndex": 0,
+  "explanation": "A queue gives level-by-level order."
+ },
+ {
+  "game": "quickfire",
+  "topic": "DSA",
+  "difficulty": "Medium",
+  "question": "What is the average time to search in a hash table?",
+  "code": "",
+  "options": [
+   "O(log n)",
+   "O(n)",
+   "O(n^2)",
+   "O(1)"
+  ],
+  "answerIndex": 3,
+  "explanation": "Hashing gives constant-time lookup on average."
+ },
+ {
+  "game": "quickfire",
+  "topic": "DSA",
+  "difficulty": "Medium",
+  "question": "What is the worst-case time complexity of quicksort?",
+  "code": "",
+  "options": [
+   "O(n^2)",
+   "O(n log n)",
+   "O(log n)",
+   "O(n)"
+  ],
+  "answerIndex": 0,
+  "explanation": "Bad pivots give unbalanced partitions."
+ },
+ {
+  "game": "quickfire",
+  "topic": "DSA",
+  "difficulty": "Hard",
+  "question": "Which algorithm finds shortest paths with non-negative edge weights?",
+  "code": "",
+  "options": [
+   "Prim",
+   "Dijkstra",
+   "Kruskal",
+   "DFS"
+  ],
+  "answerIndex": 1,
+  "explanation": "Dijkstra uses a priority queue greedily."
+ },
+ {
+  "game": "quickfire",
+  "topic": "DSA",
+  "difficulty": "Hard",
+  "question": "What is the space complexity of merge sort?",
+  "code": "",
+  "options": [
+   "O(n)",
+   "O(1)",
+   "O(log n)",
+   "O(n^2)"
+  ],
+  "answerIndex": 0,
+  "explanation": "It needs an auxiliary array."
+ },
+ {
+  "game": "quickfire",
+  "topic": "DSA",
+  "difficulty": "Hard",
+  "question": "Which method detects a cycle in a linked list?",
+  "code": "",
+  "options": [
+   "Floyd's tortoise and hare",
+   "Kadane's algorithm",
+   "Binary search",
+   "Huffman coding"
+  ],
+  "answerIndex": 0,
+  "explanation": "A slow and a fast pointer meet if there is a cycle."
+ },
+ {
+  "game": "quickfire",
+  "topic": "OOPS",
+  "difficulty": "Easy",
+  "question": "Which of these is NOT a pillar of OOP?",
+  "code": "",
+  "options": [
+   "Polymorphism",
+   "Inheritance",
+   "Encapsulation",
+   "Compilation"
+  ],
+  "answerIndex": 3,
+  "explanation": "The four pillars are encapsulation, abstraction, inheritance and polymorphism."
+ },
+ {
+  "game": "quickfire",
+  "topic": "OOPS",
+  "difficulty": "Easy",
+  "question": "An object is an instance of a:",
+  "code": "",
+  "options": [
+   "Method",
+   "Package",
+   "Variable",
+   "Class"
+  ],
+  "answerIndex": 3,
+  "explanation": "A class is the blueprint and an object is created from it."
+ },
+ {
+  "game": "quickfire",
+  "topic": "OOPS",
+  "difficulty": "Medium",
+  "question": "Method overloading is an example of:",
+  "code": "",
+  "options": [
+   "Inheritance",
+   "Compile-time polymorphism",
+   "Abstraction",
+   "Run-time polymorphism"
+  ],
+  "answerIndex": 1,
+  "explanation": "Overloads are resolved by the compiler."
+ },
+ {
+  "game": "quickfire",
+  "topic": "OOPS",
+  "difficulty": "Medium",
+  "question": "Which Java keyword stops a class from being inherited?",
+  "code": "",
+  "options": [
+   "abstract",
+   "private",
+   "static",
+   "final"
+  ],
+  "answerIndex": 3,
+  "explanation": "A final class cannot be extended."
+ },
+ {
+  "game": "quickfire",
+  "topic": "OOPS",
+  "difficulty": "Medium",
+  "question": "Which of these cannot be instantiated?",
+  "code": "",
+  "options": [
+   "Concrete class",
+   "Final class",
+   "Public class",
+   "Abstract class"
+  ],
+  "answerIndex": 3,
+  "explanation": "Abstract classes may have unimplemented methods."
+ },
+ {
+  "game": "quickfire",
+  "topic": "OOPS",
+  "difficulty": "Medium",
+  "question": "Binding a method call at run time is called:",
+  "code": "",
+  "options": [
+   "Early binding",
+   "Compile binding",
+   "Static binding",
+   "Dynamic binding"
+  ],
+  "answerIndex": 3,
+  "explanation": "Overridden methods use dynamic dispatch."
+ },
+ {
+  "game": "quickfire",
+  "topic": "OOPS",
+  "difficulty": "Medium",
+  "question": "Hiding internal details and exposing only behaviour is called:",
+  "code": "",
+  "options": [
+   "Overloading",
+   "Inheritance",
+   "Casting",
+   "Abstraction"
+  ],
+  "answerIndex": 3,
+  "explanation": "Abstraction shows what an object does, not how."
+ },
+ {
+  "game": "quickfire",
+  "topic": "OOPS",
+  "difficulty": "Hard",
+  "question": "Which statement about constructors is true?",
+  "code": "",
+  "options": [
+   "They can be overloaded",
+   "They can be final",
+   "They can be abstract",
+   "They can be inherited"
+  ],
+  "answerIndex": 0,
+  "explanation": "A class may define many constructors with different parameters."
+ },
+ {
+  "game": "quickfire",
+  "topic": "OOPS",
+  "difficulty": "Hard",
+  "question": "The diamond problem arises in:",
+  "code": "",
+  "options": [
+   "Multiple inheritance",
+   "Single inheritance",
+   "Method overloading",
+   "Encapsulation"
+  ],
+  "answerIndex": 0,
+  "explanation": "Two parents share a base class, so a member becomes ambiguous."
+ },
+ {
+  "game": "quickfire",
+  "topic": "OOPS",
+  "difficulty": "Hard",
+  "question": "Which SOLID principle says to depend on abstractions, not concrete classes?",
+  "code": "",
+  "options": [
+   "Single Responsibility",
+   "Open/Closed",
+   "Dependency Inversion",
+   "Liskov Substitution"
+  ],
+  "answerIndex": 2,
+  "explanation": "High-level modules should not depend on low-level details."
+ },
+ {
+  "game": "quickfire",
+  "topic": "DBMS",
+  "difficulty": "Easy",
+  "question": "Can a primary key column contain NULL?",
+  "code": "",
+  "options": [
+   "No",
+   "Only once",
+   "Yes",
+   "Only in MySQL"
+  ],
+  "answerIndex": 0,
+  "explanation": "A primary key must be unique and not null."
+ },
+ {
+  "game": "quickfire",
+  "topic": "DBMS",
+  "difficulty": "Easy",
+  "question": "Which command removes all rows but keeps the table structure?",
+  "code": "",
+  "options": [
+   "ALTER",
+   "TRUNCATE",
+   "DROP",
+   "RENAME"
+  ],
+  "answerIndex": 1,
+  "explanation": "DROP would delete the table itself."
+ },
+ {
+  "game": "quickfire",
+  "topic": "DBMS",
+  "difficulty": "Medium",
+  "question": "Which normal form removes partial dependency?",
+  "code": "",
+  "options": [
+   "3NF",
+   "BCNF",
+   "2NF",
+   "1NF"
+  ],
+  "answerIndex": 2,
+  "explanation": "2NF removes partial dependency on part of a composite key."
+ },
+ {
+  "game": "quickfire",
+  "topic": "DBMS",
+  "difficulty": "Medium",
+  "question": "In ACID, the letter I stands for:",
+  "code": "",
+  "options": [
+   "Inheritance",
+   "Isolation",
+   "Integrity",
+   "Indexing"
+  ],
+  "answerIndex": 1,
+  "explanation": "Concurrent transactions must not interfere."
+ },
+ {
+  "game": "quickfire",
+  "topic": "DBMS",
+  "difficulty": "Medium",
+  "question": "Which join returns only matching rows from both tables?",
+  "code": "",
+  "options": [
+   "FULL JOIN",
+   "LEFT JOIN",
+   "CROSS JOIN",
+   "INNER JOIN"
+  ],
+  "answerIndex": 3,
+  "explanation": "Non-matching rows are dropped."
+ },
+ {
+  "game": "quickfire",
+  "topic": "DBMS",
+  "difficulty": "Medium",
+  "question": "Which clause filters groups after GROUP BY?",
+  "code": "",
+  "options": [
+   "LIMIT",
+   "HAVING",
+   "ORDER BY",
+   "WHERE"
+  ],
+  "answerIndex": 1,
+  "explanation": "WHERE filters rows before grouping."
+ },
+ {
+  "game": "quickfire",
+  "topic": "DBMS",
+  "difficulty": "Medium",
+  "question": "A foreign key is used to:",
+  "code": "",
+  "options": [
+   "Speed up queries",
+   "Link two tables",
+   "Take backups",
+   "Encrypt data"
+  ],
+  "answerIndex": 1,
+  "explanation": "It references the primary key of another table."
+ },
+ {
+  "game": "quickfire",
+  "topic": "DBMS",
+  "difficulty": "Hard",
+  "question": "Which structure do most database indexes use?",
+  "code": "",
+  "options": [
+   "B+ tree",
+   "Stack",
+   "Linked list",
+   "Queue"
+  ],
+  "answerIndex": 0,
+  "explanation": "B+ trees keep data sorted with few disk reads."
+ },
+ {
+  "game": "quickfire",
+  "topic": "DBMS",
+  "difficulty": "Hard",
+  "question": "Which isolation level prevents dirty reads at minimum?",
+  "code": "",
+  "options": [
+   "None of them",
+   "Read Committed",
+   "Both prevent it",
+   "Read Uncommitted"
+  ],
+  "answerIndex": 1,
+  "explanation": "Read Uncommitted allows dirty reads."
+ },
+ {
+  "game": "quickfire",
+  "topic": "DBMS",
+  "difficulty": "Hard",
+  "question": "A deadlock in a database happens when:",
+  "code": "",
+  "options": [
+   "A table is dropped",
+   "Transactions wait for each other's locks in a cycle",
+   "An index is rebuilt",
+   "Two users log in"
+  ],
+  "answerIndex": 1,
+  "explanation": "No transaction can proceed."
+ },
+ {
+  "game": "quickfire",
+  "topic": "OS",
+  "difficulty": "Easy",
+  "question": "Which of these is NOT an operating system?",
+  "code": "",
+  "options": [
+   "Windows",
+   "macOS",
+   "MySQL",
+   "Linux"
+  ],
+  "answerIndex": 2,
+  "explanation": "MySQL is a database."
+ },
+ {
+  "game": "quickfire",
+  "topic": "OS",
+  "difficulty": "Easy",
+  "question": "A program in execution is called a:",
+  "code": "",
+  "options": [
+   "File",
+   "Kernel",
+   "Process",
+   "Compiler"
+  ],
+  "answerIndex": 2,
+  "explanation": "A process is a running program with its own resources."
+ },
+ {
+  "game": "quickfire",
+  "topic": "OS",
+  "difficulty": "Medium",
+  "question": "Which scheduling algorithm uses a time quantum?",
+  "code": "",
+  "options": [
+   "FCFS",
+   "Round Robin",
+   "Priority",
+   "SJF"
+  ],
+  "answerIndex": 1,
+  "explanation": "Each process gets a fixed slice in turn."
+ },
+ {
+  "game": "quickfire",
+  "topic": "OS",
+  "difficulty": "Medium",
+  "question": "Which is NOT a necessary condition for deadlock?",
+  "code": "",
+  "options": [
+   "Hold and wait",
+   "Mutual exclusion",
+   "Circular wait",
+   "Preemption"
+  ],
+  "answerIndex": 3,
+  "explanation": "Deadlock needs NO preemption."
+ },
+ {
+  "game": "quickfire",
+  "topic": "OS",
+  "difficulty": "Medium",
+  "question": "A page fault occurs when:",
+  "code": "",
+  "options": [
+   "The disk is full",
+   "The CPU overheats",
+   "The page is not in RAM",
+   "A file is missing"
+  ],
+  "answerIndex": 2,
+  "explanation": "The OS must load the page from disk."
+ },
+ {
+  "game": "quickfire",
+  "topic": "OS",
+  "difficulty": "Medium",
+  "question": "Which tool is used to solve the critical-section problem?",
+  "code": "",
+  "options": [
+   "Semaphore",
+   "Compiler",
+   "Linker",
+   "Loader"
+  ],
+  "answerIndex": 0,
+  "explanation": "Semaphores and mutexes control access."
+ },
+ {
+  "game": "quickfire",
+  "topic": "OS",
+  "difficulty": "Medium",
+  "question": "Threads of the same process share:",
+  "code": "",
+  "options": [
+   "Stack",
+   "Program counter",
+   "Code and data memory",
+   "Registers"
+  ],
+  "answerIndex": 2,
+  "explanation": "Each thread has its own stack and registers."
+ },
+ {
+  "game": "quickfire",
+  "topic": "OS",
+  "difficulty": "Medium",
+  "question": "Which scheduling algorithm can starve long jobs?",
+  "code": "",
+  "options": [
+   "FCFS",
+   "Round Robin",
+   "None",
+   "SJF"
+  ],
+  "answerIndex": 3,
+  "explanation": "Shorter jobs keep arriving first."
+ },
+ {
+  "game": "quickfire",
+  "topic": "OS",
+  "difficulty": "Hard",
+  "question": "Thrashing means:",
+  "code": "",
+  "options": [
+   "Disk failure",
+   "Excessive paging that slows the system",
+   "Deadlock",
+   "CPU overheating"
+  ],
+  "answerIndex": 1,
+  "explanation": "The OS spends more time swapping than executing."
+ },
+ {
+  "game": "quickfire",
+  "topic": "OS",
+  "difficulty": "Hard",
+  "question": "Belady's anomaly occurs in:",
+  "code": "",
+  "options": [
+   "LRU",
+   "FIFO page replacement",
+   "Optimal",
+   "None"
+  ],
+  "answerIndex": 1,
+  "explanation": "More frames can cause more faults under FIFO."
+ },
+ {
+  "game": "quickfire",
+  "topic": "CN",
+  "difficulty": "Easy",
+  "question": "What is the default port of HTTP?",
+  "code": "",
+  "options": [
+   "80",
+   "443",
+   "21",
+   "25"
+  ],
+  "answerIndex": 0,
+  "explanation": "HTTPS uses 443."
+ },
+ {
+  "game": "quickfire",
+  "topic": "CN",
+  "difficulty": "Easy",
+  "question": "Which protocol translates domain names to IP addresses?",
+  "code": "",
+  "options": [
+   "DHCP",
+   "SMTP",
+   "FTP",
+   "DNS"
+  ],
+  "answerIndex": 3,
+  "explanation": "DNS is the internet phone book."
+ },
+ {
+  "game": "quickfire",
+  "topic": "CN",
+  "difficulty": "Medium",
+  "question": "Which protocol is connectionless?",
+  "code": "",
+  "options": [
+   "TCP",
+   "UDP",
+   "HTTP",
+   "FTP"
+  ],
+  "answerIndex": 1,
+  "explanation": "UDP sends datagrams without a handshake."
+ },
+ {
+  "game": "quickfire",
+  "topic": "CN",
+  "difficulty": "Medium",
+  "question": "How long is an IPv4 address?",
+  "code": "",
+  "options": [
+   "128 bits",
+   "64 bits",
+   "32 bits",
+   "48 bits"
+  ],
+  "answerIndex": 2,
+  "explanation": "IPv6 uses 128 bits."
+ },
+ {
+  "game": "quickfire",
+  "topic": "CN",
+  "difficulty": "Medium",
+  "question": "Which layer is responsible for routing?",
+  "code": "",
+  "options": [
+   "Session layer",
+   "Transport layer",
+   "Network layer",
+   "Data link layer"
+  ],
+  "answerIndex": 2,
+  "explanation": "IP works at the network layer."
+ },
+ {
+  "game": "quickfire",
+  "topic": "CN",
+  "difficulty": "Medium",
+  "question": "What is the default port of HTTPS?",
+  "code": "",
+  "options": [
+   "22",
+   "443",
+   "80",
+   "53"
+  ],
+  "answerIndex": 1,
+  "explanation": "HTTP over TLS."
+ },
+ {
+  "game": "quickfire",
+  "topic": "CN",
+  "difficulty": "Medium",
+  "question": "How many bits are in a MAC address?",
+  "code": "",
+  "options": [
+   "128",
+   "64",
+   "48",
+   "32"
+  ],
+  "answerIndex": 2,
+  "explanation": "It is written as six hexadecimal pairs."
+ },
+ {
+  "game": "quickfire",
+  "topic": "CN",
+  "difficulty": "Hard",
+  "question": "What is the TCP three-way handshake order?",
+  "code": "",
+  "options": [
+   "ACK, SYN, FIN",
+   "SYN, ACK, SYN-ACK",
+   "SYN, FIN, ACK",
+   "SYN, SYN-ACK, ACK"
+  ],
+  "answerIndex": 3,
+  "explanation": "Client SYN, server SYN-ACK, client ACK."
+ },
+ {
+  "game": "quickfire",
+  "topic": "CN",
+  "difficulty": "Hard",
+  "question": "Which device works at layer 3 of the OSI model?",
+  "code": "",
+  "options": [
+   "Router",
+   "Repeater",
+   "Switch",
+   "Hub"
+  ],
+  "answerIndex": 0,
+  "explanation": "Routers forward packets using IP addresses."
+ },
+ {
+  "game": "quickfire",
+  "topic": "CN",
+  "difficulty": "Hard",
+  "question": "Which protocol is used to SEND email?",
+  "code": "",
+  "options": [
+   "FTP",
+   "ARP",
+   "SMTP",
+   "SNMP"
+  ],
+  "answerIndex": 2,
+  "explanation": "POP3 and IMAP retrieve email."
+ }
+]

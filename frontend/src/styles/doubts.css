@@ -1,0 +1,66 @@
+.dbt { --accent:#2F80ED; --accent-soft:#E4F0FF; --ink:#0F2A47; --muted:#4A6285; --line:rgba(0,0,0,.08); --card:#fff; --bubble:#FFF4DC; color:var(--ink); font-family:inherit; }
+.dbt--faculty { --accent:#4f46e5; --accent-soft:#eef2ff; --ink:#0f172a; --muted:#64748b; --line:#e5e9f2; --bubble:#eef2ff; }
+.dbt-head { display:flex; justify-content:space-between; align-items:flex-end; gap:16px; margin-bottom:18px; }
+.dbt-head h1 { margin:0; font-size:1.6rem; }
+.dbt-head p { margin:4px 0 0; color:var(--muted); font-size:.92rem; }
+.dbt-grid { display:grid; grid-template-columns:360px 1fr; gap:16px; height:calc(100vh - 230px); min-height:480px; }
+.dbt-list, .dbt-chat { background:var(--card); border:1px solid var(--line); border-radius:16px; display:flex; flex-direction:column; overflow:hidden; box-shadow:0 6px 24px rgba(0,0,0,.04); }
+.dbt-filters { padding:14px; display:flex; flex-direction:column; gap:10px; border-bottom:1px solid var(--line); }
+.dbt-input { width:100%; box-sizing:border-box; padding:10px 12px; border:1px solid var(--line); border-radius:10px; font:inherit; font-size:.92rem; background:#fff; color:var(--ink); resize:none; }
+.dbt-input:focus { outline:2px solid var(--accent); outline-offset:-1px; }
+.dbt-tabs { display:flex; gap:6px; background:var(--accent-soft); padding:4px; border-radius:10px; }
+.dbt-tabs button { flex:1; border:0; background:transparent; padding:7px; border-radius:8px; font:inherit; font-size:.85rem; cursor:pointer; color:var(--muted); font-weight:600; }
+.dbt-tabs button.on { background:#fff; color:var(--accent); box-shadow:0 1px 4px rgba(0,0,0,.08); }
+.dbt-items { overflow-y:auto; flex:1; padding:8px; }
+.dbt-item { position:relative; width:100%; text-align:left; display:flex; flex-direction:column; gap:5px; padding:12px; border:1px solid transparent; background:transparent; border-radius:12px; cursor:pointer; font:inherit; color:inherit; margin-bottom:4px; }
+.dbt-item:hover { background:var(--accent-soft); }
+.dbt-item.on { background:var(--accent-soft); border-color:var(--accent); }
+.dbt-item b { font-size:.95rem; }
+.dbt-item small { color:var(--muted); font-size:.8rem; }
+.dbt-item__top { display:flex; justify-content:space-between; align-items:center; }
+.dbt-dot { position:absolute; right:12px; bottom:14px; width:9px; height:9px; border-radius:50%; background:#ef4444; }
+.dbt-chip { display:inline-block; padding:2px 9px; border-radius:999px; background:var(--accent-soft); color:var(--accent); font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.04em; margin-right:6px; }
+.dbt-chip--soft { background:#f1f5f9; color:var(--muted); text-transform:none; }
+.dbt-state { font-size:.72rem; font-weight:700; text-transform:capitalize; }
+.dbt-state--open { color:#d97706; }
+.dbt-state--resolved { color:#16a34a; }
+.dbt-chat__head { display:flex; justify-content:space-between; gap:12px; align-items:center; padding:14px 18px; border-bottom:1px solid var(--line); }
+.dbt-chat__head h2 { margin:0 0 6px; font-size:1.1rem; }
+.dbt-chat__head small { color:var(--muted); }
+.dbt-msgs { flex:1; overflow-y:auto; padding:18px; display:flex; flex-direction:column; gap:12px; background:linear-gradient(180deg,#fff,var(--accent-soft)); }
+.dbt-msg { display:flex; }
+.dbt-msg.mine { justify-content:flex-end; }
+.dbt-bubble { max-width:72%; padding:10px 14px; border-radius:14px; background:#fff; border:1px solid var(--line); }
+.dbt-msg.mine .dbt-bubble { background:var(--accent); border-color:var(--accent); color:#fff; }
+.dbt-bubble small { display:block; font-weight:700; font-size:.72rem; opacity:.8; margin-bottom:3px; }
+.dbt-bubble p { margin:0; white-space:pre-wrap; line-height:1.5; font-size:.93rem; }
+.dbt-bubble em { display:block; text-align:right; font-style:normal; font-size:.68rem; opacity:.65; margin-top:4px; }
+.dbt-compose { display:flex; gap:10px; padding:12px 14px; border-top:1px solid var(--line); align-items:flex-end; }
+.dbt-btn { border:1px solid var(--line); background:#fff; color:var(--ink); padding:9px 16px; border-radius:10px; font:inherit; font-weight:600; cursor:pointer; font-size:.88rem; white-space:nowrap; }
+.dbt-btn:hover { border-color:var(--accent); color:var(--accent); }
+.dbt-btn--primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+.dbt-btn--primary:hover { color:#fff; filter:brightness(1.07); }
+.dbt-btn:disabled { opacity:.5; cursor:not-allowed; }
+.dbt-empty { text-align:center; color:var(--muted); padding:40px 16px; }
+.dbt-empty span { font-size:2.2rem; display:block; margin-bottom:8px; }
+.dbt-empty--big { margin:auto; }
+.dbt-muted { color:var(--muted); padding:12px; }
+.dbt-overlay { position:fixed; inset:0; background:rgba(15,23,42,.45); display:flex; align-items:center; justify-content:center; z-index:200; padding:16px; }
+.dbt-modal { background:#fff; border-radius:18px; padding:24px; width:min(520px,100%); display:flex; flex-direction:column; gap:8px; max-height:90vh; overflow:auto; }
+.dbt-modal h2 { margin:0 0 6px; }
+.dbt-modal label { font-size:.82rem; font-weight:700; color:var(--muted); margin-top:6px; }
+.dbt-modal__actions { display:flex; justify-content:flex-end; gap:10px; margin-top:12px; }
+.dbt-err { background:#fee2e2; color:#b91c1c; padding:8px 12px; border-radius:8px; font-size:.86rem; margin:0; }
+@media (max-width: 900px) { .dbt-grid { grid-template-columns:1fr; height:auto; } .dbt-list { max-height:320px; } .dbt-chat { min-height:480px; } }
+
+.dbt-actions{display:flex;gap:8px;flex-wrap:wrap}
+.dbt-mentor{display:flex;justify-content:space-between;align-items:center;width:100%;padding:10px 12px;margin:6px 0;border:1px solid #e3e8ef;border-radius:10px;background:#fff;cursor:pointer;font:inherit}
+.dbt-mentor:hover{border-color:#4f7cff;background:#f5f8ff}
+.dbt-mentor span{color:#16a34a;font-size:13px;font-weight:600}
+
+/* own messages: white text on the accent bubble (theme overrides were turning it dark) */
+.dbt-msg.mine .dbt-bubble,
+.dbt-msg.mine .dbt-bubble small,
+.dbt-msg.mine .dbt-bubble p,
+.dbt-msg.mine .dbt-bubble em { color: #fff !important; opacity: 1; }
+.dbt-msg.mine .dbt-bubble em { opacity: .8; }

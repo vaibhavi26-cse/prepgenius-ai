@@ -1,0 +1,879 @@
+@type: note
+@title: The Four Pillars of OOP
+@module: Module 1: OOP Basics
+@subtopic: Pillars
+
+A class is a blueprint; an object is a real instance of it. The four pillars are encapsulation, abstraction, inheritance and polymorphism.
+Encapsulation: bind data and the methods that use it together and hide the data with access modifiers (private, protected, public). Abstraction: show only what is needed and hide how it works, using abstract classes and interfaces.
+Inheritance: a child class reuses and extends a parent class (an 'is-a' relationship). Polymorphism: one interface, many forms - the same method call behaves differently depending on the object.
+
+---
+@type: note
+@title: Constructors, this and static
+@module: Module 1: OOP Basics
+@subtopic: Object life cycle
+
+A constructor runs when an object is created and sets its initial state. It has the class name (in Java and C++) and no return type. A copy constructor builds an object from another object of the same class.
+The 'this' reference points to the current object and removes confusion between a field and a parameter with the same name.
+Static members belong to the class, not to any object. They are shared by all objects and can be called without creating one.
+
+---
+@type: note
+@title: Polymorphism in Detail
+@module: Module 2: Polymorphism and inheritance
+@subtopic: Overloading and overriding
+
+Compile-time polymorphism is method overloading: same name, different parameters in the same class. The compiler picks the version.
+Run-time polymorphism is method overriding: a child class gives its own body to a parent method with the same signature. The version called depends on the real object at run time (dynamic dispatch), which needs a parent reference pointing to a child object.
+Overloading cannot be done by changing only the return type.
+
+---
+@type: note
+@title: Inheritance Types and the Diamond Problem
+@module: Module 2: Polymorphism and inheritance
+@subtopic: Inheritance
+
+Types: single, multilevel, hierarchical, multiple and hybrid. Java does not allow multiple inheritance of classes because of the diamond problem: if B and C both inherit A and D inherits B and C, it is unclear which copy of A's method D gets.
+Java solves this with interfaces (a class can implement many). C++ allows multiple inheritance and uses virtual inheritance to keep a single copy of the shared base.
+Prefer composition ('has-a') over inheritance when the relationship is not truly 'is-a'.
+
+---
+@type: note
+@title: Abstract Class vs Interface
+@module: Module 3: Design
+@subtopic: Abstraction
+
+An abstract class can have both abstract and concrete methods, fields and constructors. A class can extend only one abstract class. Use it when related classes share code.
+An interface defines a contract. A class can implement many interfaces. Use it to describe a capability that unrelated classes can share, such as Comparable or Runnable.
+Neither can be instantiated directly.
+
+---
+@type: note
+@title: SOLID Principles
+@module: Module 3: Design
+@subtopic: Design principles
+
+S - Single Responsibility: a class should have one reason to change. O - Open/Closed: open for extension, closed for modification. L - Liskov Substitution: a child object must be usable wherever the parent is expected. I - Interface Segregation: many small interfaces beat one large one. D - Dependency Inversion: depend on abstractions, not on concrete classes.
+Following SOLID makes code easier to test, change and reuse. Common patterns that apply it: Singleton, Factory, Observer and Strategy.
+
+---
+@type: note
+@title: Access Modifiers and Packages
+@module: Module 1: OOP Basics
+@subtopic: Access control
+
+Access modifiers decide who can use a class member. Java: public (everyone), protected (same package and subclasses), default (same package) and private (same class only). C++ has public, protected and private.
+Packages (Java) and namespaces (C++) group related classes and avoid name clashes.
+The rule of thumb is to keep fields private and expose behaviour through public methods, so the class controls how its data changes.
+
+---
+@type: note
+@title: Exception Handling
+@module: Module 3: Design
+@subtopic: Exceptions
+
+An exception is an event that breaks the normal flow of a program. Java wraps risky code in try, handles errors in catch and always runs cleanup in finally. throw raises an exception; throws declares that a method may raise one.
+Checked exceptions (like IOException) must be handled or declared; unchecked exceptions (like NullPointerException and ArithmeticException) extend RuntimeException and need not be.
+Good practice: catch specific exceptions, never swallow them silently and release resources with try-with-resources.
+
+---
+@type: note
+@title: Memory: Stack, Heap and Garbage Collection
+@module: Module 3: Design
+@subtopic: Memory
+
+Local variables and method calls live on the stack; objects live on the heap. A reference variable on the stack points to an object on the heap.
+Garbage collection frees objects that no reference can reach, so Java programmers do not free memory by hand. C++ needs manual delete or smart pointers.
+A memory leak in Java happens when unused objects are still referenced, for example in a static collection.
+
+---
+@type: note
+@title: Equals, HashCode and Immutability
+@module: Module 3: Design
+@subtopic: Object contract
+
+equals() decides whether two objects are logically equal; == compares references. If two objects are equal their hashCode() must be equal, otherwise hash-based collections such as HashMap and HashSet misbehave.
+An immutable object cannot change after creation (Java String is the classic example). Make fields private and final, set them in the constructor and provide no setters. Immutable objects are thread safe and safe to share.
+A shallow copy copies references; a deep copy copies the objects they point to.
+
+---
+@type: note
+@title: Generics and Collections
+@module: Module 3: Design
+@subtopic: Collections
+
+Generics let a class or method work with any type safely at compile time, for example List<String>. They remove casts and catch type errors early.
+Collections: List (ordered, duplicates allowed: ArrayList, LinkedList), Set (no duplicates: HashSet, TreeSet), Map (key-value: HashMap, TreeMap). ArrayList has fast random access; LinkedList is better for frequent inserts and deletes in the middle.
+HashMap is unordered and allows one null key; TreeMap keeps keys sorted.
+
+---
+@type: note
+@title: Common Design Patterns
+@module: Module 3: Design
+@subtopic: Patterns
+
+Singleton: one instance with a global access point (a configuration or logger). Factory: a method creates objects without exposing the exact class. Observer: many objects are notified when one object changes (event listeners). Strategy: swap algorithms at run time behind one interface. Decorator: add behaviour to an object by wrapping it. Builder: construct a complex object step by step.
+Patterns are reusable solutions to common design problems, not code to copy. Use one only when the problem it solves actually appears.
+
+---
+@type: note
+@title: Multithreading Basics
+@module: Module 3: Design
+@subtopic: Threads
+
+A thread is an independent path of execution. In Java create one by extending Thread or implementing Runnable (preferred). Thread states: new, runnable, blocked, waiting, timed waiting and terminated.
+synchronized methods and blocks let only one thread enter at a time and prevent race conditions. A deadlock happens when threads wait for each other's locks forever.
+Executors manage a pool of threads for you, which is cheaper than creating threads repeatedly.
+
+---
+@type: mcq
+@title: OOPS MCQ Set - Easy
+@module: Module 1: OOP Basics
+@difficulty: Easy
+
+Q1. Which pillar hides internal data using access modifiers?
+A) Encapsulation
+B) Compilation
+C) Polymorphism
+D) Inheritance
+Answer: A
+Explanation: Encapsulation bundles data and restricts direct access.
+
+Q2. An object is best described as?
+A) An instance of a class
+B) A blueprint
+C) A file
+D) A function
+Answer: A
+Explanation: A class is the blueprint; an object is a real instance.
+
+Q3. Method overloading is an example of?
+A) Compile-time polymorphism
+B) Run-time polymorphism
+C) Inheritance
+D) Abstraction
+Answer: A
+Explanation: The compiler chooses the method from the argument list.
+
+Q4. Which keyword refers to the current object in Java?
+A) current
+B) self
+C) this
+D) super
+Answer: C
+Explanation: 'this' is the current object reference.
+
+Q5. Static members belong to?
+A) The class
+B) The compiler
+C) The heap only
+D) Each object
+Answer: A
+Explanation: They are shared by every object.
+
+Q6. A constructor has what kind of return type?
+A) void
+B) int
+C) None
+D) Object
+Answer: C
+Explanation: Constructors declare no return type.
+
+---
+@type: mcq
+@title: OOPS MCQ Set - Medium
+@module: Module 2: Polymorphism and inheritance
+@difficulty: Medium
+
+Q1. Which concept lets a parent reference call a child's version of a method?
+A) Dynamic dispatch
+B) Casting only
+C) Overloading
+D) Encapsulation
+Answer: A
+Explanation: The method is chosen from the real object at run time.
+
+Q2. Why does Java not allow multiple inheritance of classes?
+A) Memory
+B) Speed
+C) Diamond problem ambiguity
+D) Syntax
+Answer: C
+Explanation: It is unclear which parent's method is inherited.
+
+Q3. Which can have constructors?
+A) Interface
+B) Abstract class
+C) Both
+D) Neither
+Answer: B
+Explanation: Interfaces cannot have constructors.
+
+Q4. Which is a 'has-a' relationship?
+A) Inheritance
+B) Composition
+C) Overloading
+D) Overriding
+Answer: B
+Explanation: An object holds another object as a field.
+
+Q5. Which SOLID principle says a child must be usable in place of its parent?
+A) Dependency Inversion
+B) Single Responsibility
+C) Liskov Substitution
+D) Open/Closed
+Answer: C
+Explanation: That is the Liskov Substitution Principle.
+
+Q6. What does the 'final' keyword on a method do in Java?
+A) Hides it
+B) Makes it abstract
+C) Prevents overriding
+D) Makes it static
+Answer: C
+Explanation: A final method cannot be overridden.
+
+---
+@type: mcq
+@title: OOPS MCQ Set - Java Concepts
+@module: Module 3: Design
+@difficulty: Medium
+
+Q1. Which access modifier allows access in the same package and subclasses?
+A) private
+B) default only
+C) protected
+D) public
+Answer: C
+Explanation: protected includes subclasses.
+
+Q2. Which block always runs in exception handling?
+A) throw
+B) catch
+C) try
+D) finally
+Answer: D
+Explanation: finally runs whether or not an exception occurs.
+
+Q3. Which of these is a checked exception?
+A) IOException
+B) ArithmeticException
+C) NullPointerException
+D) ArrayIndexOutOfBoundsException
+Answer: A
+Explanation: IOException must be handled or declared.
+
+Q4. If two objects are equal, then their hashCode must be?
+A) Zero
+B) Different
+C) Random
+D) Equal
+Answer: D
+Explanation: This is the equals-hashCode contract.
+
+Q5. Where do objects live in Java memory?
+A) Registers
+B) Cache only
+C) Heap
+D) Stack
+Answer: C
+Explanation: Objects are on the heap.
+
+Q6. Which collection does not allow duplicates?
+A) List
+B) Set
+C) LinkedList
+D) ArrayList
+Answer: B
+Explanation: A Set holds unique items.
+
+Q7. Which of these is immutable in Java?
+A) HashMap
+B) StringBuilder
+C) ArrayList
+D) String
+Answer: D
+Explanation: Strings cannot be changed.
+
+Q8. Preferred way to create a thread in Java?
+A) Use a constructor
+B) Extend Thread only
+C) Use static
+D) Implement Runnable
+Answer: D
+Explanation: It keeps the class free to extend another.
+
+---
+@type: mcq
+@title: OOPS MCQ Set - Design Patterns
+@module: Module 3: Design
+@difficulty: Medium
+
+Q1. Which pattern ensures a single object of a class?
+A) Singleton
+B) Decorator
+C) Factory
+D) Observer
+Answer: A
+Explanation: Singleton.
+
+Q2. Which pattern notifies many objects when state changes?
+A) Strategy
+B) Observer
+C) Builder
+D) Prototype
+Answer: B
+Explanation: Observer.
+
+Q3. Which pattern swaps algorithms at run time?
+A) Strategy
+B) Builder
+C) Singleton
+D) Adapter
+Answer: A
+Explanation: Strategy.
+
+Q4. Which pattern creates objects without exposing the class?
+A) Factory
+B) Observer
+C) Decorator
+D) Iterator
+Answer: A
+Explanation: Factory.
+
+Q5. Which pattern adds behaviour by wrapping an object?
+A) Singleton
+B) Proxy only
+C) Command
+D) Decorator
+Answer: D
+Explanation: Decorator.
+
+Q6. The Builder pattern is useful when?
+A) You need one instance
+B) An object has many optional parts
+C) A class has no fields
+D) You need inheritance
+Answer: B
+Explanation: It builds step by step.
+
+---
+@type: quiz
+@title: OOPS Quick Quiz - Design
+@module: Module 3: Design
+@difficulty: Medium
+
+Q1. A class with at least one abstract method must be?
+A) Abstract
+B) Final
+C) Static
+D) Private
+Answer: A
+Explanation: It cannot be fully implemented.
+
+Q2. Which pattern ensures only one instance of a class?
+A) Strategy
+B) Singleton
+C) Observer
+D) Factory
+Answer: B
+Explanation: Singleton restricts instantiation to one object.
+
+Q3. Which principle says depend on abstractions?
+A) O
+B) L
+C) S
+D) D
+Answer: D
+Explanation: Dependency Inversion.
+
+Q4. An interface method is by default?
+A) Public and abstract
+B) Private
+C) Final
+D) Static
+Answer: A
+Explanation: Interface methods are implicitly public and abstract (before default methods).
+
+Q5. Overriding requires?
+A) Same name and different parameters
+B) A static method
+C) Same signature in parent and child
+D) Different return type only
+Answer: C
+Explanation: The child redefines the parent's method.
+
+Q6. Which is NOT a pillar of OOP?
+A) Encapsulation
+B) Polymorphism
+C) Compilation
+D) Abstraction
+Answer: C
+Explanation: Compilation is a build step.
+
+---
+@type: quiz
+@title: OOPS Quick Quiz - Inheritance and Polymorphism
+@module: Module 2: Polymorphism and inheritance
+@difficulty: Easy
+
+Q1. A child class inherits from?
+A) Interface only
+B) Object only
+C) Package
+D) Parent class
+Answer: D
+Explanation: Inheritance reuses a parent.
+
+Q2. Which keyword prevents a class from being inherited in Java?
+A) abstract
+B) private
+C) final
+D) static
+Answer: C
+Explanation: final class cannot be extended.
+
+Q3. Which is an example of method overloading?
+A) Different name
+B) Same name, same parameters in child
+C) A constructor only
+D) Same name, different parameters
+Answer: D
+Explanation: Overloading changes parameters.
+
+Q4. Can a private method be overridden?
+A) Only in child
+B) Yes
+C) Only if static
+D) No
+Answer: D
+Explanation: It is not visible to the child.
+
+Q5. What is a virtual function in C++?
+A) A function resolved at run time
+B) A macro
+C) A static function
+D) A friend
+Answer: A
+Explanation: It enables dynamic dispatch.
+
+Q6. Which allows a class to use multiple capabilities in Java?
+A) Implementing many interfaces
+B) Nested classes
+C) Packages
+D) Multiple inheritance of classes
+Answer: A
+Explanation: Interfaces.
+
+---
+@type: quiz
+@title: OOPS Quick Quiz - Exceptions and Memory
+@module: Module 3: Design
+@difficulty: Easy
+
+Q1. Which keyword raises an exception?
+A) throw
+B) catch
+C) try
+D) finally
+Answer: A
+Explanation: throw raises it.
+
+Q2. Which memory area holds local variables?
+A) Method area
+B) Heap
+C) Disk
+D) Stack
+Answer: D
+Explanation: Stack.
+
+Q3. What does garbage collection remove?
+A) Unreachable objects
+B) All objects
+C) Static variables
+D) Classes
+Answer: A
+Explanation: Unreachable objects.
+
+Q4. Which exception occurs when dividing an integer by zero?
+A) NullPointerException
+B) ArithmeticException
+C) IOException
+D) ClassCastException
+Answer: B
+Explanation: ArithmeticException.
+
+Q5. try-with-resources is used to?
+A) Overload methods
+B) Close resources automatically
+C) Define classes
+D) Create threads
+Answer: B
+Explanation: It closes AutoCloseable resources.
+
+Q6. Calling a method on a null reference throws?
+A) NullPointerException
+B) IOException
+C) ArithmeticException
+D) None
+Answer: A
+Explanation: NullPointerException.
+
+---
+@type: mockTest
+@title: OOPS Full Mock Test
+@module: Module 1: OOP Basics
+@duration: 25
+@positive: 1
+@negative: 0.33
+
+Q1. Which pillar models an 'is-a' relationship?
+A) Polymorphism
+B) Inheritance
+C) Abstraction
+D) Encapsulation
+Answer: B
+
+Q2. Method overriding happens between?
+A) Two unrelated classes
+B) Parent and child classes
+C) Two objects
+D) Two methods in one class
+Answer: B
+
+Q3. Which of the following can NOT be instantiated?
+A) Static class instance
+B) Final class
+C) Abstract class
+D) Concrete class
+Answer: C
+
+Q4. Which access modifier gives the strictest access?
+A) public
+B) private
+C) default
+D) protected
+Answer: B
+
+Q5. The 'super' keyword is used to?
+A) Create an object
+B) Make a method static
+C) Access the parent class members
+D) Stop inheritance
+Answer: C
+
+Q6. Constructor overloading means?
+A) Many constructors with different parameters
+B) Constructors in a child
+C) A constructor returning values
+D) Private constructors only
+Answer: A
+
+Q7. A destructor or finalizer is used to?
+A) Create objects
+B) Inherit classes
+C) Clean up before an object is removed
+D) Overload methods
+Answer: C
+
+Q8. Which relationship is stronger: composition or aggregation?
+A) Aggregation
+B) Composition
+C) Same
+D) Neither
+Answer: B
+
+Q9. Runtime polymorphism is achieved using?
+A) Static methods
+B) Constructors
+C) Overloading
+D) Overriding
+Answer: D
+
+Q10. An interface can contain?
+A) Instance fields with state
+B) Constructors
+C) Private objects
+D) Method contracts
+Answer: D
+
+Q11. Which is an example of encapsulation?
+A) Two methods with one name
+B) Private fields with getters and setters
+C) An abstract class
+D) A child class
+Answer: B
+
+Q12. Which principle suggests small, focused interfaces?
+A) SRP
+B) ISP
+C) DIP
+D) OCP
+Answer: B
+
+Q13. Coupling should be?
+A) Zero always
+B) Low
+C) Random
+D) High
+Answer: B
+
+Q14. Cohesion within a class should be?
+A) Low
+B) High
+C) Unrelated
+D) Zero
+Answer: B
+
+Q15. Which statement about static methods is true?
+A) They can access instance fields directly
+B) They belong to the class
+C) They can be overridden at run time
+D) They need an object to be called
+Answer: B
+
+---
+@type: mockTest
+@title: OOPS Full Mock Test 2
+@module: Module 2: Polymorphism and inheritance
+@duration: 30
+@positive: 1
+@negative: 0.33
+
+Q1. Which keyword is used to inherit a class in Java?
+A) inherits
+B) extends
+C) implements
+D) super
+Answer: B
+
+Q2. An interface is implemented using?
+A) include
+B) implements
+C) import
+D) extends
+Answer: B
+
+Q3. Which of these supports run-time polymorphism?
+A) Method overloading
+B) Constructor overloading
+C) Static blocks
+D) Method overriding
+Answer: D
+
+Q4. Which statement about abstract classes is true?
+A) They cannot have fields
+B) They can be instantiated
+C) They can have constructors
+D) They cannot have methods
+Answer: C
+
+Q5. Which keyword makes a variable constant in Java?
+A) immutable
+B) static
+C) const
+D) final
+Answer: D
+
+Q6. What is the default access modifier for class members in Java?
+A) public
+B) package-private
+C) private
+D) protected
+Answer: B
+
+Q7. Which concept lets you write one method for many types using type parameters?
+A) Generics
+B) Encapsulation
+C) Inheritance
+D) Overriding
+Answer: A
+
+Q8. A copy where nested objects are also duplicated is?
+A) Reference copy
+B) Deep copy
+C) Shallow copy
+D) Alias
+Answer: B
+
+Q9. Which of the following is NOT a Java collection?
+A) HashSet
+B) ArrayList
+C) StringReader
+D) TreeMap
+Answer: C
+
+Q10. Which method must be overridden along with equals()?
+A) clone()
+B) finalize()
+C) toString()
+D) hashCode()
+Answer: D
+
+Q11. Which one describes loose coupling?
+A) No classes
+B) Classes know each other's internals
+C) One huge class
+D) Classes depend on abstractions
+Answer: D
+
+Q12. A class that cannot be subclassed is declared?
+A) abstract
+B) static
+C) private
+D) final
+Answer: D
+
+Q13. Which keyword calls the parent constructor?
+A) super
+B) this
+C) base
+D) parent
+Answer: A
+
+Q14. Which type of inheritance does Java support for classes?
+A) Single and multilevel
+B) Multiple
+C) Hybrid via classes
+D) None
+Answer: A
+
+Q15. An abstract method has?
+A) Only static
+B) A body
+C) Only private
+D) No body
+Answer: D
+
+Q16. Which principle suggests prefer composition over inheritance?
+A) A design guideline
+B) A compiler rule
+C) A syntax rule
+D) A library
+Answer: A
+
+Q17. What is the output type of the instanceof operator?
+A) Object
+B) boolean
+C) int
+D) String
+Answer: B
+
+Q18. Which pattern provides a simplified interface to a complex system?
+A) Singleton
+B) Facade
+C) Observer
+D) Builder
+Answer: B
+
+Q19. An inner class can access the outer class's?
+A) private members
+B) nothing
+C) only static
+D) only public members
+Answer: A
+
+Q20. Thread synchronisation prevents?
+A) Inheritance
+B) Compilation errors
+C) Race conditions
+D) Overloading
+Answer: C
+
+Q21. Which statement is true about interfaces in Java 8 and later?
+A) They can have default methods
+B) They cannot have any code
+C) They can have constructors
+D) They can be instantiated
+Answer: A
+
+Q22. Which collection keeps insertion order and allows duplicates?
+A) ArrayList
+B) TreeSet
+C) HashSet
+D) HashMap
+Answer: A
+
+Q23. Which relationship does 'a Car has an Engine' show?
+A) Polymorphism
+B) Composition
+C) Inheritance
+D) Abstraction
+Answer: B
+
+Q24. Which one is a creational pattern?
+A) Singleton
+B) Observer
+C) Decorator
+D) Adapter
+Answer: A
+
+Q25. Which one is a behavioural pattern?
+A) Factory
+B) Singleton
+C) Builder
+D) Observer
+Answer: D
+
+---
+@type: interviewQuestion
+@module: Interview Questions
+Q: What are the four pillars of OOP?
+A: Encapsulation (hide data), abstraction (hide complexity), inheritance (reuse a parent's behaviour) and polymorphism (one interface, many forms).
+
+Q: Difference between overloading and overriding?
+A: Overloading: same method name with different parameters in one class, resolved at compile time. Overriding: a child class redefines a parent method with the same signature, resolved at run time.
+
+Q: Abstract class or interface - when to use which?
+A: Use an abstract class for closely related classes that share code and state. Use an interface to define a capability that unrelated classes can implement, since a class can implement many interfaces.
+
+Q: What is the diamond problem?
+A: When one class inherits from two classes that share a common parent, it is ambiguous which copy of the parent's members is inherited. Java avoids it with interfaces; C++ uses virtual inheritance.
+
+Q: What is the difference between composition and inheritance?
+A: Inheritance is an 'is-a' link between classes. Composition is a 'has-a' link where one object holds another. Composition is more flexible and avoids tight coupling.
+
+Q: Explain the SOLID principles in one line each.
+A: Single responsibility, open for extension but closed for modification, Liskov substitution, interface segregation, and dependency inversion - together they make code easier to change and test.
+
+Q: What is the difference between == and equals()?
+A: == compares references (same object in memory); equals() compares logical content, if the class overrides it. Strings should be compared with equals().
+
+Q: Why are Strings immutable in Java?
+A: For security, thread safety, caching of hash codes and the string pool, which saves memory by reusing identical string literals.
+
+Q: What is the difference between ArrayList and LinkedList?
+A: ArrayList uses a dynamic array: fast random access, slow middle inserts. LinkedList uses nodes: fast inserts and deletes at known positions, slow access by index.
+
+Q: Explain checked versus unchecked exceptions.
+A: Checked exceptions are verified at compile time and must be handled or declared. Unchecked exceptions (RuntimeException subclasses) represent programming errors and need not be declared.
+
+Q: What is a deadlock and how do you avoid it?
+A: Threads waiting for each other's locks forever. Avoid it by acquiring locks in a fixed order, using timeouts and keeping critical sections small.
+
+Q: What is the Singleton pattern and what is its risk?
+A: A class with a single instance and a global access point. Risks: hidden global state, difficulty in testing and thread-safety issues if lazily created without care.
+
+Q: What is an inner class and why use one?
+A: A class defined inside another class. It groups helper code with its owner and can access the outer class's private members.
+
+Q: What is the difference between a shallow and a deep copy?
+A: A shallow copy copies the object but shares the nested objects. A deep copy duplicates the nested objects too, so changes do not affect the original.
+
+---
+@type: video
+@module: OOP Basics
+https://www.youtube.com/watch?v=W5lt00cikjY | Object Oriented Programming Complete Tutorial (Scaler)
+https://www.youtube.com/watch?v=iLRZi0Gu8Go | Python Object Oriented Programming (OOP) - Full Course for Beginners
+https://www.youtube.com/watch?v=Q1tXM5U8MLU | Object-Oriented Programming Explained: OOP Concepts For Beginners
+
+---
+@type: video
+@module: OOP in Java
+https://www.youtube.com/watch?v=c611oR6A5Wg | Java OOP Full Course
+
+---
+@type: resource
+@module: Practice and Reading
+https://www.geeksforgeeks.org/object-oriented-programming-oops-concept-in-java/ | GeeksforGeeks OOP concepts
+https://www.digitalocean.com/community/conceptual-articles/s-o-l-i-d-the-first-five-principles-of-object-oriented-design | SOLID principles explained

@@ -1,0 +1,37 @@
+@type: note
+@title: How to Answer Behavioural Questions
+@module: Module 1: Preparation
+@subtopic: How to Answer Behavioural Questions
+
+Use the STAR method: Situation (context), Task (your goal), Action (what YOU did) and Result (the outcome, with numbers if possible).
+Keep answers to about two minutes and always end with what you learned.
+
+---
+@type: note
+@title: Introducing Yourself and Asking Questions
+@module: Module 2: Preparation
+@subtopic: Introducing Yourself and Asking Questions
+
+Self-introduction formula: present (course and college), past (skills and projects), future (role you want and why this company). Keep it under one minute.
+Always ask the interviewer one or two questions at the end, such as team structure, tools used or what success looks like in the first three months.
+
+---
+@type: interviewQuestion
+@module: Module 1: Preparation
+Q: Tell me about yourself.
+A: Give a one-minute story: current course and college, key skills and projects, and the role you are aiming for and why.
+
+Q: What are your strengths and weaknesses?
+A: Pick two strengths relevant to the job with a short example each. For a weakness, choose a real, non-critical one and explain what you are doing to improve.
+
+Q: Why should we hire you?
+A: Connect your skills and project proof to the job requirements, show that you learn fast and work well in a team.
+
+Q: Describe a conflict in a team and how you handled it.
+A: Use STAR: situation, your task, the actions you took (listening, discussing, finding a compromise) and the result.
+
+Q: Where do you see yourself in five years?
+A: Show realistic growth in the same domain: stronger technical skills, more responsibility and contribution to the company.
+
+Q: Explain one project you built.
+A: State the problem, tech stack, your own contribution, one challenge and how you solved it, and the outcome.

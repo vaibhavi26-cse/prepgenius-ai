@@ -1,0 +1,602 @@
+[
+ {
+  "game": "aptitude",
+  "topic": "Percentages",
+  "difficulty": "Easy",
+  "question": "What is 20% of 450?",
+  "code": "",
+  "options": [
+   "70",
+   "80",
+   "90",
+   "100"
+  ],
+  "answerIndex": 2,
+  "explanation": "20/100 x 450 = 90."
+ },
+ {
+  "game": "aptitude",
+  "topic": "Percentages",
+  "difficulty": "Easy",
+  "question": "What is 25% of 640?",
+  "code": "",
+  "options": [
+   "140",
+   "150",
+   "180",
+   "160"
+  ],
+  "answerIndex": 3,
+  "explanation": "One quarter of 640 is 160."
+ },
+ {
+  "game": "aptitude",
+  "topic": "Percentages",
+  "difficulty": "Easy",
+  "question": "50 is what percent of 200?",
+  "code": "",
+  "options": [
+   "20%",
+   "25%",
+   "50%",
+   "40%"
+  ],
+  "answerIndex": 1,
+  "explanation": "50/200 x 100 = 25%."
+ },
+ {
+  "game": "aptitude",
+  "topic": "Percentages",
+  "difficulty": "Medium",
+  "question": "A price rises by 20% and then falls by 20%. What is the net change?",
+  "code": "",
+  "options": [
+   "2% decrease",
+   "4% increase",
+   "4% decrease",
+   "No change"
+  ],
+  "answerIndex": 2,
+  "explanation": "1.2 x 0.8 = 0.96, so the price is 4% lower."
+ },
+ {
+  "game": "aptitude",
+  "topic": "Percentages",
+  "difficulty": "Medium",
+  "question": "A number increased by 25% becomes 150. What is the number?",
+  "code": "",
+  "options": [
+   "125",
+   "120",
+   "110",
+   "112.5"
+  ],
+  "answerIndex": 1,
+  "explanation": "x x 1.25 = 150, so x = 120."
+ },
+ {
+  "game": "aptitude",
+  "topic": "Percentages",
+  "difficulty": "Hard",
+  "question": "A student needs 40% to pass. He scores 180 marks and fails by 20 marks. What are the total marks?",
+  "code": "",
+  "options": [
+   "550",
+   "400",
+   "500",
+   "450"
+  ],
+  "answerIndex": 2,
+  "explanation": "Pass mark = 200 = 40% of total, so total = 500."
+ },
+ {
+  "game": "aptitude",
+  "topic": "Profit and Loss",
+  "difficulty": "Easy",
+  "question": "Cost price is 200 and selling price is 250. What is the profit percentage?",
+  "code": "",
+  "options": [
+   "20%",
+   "50%",
+   "30%",
+   "25%"
+  ],
+  "answerIndex": 3,
+  "explanation": "Profit 50 on cost 200 = 25%."
+ },
+ {
+  "game": "aptitude",
+  "topic": "Profit and Loss",
+  "difficulty": "Medium",
+  "question": "The marked price is 800 and a 15% discount is given. What is the selling price?",
+  "code": "",
+  "options": [
+   "720",
+   "680",
+   "700",
+   "660"
+  ],
+  "answerIndex": 1,
+  "explanation": "15% of 800 = 120, so 800 - 120 = 680."
+ },
+ {
+  "game": "aptitude",
+  "topic": "Profit and Loss",
+  "difficulty": "Medium",
+  "question": "An article is sold for 480 at a 20% profit. What is the cost price?",
+  "code": "",
+  "options": [
+   "380",
+   "420",
+   "400",
+   "384"
+  ],
+  "answerIndex": 2,
+  "explanation": "CP x 1.2 = 480, so CP = 400."
+ },
+ {
+  "game": "aptitude",
+  "topic": "Profit and Loss",
+  "difficulty": "Hard",
+  "question": "Two items are sold at 1200 each, one at 20% profit and the other at 20% loss. What is the overall result?",
+  "code": "",
+  "options": [
+   "No profit no loss",
+   "2% loss",
+   "4% profit",
+   "4% loss"
+  ],
+  "answerIndex": 3,
+  "explanation": "With equal profit and loss percentages, overall loss = (20 x 20)/100 = 4%."
+ },
+ {
+  "game": "aptitude",
+  "topic": "Time and Work",
+  "difficulty": "Easy",
+  "question": "A can finish a job in 10 days and B in 15 days. How many days will they take together?",
+  "code": "",
+  "options": [
+   "12.5",
+   "6",
+   "5",
+   "8"
+  ],
+  "answerIndex": 1,
+  "explanation": "1/10 + 1/15 = 1/6 per day."
+ },
+ {
+  "game": "aptitude",
+  "topic": "Time and Work",
+  "difficulty": "Medium",
+  "question": "A can do a work in 12 days and B in 24 days. Together they will finish it in:",
+  "code": "",
+  "options": [
+   "10 days",
+   "6 days",
+   "9 days",
+   "8 days"
+  ],
+  "answerIndex": 3,
+  "explanation": "1/12 + 1/24 = 3/24 = 1/8."
+ },
+ {
+  "game": "aptitude",
+  "topic": "Time and Work",
+  "difficulty": "Medium",
+  "question": "6 men finish a work in 12 days. How many days will 9 men take?",
+  "code": "",
+  "options": [
+   "18",
+   "9",
+   "8",
+   "6"
+  ],
+  "answerIndex": 2,
+  "explanation": "Man-days = 72, and 72/9 = 8."
+ },
+ {
+  "game": "aptitude",
+  "topic": "Time and Work",
+  "difficulty": "Hard",
+  "question": "Pipe A fills a tank in 20 minutes and pipe B empties it in 30 minutes. If both are open, the tank fills in:",
+  "code": "",
+  "options": [
+   "50 minutes",
+   "40 minutes",
+   "60 minutes",
+   "10 minutes"
+  ],
+  "answerIndex": 2,
+  "explanation": "1/20 - 1/30 = 1/60 per minute."
+ },
+ {
+  "game": "aptitude",
+  "topic": "Speed Distance Time",
+  "difficulty": "Easy",
+  "question": "A car travels at 60 km/h for 3 hours. What distance does it cover?",
+  "code": "",
+  "options": [
+   "120 km",
+   "200 km",
+   "150 km",
+   "180 km"
+  ],
+  "answerIndex": 3,
+  "explanation": "Distance = speed x time = 180 km."
+ },
+ {
+  "game": "aptitude",
+  "topic": "Speed Distance Time",
+  "difficulty": "Medium",
+  "question": "Convert 72 km/h into m/s.",
+  "code": "",
+  "options": [
+   "20 m/s",
+   "15 m/s",
+   "25 m/s",
+   "18 m/s"
+  ],
+  "answerIndex": 0,
+  "explanation": "Multiply by 5/18: 72 x 5/18 = 20."
+ },
+ {
+  "game": "aptitude",
+  "topic": "Speed Distance Time",
+  "difficulty": "Medium",
+  "question": "A 150 m long train crosses a pole in 10 seconds. What is its speed?",
+  "code": "",
+  "options": [
+   "54 km/h",
+   "60 km/h",
+   "15 km/h",
+   "36 km/h"
+  ],
+  "answerIndex": 0,
+  "explanation": "15 m/s x 18/5 = 54 km/h."
+ },
+ {
+  "game": "aptitude",
+  "topic": "Speed Distance Time",
+  "difficulty": "Medium",
+  "question": "A man goes at 30 km/h and returns at 60 km/h. What is his average speed?",
+  "code": "",
+  "options": [
+   "50 km/h",
+   "40 km/h",
+   "45 km/h",
+   "42 km/h"
+  ],
+  "answerIndex": 1,
+  "explanation": "Average = 2ab/(a+b) = 3600/90 = 40."
+ },
+ {
+  "game": "aptitude",
+  "topic": "Speed Distance Time",
+  "difficulty": "Hard",
+  "question": "Two trains of length 100 m and 120 m run in opposite directions at 40 km/h and 50 km/h. How long do they take to cross each other?",
+  "code": "",
+  "options": [
+   "11 seconds",
+   "8.8 seconds",
+   "10 seconds",
+   "9 seconds"
+  ],
+  "answerIndex": 1,
+  "explanation": "Relative speed 90 km/h = 25 m/s; 220/25 = 8.8 s."
+ },
+ {
+  "game": "aptitude",
+  "topic": "Ratio",
+  "difficulty": "Easy",
+  "question": "Divide 120 in the ratio 2:3. What is the smaller part?",
+  "code": "",
+  "options": [
+   "72",
+   "40",
+   "50",
+   "48"
+  ],
+  "answerIndex": 3,
+  "explanation": "120 x 2/5 = 48."
+ },
+ {
+  "game": "aptitude",
+  "topic": "Ratio",
+  "difficulty": "Medium",
+  "question": "If a:b = 2:3 and b:c = 4:5, then a:b:c is:",
+  "code": "",
+  "options": [
+   "8:12:15",
+   "8:12:5",
+   "2:3:5",
+   "6:9:15"
+  ],
+  "answerIndex": 0,
+  "explanation": "Make b equal: a:b = 8:12 and b:c = 12:15."
+ },
+ {
+  "game": "aptitude",
+  "topic": "Ratio",
+  "difficulty": "Medium",
+  "question": "The ages of two people are in the ratio 3:5 and their sum is 40. What is the age of the older person?",
+  "code": "",
+  "options": [
+   "20",
+   "25",
+   "30",
+   "24"
+  ],
+  "answerIndex": 1,
+  "explanation": "40 x 5/8 = 25."
+ },
+ {
+  "game": "aptitude",
+  "topic": "Probability",
+  "difficulty": "Easy",
+  "question": "A fair coin is tossed once. What is the probability of getting heads?",
+  "code": "",
+  "options": [
+   "1/3",
+   "1/4",
+   "1",
+   "1/2"
+  ],
+  "answerIndex": 3,
+  "explanation": "One favourable outcome out of two."
+ },
+ {
+  "game": "aptitude",
+  "topic": "Probability",
+  "difficulty": "Easy",
+  "question": "A fair die is rolled. What is the probability of an even number?",
+  "code": "",
+  "options": [
+   "1/3",
+   "1/2",
+   "2/3",
+   "1/6"
+  ],
+  "answerIndex": 1,
+  "explanation": "Even numbers 2, 4, 6 give 3/6."
+ },
+ {
+  "game": "aptitude",
+  "topic": "Probability",
+  "difficulty": "Medium",
+  "question": "Two coins are tossed. What is the probability of at least one head?",
+  "code": "",
+  "options": [
+   "1/2",
+   "3/4",
+   "1/4",
+   "1"
+  ],
+  "answerIndex": 1,
+  "explanation": "Only TT has no head, so 1 - 1/4 = 3/4."
+ },
+ {
+  "game": "aptitude",
+  "topic": "Probability",
+  "difficulty": "Medium",
+  "question": "A card is drawn from a pack of 52. What is the probability that it is a king?",
+  "code": "",
+  "options": [
+   "1/4",
+   "1/52",
+   "1/26",
+   "1/13"
+  ],
+  "answerIndex": 3,
+  "explanation": "4/52 = 1/13."
+ },
+ {
+  "game": "aptitude",
+  "topic": "Probability",
+  "difficulty": "Hard",
+  "question": "Two dice are rolled. What is the probability that the sum is 7?",
+  "code": "",
+  "options": [
+   "1/6",
+   "1/12",
+   "5/36",
+   "1/9"
+  ],
+  "answerIndex": 0,
+  "explanation": "6 favourable pairs out of 36."
+ },
+ {
+  "game": "aptitude",
+  "topic": "Number Series",
+  "difficulty": "Easy",
+  "question": "Find the next number: 2, 4, 8, 16, ?",
+  "code": "",
+  "options": [
+   "32",
+   "24",
+   "30",
+   "36"
+  ],
+  "answerIndex": 0,
+  "explanation": "Each term is doubled."
+ },
+ {
+  "game": "aptitude",
+  "topic": "Number Series",
+  "difficulty": "Easy",
+  "question": "Find the next number: 5, 10, 15, 20, ?",
+  "code": "",
+  "options": [
+   "30",
+   "22",
+   "35",
+   "25"
+  ],
+  "answerIndex": 3,
+  "explanation": "Add 5 each time."
+ },
+ {
+  "game": "aptitude",
+  "topic": "Number Series",
+  "difficulty": "Medium",
+  "question": "Find the next number: 1, 4, 9, 16, 25, ?",
+  "code": "",
+  "options": [
+   "30",
+   "36",
+   "35",
+   "49"
+  ],
+  "answerIndex": 1,
+  "explanation": "Squares of 1, 2, 3, ..."
+ },
+ {
+  "game": "aptitude",
+  "topic": "Number Series",
+  "difficulty": "Medium",
+  "question": "Find the next number: 2, 6, 12, 20, 30, ?",
+  "code": "",
+  "options": [
+   "36",
+   "40",
+   "44",
+   "42"
+  ],
+  "answerIndex": 3,
+  "explanation": "Differences are 4, 6, 8, 10, 12."
+ },
+ {
+  "game": "aptitude",
+  "topic": "Number Series",
+  "difficulty": "Hard",
+  "question": "Find the next number: 1, 1, 2, 3, 5, 8, ?",
+  "code": "",
+  "options": [
+   "13",
+   "12",
+   "11",
+   "15"
+  ],
+  "answerIndex": 0,
+  "explanation": "Fibonacci: each term is the sum of the previous two."
+ },
+ {
+  "game": "aptitude",
+  "topic": "Averages",
+  "difficulty": "Easy",
+  "question": "What is the average of 10, 20 and 30?",
+  "code": "",
+  "options": [
+   "30",
+   "15",
+   "20",
+   "25"
+  ],
+  "answerIndex": 2,
+  "explanation": "Sum 60 divided by 3."
+ },
+ {
+  "game": "aptitude",
+  "topic": "Averages",
+  "difficulty": "Medium",
+  "question": "The average of 5 numbers is 20. If one number, 30, is removed, what is the new average?",
+  "code": "",
+  "options": [
+   "18",
+   "22.5",
+   "17.5",
+   "20"
+  ],
+  "answerIndex": 2,
+  "explanation": "Sum 100 - 30 = 70, and 70/4 = 17.5."
+ },
+ {
+  "game": "aptitude",
+  "topic": "Averages",
+  "difficulty": "Medium",
+  "question": "The average age of 4 students is 15. A new student joins and the average becomes 16. What is the new student's age?",
+  "code": "",
+  "options": [
+   "18",
+   "21",
+   "20",
+   "25"
+  ],
+  "answerIndex": 2,
+  "explanation": "5 x 16 - 4 x 15 = 20."
+ },
+ {
+  "game": "aptitude",
+  "topic": "Simple and Compound Interest",
+  "difficulty": "Easy",
+  "question": "What is the simple interest on 1000 at 10% per year for 2 years?",
+  "code": "",
+  "options": [
+   "100",
+   "220",
+   "200",
+   "210"
+  ],
+  "answerIndex": 2,
+  "explanation": "SI = PRT/100 = 200."
+ },
+ {
+  "game": "aptitude",
+  "topic": "Simple and Compound Interest",
+  "difficulty": "Medium",
+  "question": "At 5% per year for 4 years the simple interest is 400. What is the principal?",
+  "code": "",
+  "options": [
+   "2000",
+   "2400",
+   "1600",
+   "2500"
+  ],
+  "answerIndex": 0,
+  "explanation": "P = 400 x 100 / (5 x 4) = 2000."
+ },
+ {
+  "game": "aptitude",
+  "topic": "Simple and Compound Interest",
+  "difficulty": "Medium",
+  "question": "What is the compound interest on 1000 at 10% per year for 2 years?",
+  "code": "",
+  "options": [
+   "220",
+   "200",
+   "121",
+   "210"
+  ],
+  "answerIndex": 3,
+  "explanation": "1000 x 1.21 - 1000 = 210."
+ },
+ {
+  "game": "aptitude",
+  "topic": "Number System",
+  "difficulty": "Easy",
+  "question": "What is the HCF of 12 and 18?",
+  "code": "",
+  "options": [
+   "6",
+   "3",
+   "9",
+   "36"
+  ],
+  "answerIndex": 0,
+  "explanation": "The largest number dividing both is 6."
+ },
+ {
+  "game": "aptitude",
+  "topic": "Number System",
+  "difficulty": "Easy",
+  "question": "What is the LCM of 4 and 6?",
+  "code": "",
+  "options": [
+   "12",
+   "10",
+   "2",
+   "24"
+  ],
+  "answerIndex": 0,
+  "explanation": "Smallest common multiple is 12."
+ }
+]

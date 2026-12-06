@@ -1,0 +1,345 @@
+/* ============================================
+   ANIMATIONS & MOTION — PrepGenius AI
+   Depends on tokens.css
+   ============================================ */
+
+/* ── BREAKPOINTS ── */
+:root {
+  --bp-sm:  480px;
+  --bp-md:  768px;
+  --bp-lg:  1024px;
+  --bp-xl:  1280px;
+  --bp-2xl: 1536px;
+}
+
+/* ── 1. FLOATING PARTICLES ── */
+.particles-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  opacity: 0;
+  animation: particleFloat linear infinite;
+}
+
+.particle:nth-child(1)  { left: 5%;  width: 2px; height: 2px; background: var(--color-purple);     animation-duration: 14s; animation-delay: 0s; }
+.particle:nth-child(2)  { left: 12%; width: 3px; height: 3px; background: var(--color-cyan);       animation-duration: 18s; animation-delay: 2s; }
+.particle:nth-child(3)  { left: 20%; width: 2px; height: 2px; background: var(--color-blue);       animation-duration: 11s; animation-delay: 4s; }
+.particle:nth-child(4)  { left: 30%; width: 4px; height: 4px; background: var(--color-purple);     animation-duration: 16s; animation-delay: 1s; }
+.particle:nth-child(5)  { left: 40%; width: 2px; height: 2px; background: var(--color-pink);       animation-duration: 13s; animation-delay: 3s; }
+.particle:nth-child(6)  { left: 50%; width: 3px; height: 3px; background: var(--color-cyan);       animation-duration: 19s; animation-delay: 5s; }
+.particle:nth-child(7)  { left: 60%; width: 2px; height: 2px; background: var(--color-blue);       animation-duration: 15s; animation-delay: 2s; }
+.particle:nth-child(8)  { left: 70%; width: 3px; height: 3px; background: var(--color-purple);     animation-duration: 10s; animation-delay: 6s; }
+.particle:nth-child(9)  { left: 80%; width: 2px; height: 2px; background: var(--color-pink);       animation-duration: 20s; animation-delay: 1s; }
+.particle:nth-child(10) { left: 90%; width: 4px; height: 4px; background: var(--color-cyan);       animation-duration: 12s; animation-delay: 4s; }
+.particle:nth-child(11) { left: 8%;  width: 2px; height: 2px; background: var(--color-blue-light); animation-duration: 17s; animation-delay: 7s; }
+.particle:nth-child(12) { left: 25%; width: 3px; height: 3px; background: var(--color-purple);     animation-duration: 14s; animation-delay: 3s; }
+.particle:nth-child(13) { left: 45%; width: 2px; height: 2px; background: var(--color-cyan-light); animation-duration: 16s; animation-delay: 8s; }
+.particle:nth-child(14) { left: 65%; width: 3px; height: 3px; background: var(--color-blue);       animation-duration: 11s; animation-delay: 2s; }
+.particle:nth-child(15) { left: 85%; width: 2px; height: 2px; background: var(--color-purple);     animation-duration: 18s; animation-delay: 5s; }
+
+@keyframes particleFloat {
+  0%   { transform: translateY(100vh) scale(0); opacity: 0; }
+  10%  { opacity: 0.8; }
+  90%  { opacity: 0.4; }
+  100% { transform: translateY(-100px) scale(1.2); opacity: 0; }
+}
+
+/* ── 2. FLOATING BLOBS ── */
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.25;
+  pointer-events: none;
+  animation: blobFloat 14s var(--ease-premium) infinite alternate;
+}
+
+.blob--purple {
+  background: radial-gradient(circle, var(--color-purple), transparent 70%);
+  animation-duration: 14s;
+}
+
+.blob--blue {
+  background: radial-gradient(circle, var(--color-blue), transparent 70%);
+  animation-duration: 17s;
+  animation-delay: 2s;
+}
+
+.blob--cyan {
+  background: radial-gradient(circle, var(--color-cyan), transparent 70%);
+  animation-duration: 12s;
+  animation-delay: 4s;
+}
+
+.blob--pink {
+  background: radial-gradient(circle, var(--color-pink), transparent 70%);
+  animation-duration: 20s;
+  animation-delay: 1s;
+}
+
+@keyframes blobFloat {
+  0%   { transform: translate(0, 0) scale(1); }
+  50%  { transform: translate(40px, -30px) scale(1.1); }
+  100% { transform: translate(-20px, 20px) scale(0.95); }
+}
+
+/* ── 3. ANIMATED GRADIENT BACKGROUND ── */
+.animatedBg {
+  background: var(--bg-gradient);
+  background-size: 200% 200%;
+  animation: gradientShift 20s linear infinite alternate;
+}
+
+@keyframes gradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ── 4. MOUSE FOLLOW GLOW ── */
+.mouseGlow {
+  position: relative;
+  overflow: hidden;
+}
+
+.mouseGlow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle 200px at var(--mx, 50%) var(--my, 50%),
+    rgba(139, 92, 246, 0.12),
+    transparent 70%
+  );
+  z-index: 0;
+  transition: background 0.1s ease;
+}
+
+/* ── 5. 3D TILT CARD ── */
+.tiltCard {
+  transition: transform 0.15s linear;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.tiltCard:not(:hover) {
+  transition: transform 0.4s var(--ease-premium);
+}
+
+/* ── 6. GLASS SHINE ── */
+.glassShine {
+  position: relative;
+  overflow: hidden;
+}
+
+.glassShine::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -150%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    115deg,
+    transparent,
+    rgba(255, 255, 255, 0.12),
+    transparent
+  );
+  transform: skewX(-20deg);
+  transition: left 0.6s var(--ease-premium);
+  pointer-events: none;
+}
+
+.glassShine:hover::after {
+  left: 150%;
+}
+
+/* ── 7. SCROLL REVEAL ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.6s var(--ease-premium),
+    transform 0.6s var(--ease-premium);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-24px);
+  transition:
+    opacity 0.6s var(--ease-premium),
+    transform 0.6s var(--ease-premium);
+}
+
+.reveal-left.is-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(24px);
+  transition:
+    opacity 0.6s var(--ease-premium),
+    transform 0.6s var(--ease-premium);
+}
+
+.reveal-right.is-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ── 8. STAGGER ITEMS ── */
+.staggerItem {
+  animation: fadeUp 0.5s var(--ease-premium) both;
+}
+
+.staggerItem:nth-child(1)  { animation-delay: 0ms; }
+.staggerItem:nth-child(2)  { animation-delay: 60ms; }
+.staggerItem:nth-child(3)  { animation-delay: 120ms; }
+.staggerItem:nth-child(4)  { animation-delay: 180ms; }
+.staggerItem:nth-child(5)  { animation-delay: 240ms; }
+.staggerItem:nth-child(6)  { animation-delay: 300ms; }
+.staggerItem:nth-child(7)  { animation-delay: 360ms; }
+.staggerItem:nth-child(8)  { animation-delay: 420ms; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── 9. SKELETON LOADING ── */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.04) 25%,
+    rgba(255, 255, 255, 0.09) 37%,
+    rgba(255, 255, 255, 0.04) 63%
+  );
+  background-size: 400% 100%;
+  animation: skeletonShimmer 1.6s ease-in-out infinite;
+  border-radius: var(--radius-md);
+}
+
+@keyframes skeletonShimmer {
+  0%   { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
+}
+
+/* ── 10. FLOATING AI ROBOT ── */
+.floatRobot {
+  animation: gentleFloat 5s ease-in-out infinite;
+}
+
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50%       { transform: translateY(-10px) rotate(1.5deg); }
+}
+
+/* ── 11. FLOATING ASSISTANT BOUNCE ── */
+.floatAssistant {
+  animation: assistantFloat 4s ease-in-out infinite;
+}
+
+@keyframes assistantFloat {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
+
+/* ── 12. FADE IN ── */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ── 13. SLIDE IN FROM RIGHT ── */
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(30px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ── 14. SLIDE IN FROM LEFT ── */
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-30px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ── 15. SCALE IN ── */
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* ── 16. PULSE GLOW ── */
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 20px rgba(139, 92, 246, 0.4); }
+  50%       { box-shadow: 0 0 40px rgba(139, 92, 246, 0.8); }
+}
+
+.pulseGlow {
+  animation: pulseGlow 2s ease-in-out infinite;
+}
+
+/* ── 17. SPIN ── */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ── 18. PROGRESS BAR GROW ── */
+@keyframes barGrow {
+  from { width: 0 !important; }
+}
+
+/* ── 19. TRUST SCROLL ── */
+@keyframes trustScroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ── 20. BUBBLE SLIDE UP ── */
+@keyframes bubbleSlideUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── HOOKS: useScrollReveal ── */
+/* Used by IntersectionObserver in hooks/useScrollReveal.js */
+/* Toggle .is-visible class on .reveal elements */
+
+/* ── REDUCED MOTION ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .blob,
+  .floatRobot,
+  .floatAssistant,
+  .particle {
+    animation: none !important;
+  }
+}
+
+/* ── MOBILE PERFORMANCE ── */
+@media (max-width: 768px) {
+  .particle:nth-child(n+9) { display: none; }
+  .blob { filter: blur(40px); }
+}

@@ -1,0 +1,17 @@
+{
+  "best": "Gradient Boosting",
+  "results": {
+    "Logistic Regression": {
+      "cv_accuracy": 0.82,
+      "test_accuracy": 0.8058
+    },
+    "Random Forest": {
+      "cv_accuracy": 0.8171,
+      "test_accuracy": 0.81
+    },
+    "Gradient Boosting": {
+      "cv_accuracy": 0.8129,
+      "test_accuracy": 0.8133
+    }
+  }
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "kind": "dsa",
+    "topic": "Arrays",
+    "topicOrder": 1,
+    "title": "Sum of Array",
+    "difficulty": "Easy",
+    "description": "Return the sum of all numbers in the array. An empty array gives 0.",
+    "fnName": "sumArray",
+    "starterCode": "function sumArray(nums) {\n  // your code here\n}",
+    "tests": [
+      { "args": [[1, 2, 3]], "expected": 6 },
+      { "args": [[]], "expected": 0 },
+      { "args": [[-5, 5, 10]], "expected": 10 },
+      { "args": [[100]], "expected": 100 }
+    ]
+  },
+  {
+    "kind": "challenge",
+    "title": "Is Even",
+    "difficulty": "Easy",
+    "points": 10,
+    "description": "Return true if the number is even, otherwise false.",
+    "fnName": "isEven",
+    "starterCode": "function isEven(n) {\n  // your code here\n}",
+    "tests": [
+      { "args": [4], "expected": true },
+      { "args": [7], "expected": false },
+      { "args": [0], "expected": true }
+    ]
+  }
+]

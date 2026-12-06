@@ -1,0 +1,12 @@
+node_modules/
+.env
+.env.*
+!.env.example
+dist/
+venv/
+__pycache__/
+*.pyc
+.vercel/
+.netlify/
+_theme_backup_warm/
+content-pack/new/_src/__pycache__/
