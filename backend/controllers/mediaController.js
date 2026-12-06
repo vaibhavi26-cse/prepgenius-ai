@@ -1,6 +1,5 @@
 import streamifier from "streamifier";
 import mammoth from "mammoth";
-import { PDFParse } from "pdf-parse";
 import cloudinary from "../config/cloudinary.js";
 
 // POST /api/upload/video  (admin) — upload a video file to Cloudinary
@@ -63,6 +62,7 @@ export const extractNoteText = async (req, res) => {
     let text = "";
 
     if (name.endsWith(".pdf")) {
+      const { PDFParse } = await import("pdf-parse");
       const parser = new PDFParse({ data: f.buffer });
       const r = await parser.getText();
       await parser.destroy();

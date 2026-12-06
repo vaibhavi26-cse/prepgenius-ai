@@ -1,5 +1,4 @@
 import mammoth from "mammoth";
-import { PDFParse } from "pdf-parse";
 import Content from "../models/Content.js";
 import Course from "../models/Course.js";
 import { parseDocument } from "../services/documentParser.js";
@@ -14,6 +13,7 @@ const extractText = async (file) => {
       await mammoth.extractRawText({ buffer: file.buffer })
     ).value.replace(/\n\n/g, "\n");
   if (name.endsWith(".pdf")) {
+    const { PDFParse } = await import("pdf-parse");
     const parser = new PDFParse({ data: new Uint8Array(file.buffer) });
     try {
       const result = await parser.getText();

@@ -1,5 +1,4 @@
 import mammoth from "mammoth";
-import { PDFParse } from "pdf-parse";
 import { logActivity } from "../utils/logActivity.js";
 import Content from "../models/Content.js";
 
@@ -121,6 +120,7 @@ function hasContactInfo(text) {
 
 async function extractText(file) {
   if (file.mimetype === "application/pdf") {
+    const { PDFParse } = await import("pdf-parse");
     const parser = new PDFParse({ data: file.buffer });
     const result = await parser.getText();
     await parser.destroy();
